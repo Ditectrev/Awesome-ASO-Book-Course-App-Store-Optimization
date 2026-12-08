@@ -568,31 +568,196 @@ We covered what App Store Optimization (ASO) is, how discovery differs from conv
 
 ## ASO versus SEO
 
+Search Engine Optimization (SEO) and App Store Optimization (ASO) are the same job in different indexes: help a person who already wants something find you, then choose you instead of the result next to you. This chapter is for people who arrive from the web. Keep the instincts that still work. Drop the machinery that does not. The [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/) are not [Google Search](https://www.google.com/).
+
 ### Same job, different index
+
+On the web you earn a URL a place on a results page. In a store you earn one listing a place on a results page. The person still types a query, scans a hit, and decides. What sits behind that hit is a different system.
+
+**[Google Search](https://www.google.com/) (and the SEO you already know)**
+
+- **How the index is built:** [How Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works) is crawl, index, serve. [Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) follows links across the open web. You can mint a new URL whenever you need a new query.
+- **What you control:** pages, [title links](https://developers.google.com/search/docs/appearance/title-link), on-page copy, internal links, [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), sitemaps, and (off-page) what the rest of the web says about you.
+- **Where you measure:** [Search Console](https://search.google.com/search-console) for queries and clicks; [GA4](https://analytics.google.com/) for on-site conversions.
+- **Where you research:** [Google Keyword Planner](https://ads.google.com/home/tools/keyword-planner/), [Ahrefs](https://ahrefs.com/), [SEMrush](https://www.semrush.com/), and the query report in [Search Console](https://search.google.com/search-console). Those numbers describe the *web*.
+
+**Store search (ASO)**
+
+- **How the index is built:** You submit a record in [App Store Connect](https://appstoreconnect.apple.com/) or the [Google Play Console](https://play.google.com/console/), pass review, and the store indexes the fields it documents. There is no crawl of random URLs and no sitemap that invents extra listings.
+- **What you control:** one default listing per store per locale (plus later extras: [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) on Apple, [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) on Play). Character and byte budgets, screenshots, ratings, and the quality of the app after install.
+- **Where you measure:** [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) and [Play Console store listing reports](https://support.google.com/googleplay/android-developer/answer/9859173). [Search Console](https://search.google.com/search-console) does not see store queries.
+- **Where you research:** first-party search-term reports from [Apple Ads](https://ads.apple.com/app-store) and [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en), store autosuggest, and ASO suites such as [AppTweak](https://www.apptweak.com/) and [Sensor Tower](https://sensortower.com/). Web volume from [Ahrefs](https://ahrefs.com/) or [SEMrush](https://www.semrush.com/) is not store volume.
+
+| | SEO | ASO |
+| --- | --- | --- |
+| Index | Open web, many URLs | Closed store, one listing per locale |
+| Discovery | Crawl and links | Submitted metadata the vendor indexes |
+| Copy budget | Another page | 30 / 30 / 100 bytes (Apple) or 30 / 80 / 4000 (Play) |
+| Off-page analog | Backlinks and mentions | Downloads, ratings, conversion, retention |
+| Source of truth | [Search Console](https://search.google.com/search-console) + [GA4](https://analytics.google.com/) | [App Store Connect](https://appstoreconnect.apple.com/) + [Play Console](https://play.google.com/console/) |
+
+The job title stays “get found, then chosen.” The index you are talking to does not. If you treat [App Store search](https://developer.apple.com/app-store/search/) like a [title link](https://developers.google.com/search/docs/appearance/title-link) plus a blog, you will spend the description on keywords Apple does not read, and you will ship a Play listing that looks like 2012 stuffing. The rest of this chapter is that split, in working order.
 
 ### What transfers from SEO
 
+You do not throw away the SEO brain. Intent, relevance, and a research-ship-measure loop are the same craft. Keyword research is still a process. What transfers is the *way you think*, not the fields, the crawler, or the backlink graph.
+
 #### Intent, relevance, and iteration
+
+People still type a job. Your listing still has to mean that job, then survive contact with the person who saw a competitor in the same row.
+
+- **Intent before synonyms.** Brand query (“the exact app”), category query (“photo editor”), and competitor query are different tickets, the same way navigational, informational, and transactional queries are different on the web. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) is explicit that Play first decides whether the query is a title or a category, including synonyms. Apple is tighter on the words you actually entered, but the *person* still has intent. Write for the job, not for a word salad.
+- **Relevance first, popularity second.** On the web, a page that does not match the query does not deserve the click. In the store, [App Store search](https://developer.apple.com/app-store/search/) leads with text relevance (name, subtitle, keywords, primary category) and then user behavior. Play search is “heavily influenced by relevance to the user’s query,” while [Top Charts](https://support.google.com/googleplay/android-developer/answer/9958766) are popularity-heavy. Do not “fix downloads” when the listing does not contain the query.
+- **Iteration is the moat.** SEO is not a one-time title-tag pass. ASO is not a one-time keyword-field paste. Change one thing you can attribute, wait through indexing, read first-party numbers, repeat. The weekly loop from the previous chapter is the SEO working loop with different dashboards.
+- **First-party truth beats a vendor score.** You already know not to treat a third-party “[Domain Authority](https://moz.com/learn/seo/domain-authority)” as Google’s rank. Do not treat a vendor “ASO score” as Apple’s or Play’s either. [Search Console](https://search.google.com/search-console) is the web analog; [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) and the [Play Console](https://play.google.com/console/) are the store analog.
+
+Working rule: if the SEO habit is “match the query, earn the impression, convert the visit, measure in first-party tools,” keep it. If the habit is “publish another URL and build links to it,” stop. That is the next section.
 
 #### Keyword research as a process, not a field
 
+On the web, “keywords” is a research process that lands in titles, H1s, body copy, and sometimes a paid campaign. It is not a 100-byte box. In ASO the word *keyword* does two jobs, and mixing them is how SEO people waste a week.
+
+- **The process (both stores, both books):** collect queries people actually type, score them for demand versus difficulty versus relevance versus conversion, pick a primary and a supporting set, ship, measure. You will use store autosuggest, competitor listings, [Apple Ads](https://ads.apple.com/app-store) search-term reports (including [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match)), [Google Ads](https://ads.google.com/) search terms where they exist, and suites such as [AppTweak](https://www.apptweak.com/) and [Sensor Tower](https://sensortower.com/). That process is a later chapter. It is not optional on Play just because Play has no hidden keyword box.
+- **The Apple field (one destination):** [App Store Connect](https://appstoreconnect.apple.com/) gives you a hidden **Keywords** property, documented as [up to 100 bytes](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/), comma-separated, no spaces after commas. [App Store search](https://developer.apple.com/app-store/search/) describes the same limit as 100 characters; for English they agree, for accented or CJK text you count bytes. This field is indexed. It is not a substitute for research, and it is not a place to paste a [Google Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) export.
+- **Play has no keyword field.** Title, [short description (80 characters)](https://support.google.com/googleplay/android-developer/answer/13393723), and [full description (4,000 characters)](https://support.google.com/googleplay/android-developer/answer/13393723) are where the research lands. [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) even tells you to use SEO best practices in the description — then immediately points at spam and IP policies. Research still happens. The box does not.
+- **Web tools stay web tools.** [Ahrefs](https://ahrefs.com/), [SEMrush](https://www.semrush.com/), and [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) tell you how the *web* searches. They can hint at language. They cannot tell you App Store volume in Germany or whether Apple indexes a two-word phrase from the hidden field. Use them as a bilingual dictionary, not as the store census.
+- **Paid search terms are evidence.** Same blended instinct as SEO plus PPC: queries that convert in [Apple Ads](https://ads.apple.com/app-store) or [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) are candidates for organic metadata. Ad impression is not organic rank. You already know this from [Google Ads](https://ads.google.com/) versus [Search Console](https://search.google.com/search-console). Keep the split.
+
+If you remember one sentence: keyword research is how you choose the words; the Apple keyword field is one of the places those words go.
+
 ### What does not transfer
+
+The crawler, the backlink graph, and the “we’ll write another page” reflex do not come with you. Conversion and download velocity take the job that links did. Character and byte budgets take the job that URLs did.
 
 #### No crawl, no backlinks, no unlimited copy
 
+There is no [Googlebot](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) walking your listing. You cannot unblock a field with [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro). You cannot add an XML sitemap of extra product pages and expect store search to treat them as new apps. [How Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works) is the wrong architecture diagram.
+
+Drop these SEO moves on day one:
+
+- **Publishing a new URL for a new query.** On the web, “meditation for sleep” can be a new article. In the store it is a claim on the same 30-character name, the same subtitle or short description, and (on Apple) the same 100-byte field. Extra landing pages are [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) or [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) — still one app, assigned keywords or countries, later chapters. They are not a blog.
+- **Building backlinks to the store URL.** Apple’s public ranking sentence is text relevance plus user behavior ([App Store search](https://developer.apple.com/app-store/search/), [Discovery on the App Store](https://developer.apple.com/app-store/discoverability/)). Play’s is relevance, quality, editorial value, labeled ads, and how users respond ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Neither list is “links from other sites.” Guest posts, digital PR, and [Domain Authority](https://moz.com/learn/seo/domain-authority) campaigns do not move store rank the way they (sometimes) move web rank. Off-store mentions can still help *brand* search and web SEO for the marketing site. That is a different index. Do not buy links to `apps.apple.com` or `play.google.com` and call it ASO.
+- **Internal linking as crawl discovery.** There is no site architecture inside the listing. Screenshot order is a conversion sequence, not a link graph.
+- **`noindex`, canonicals, and crawl budget.** Those controls do not exist in [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/). The analog of “should this be indexed?” is “did I put this word in a field the store actually reads?”
+
+You still have one product page people read. Write it for humans. Just do not pretend it is a crawlable site.
+
 #### Character and byte budgets instead of pages
+
+SEO’s answer to a new intent is often another URL. ASO’s answer is: steal characters from yourself. Every extra word you keep is a word you did not fit.
+
+**[Apple App Store](https://www.apple.com/app-store/) budgets** (from [App Store Connect](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/) and [platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)):
+
+- **Name:** 2–30 characters. This is the title tag *and* the H1. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) says it plays a critical role in discovery.
+- **Subtitle:** 30 characters. Visible under the name. Indexed.
+- **Keywords:** up to [100 bytes](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/), comma-separated, no spaces after commas. Hidden. Indexed. Do not repeat the name, subtitle, or category ([App Store search](https://developer.apple.com/app-store/search/)).
+- **Description:** 4,000 characters. Required. Written for the product page and for *web* search of the public listing. It is not Apple’s store-search index. Promotional text also does not affect search ranking ([App Store search](https://developer.apple.com/app-store/search/)).
+
+**[Google Play](https://play.google.com/) budgets** (from [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723) and [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)):
+
+- **Title:** 30 characters or less. Strongest text signal. Unique, accurate, no ranking boasts, no “Free” / “No Ads” deal copy.
+- **Short description:** 80 characters. Visible without a tap on many surfaces. Indexed with the rest of the listing.
+- **Full description:** 4,000 characters. Indexed. Google’s own [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) says to use SEO best practices here. [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) then forbids keyword spam, repetition, and misleading competitor names.
+
+Count like a miser:
+
+- **Apple: a word is indexed once.** Repeating the name inside the subtitle or the keyword field spends budget twice on the same token. Plurals of a word you already have are duplicates. Filler (“the”, “to”, “app”, “game”) is waste and, for category names, a rejection risk.
+- **Play: natural language can repeat a primary phrase; lists of synonyms cannot.** The stuffed example Google published (“Car racing, car driving, race cars…”) is the anti-pattern. Write sentences a person would read. That is closer to on-page SEO than to the Apple field.
+- **Bytes are not characters** once you leave ASCII. A German umlaut or a CJK glyph can cost more than one byte in the Apple keyword field. English 100 = 100 is a coincidence, not a rule.
+- **You cannot “add a page” to buy more budget.** Extra locales buy extra Apple keyword fields (later chapter). Extra [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) buy assigned keywords for specific queries, not a second default name.
+
+If your SEO instinct is “we’ll put that on a supporting article,” translate it to “which 30-character slot, which 100 bytes, or which Play paragraph earns this, and what do we delete to make room?”
 
 #### Conversion and download velocity instead of links
 
+On the web, off-page proof is largely other sites pointing at you. In the store, off-page proof is people downloading you, rating you, keeping you, and not crashing. Links do not substitute for that.
+
+What the vendors actually wrote:
+
+- **Apple:** rank uses text relevance *and* user behavior — downloads, ratings and reviews, and more ([App Store search](https://developer.apple.com/app-store/search/)). Ratings and reviews also show in the search hit, so they move conversion as well as rank.
+- **Play:** once intent is established, metadata plus “other signals” decide the set; broader queries also use quality and how users respond to results ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). [Android vitals](https://developer.android.com/topic/performance/vitals) can reduce visibility when they are bad. That is closer to [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) than it is to a backlink profile.
+
+Translate the SEO metrics you already trust:
+
+| SEO instinct | Store analog | Where you read it |
+| --- | --- | --- |
+| Impression in [Search Console](https://search.google.com/search-console) | Store impression / listing impression | [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/), [Play listing reports](https://support.google.com/googleplay/android-developer/answer/9859173) |
+| Click-through rate from the SERP | Conversion rate from impression (and product-page view) | Same consoles, filtered by source type |
+| On-site conversion in [GA4](https://analytics.google.com/) | Install, then retention / in-app goal | Store plus your MMP or analytics, later chapter |
+| Backlinks / referring domains | Download velocity, ratings recency, review quality | Not a link index. Behavior and reputation chapters |
+| [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) | Crashes, ANRs, battery, uninstalls | [Android vitals](https://developer.android.com/topic/performance/vitals); Apple performance later |
+
+Working rules that replace “build links”:
+
+- **Convert the impression you already have.** Icon, first three screenshots, subtitle or short description, and stars are the SERP snippet. A #3 that converts will often beat a #1 that does not, and the stores watch that behavior.
+- **Velocity can help; junk velocity can hurt.** A burst of installs from people who immediately uninstall or one-star you feeds the behavioral and quality signals both stores admit to using. Do not buy cheap traffic to “push rank.” That is the store version of a link scheme.
+- **You cannot outsource this to a guest post.** The listing and the binary are the assets. Creative testing, review prompts, and vitals are the off-page program.
+
+Rank is still a means. Downloads that stay, rate, and pay are the goal — the same way organic sessions that bounce from the wrong query were never a win in [GA4](https://analytics.google.com/).
+
 ### Apple versus Play, mapped to SEO instincts
+
+If you already think in title tags versus body copy, the two stores split along that line. Apple is a tight lexical sport. Play is closer to full-text search. Do not run one metadata sheet.
 
 #### Apple is lexical and tight, like a title-tag sport
 
+Treat the [Apple App Store](https://www.apple.com/app-store/) as if [Google Search](https://www.google.com/) ranked you on the [title link](https://developers.google.com/search/docs/appearance/title-link), a 30-character subtitle, a hidden keyword list, and the primary category — and then ignored the article body for ranking.
+
+That is not a metaphor we invented. [App Store search](https://developer.apple.com/app-store/search/) names the text-relevance inputs: title, subtitle, keywords, and primary category. User behavior is the other half. The 4,000-character description is for the product page (and for web search of that public page). Promotional text is conversion copy that [does not affect search ranking](https://developer.apple.com/app-store/search/).
+
+SEO instincts that *work* on Apple:
+
+- **Obsess over the title.** Thirty characters is brutal. Brand plus one primary phrase, or a distinctive name that still hints at the job ([Creating Your Product Page](https://developer.apple.com/app-store/product-page/)). Generic names lose the title-tag war.
+- **Treat the hidden keyword field like a meta keywords tag that actually works.** Fill it from research. Commas, no spaces after commas, no repeats, no competitor names, no trademarked terms, no “app” / “game” ([App Store search](https://developer.apple.com/app-store/search/), [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)). Improper keywords are a common rejection reason.
+- **Do not waste tokens.** Apple’s own guidance: skip plurals of words you already have, filler words, and special characters unless they are the brand. The field is a set, not a TF-IDF essay.
+
+SEO instincts that *fail* on Apple:
+
+- **Body copy for rank.** Pasting a carefully keyworded 4,000-character description does not get you into [App Store search](https://developer.apple.com/app-store/search/). Write it so a human on the product page converts.
+- **Synonym stuffing across fields.** Repeating the same token in name, subtitle, and keywords does not “reinforce density.” It burns the budget.
+- **A new landing page per intent.** You get extra budget from additional localizations and from [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) with assigned keywords — not from publishing `/ios/photo-editor`.
+
+If you were good at writing title tags that earn the click *and* match the query, you already have the Apple muscle. You just have less room, a hidden field, and no body index.
+
 #### Play is closer to full-text search, including the description
+
+[Google Play](https://play.google.com/) is still not [Google Search](https://www.google.com/). It is closer than Apple is. Play’s own help says so: “Similar to a search on Google, Google Play search takes multiple factors into account, such as app titles, developer names, and app descriptions” ([App visibility and discovery issues](https://support.google.com/googleplay/android-developer/answer/9042516)). [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) adds intent (title versus category, including synonyms), then metadata (title, description, category) plus quality and how users respond.
+
+SEO instincts that *work* on Play:
+
+- **On-page copy in the long description.** [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) tells you to use SEO best practices in the description. Put the primary phrase in the title, again in natural language in the short description, and in readable sentences in the first screen of the [4,000-character full description](https://support.google.com/googleplay/android-developer/answer/13393723). Front-load; people and the layout both see the top first.
+- **Synonyms and related terms in prose, not in a comma list.** Play tries to detect category intent and synonyms. That is closer to how [Google Search](https://www.google.com/) handles query matching than to Apple’s keyword field. Write like a good landing page.
+- **Entity and brand consistency.** Developer name is a discovery factor on Play. Keep it aligned with the brand people will type, the same way you keep a web entity consistent across [Search Console](https://search.google.com/search-console) and the homepage.
+- **Quality as a ranking floor.** [Android vitals](https://developer.android.com/topic/performance/vitals) are the [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) analog. A beautiful description will not save a crashing build.
+
+SEO instincts that *fail* on Play:
+
+- **Keyword stuffing.** [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723) and the [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy forbid excessive repetition, misleading competitor names, ranking boasts, and spam. Google published the stuffed car-racing list as a *do not*. This is policy, not a ranking hack that “might still work.”
+- **Copying the Apple keyword field into the description.** Comma-separated tokens with no spaces are Apple’s format. On Play they read as spam and they convert no one.
+- **Ignoring the 30-character title because “the body will carry it.”** Play still uses the title as a primary way people find and understand the app ([Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)). Body copy does not replace it.
+
+Rule of thumb you can say out loud: Apple is title-tag SEO with a hidden keyword list and no body index. Play is title-tag SEO plus a 4,000-character landing page that [Google Play](https://play.google.com/) actually reads, under a spam policy that looks a lot like web spam policy. Ship both. Copy neither onto the other.
 
 ### Mistakes SEO people make on day one
 
+These are the expensive ones. We will keep calling them out in later chapters; you can stop making them this afternoon.
+
+1. **Pasting the web meta description into Apple’s description and expecting rank.** Apple’s description is not the [App Store search](https://developer.apple.com/app-store/search/) index. Write it for conversion. Put the words in the name, subtitle, and [100-byte keyword field](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/).
+2. **Copying the Apple keyword list onto Play unchanged.** Play has no hidden field. A comma-separated dump in the long description is stuffing ([Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723)). Rewrite as sentences. Rebuild the title and short description from the same *research*, not from the same string.
+3. **Stuffing the Play long description like 2012 SEO.** Google already wrote the anti-example. [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy is enforced. Readable, front-loaded copy beats a synonym wall.
+4. **Building backlinks to the store URL.** Neither [App Store search](https://developer.apple.com/app-store/search/) nor [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) ranks you on inbound links. Spend that energy on screenshots, ratings, and vitals.
+5. **Using [Ahrefs](https://ahrefs.com/), [SEMrush](https://www.semrush.com/), or [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) volume as store volume.** Those graphs are the web. Store demand is per storefront and per country. Use [Apple Ads](https://ads.apple.com/app-store) search terms, [Play Console](https://play.google.com/console/) acquisition reports, and ASO suites such as [AppTweak](https://www.apptweak.com/) or [Sensor Tower](https://sensortower.com/).
+6. **One English list for every country.** SEO people already know hreflang is not “translate the title once.” ASO is the same, except Apple’s extra locales also buy extra keyword bytes. Research per language, ship per storefront.
+7. **Optimizing only text and ignoring the SERP snippet.** Store search hits are icon, name, subtitle or short description, stars, and up to three screenshots. That is your title link *and* your featured snippet. A perfect keyword field with a confusing first screenshot loses the tap.
+8. **Expecting unlimited landing pages.** You get one default listing. [Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) and [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) are assigned extras, not a blog. Do not plan a content calendar of new apps.
+9. **Reading unsplit “App Store search” as organic.** [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) includes [Apple Ads](https://ads.apple.com/app-store) that appear in search results. You already know not to read [Google Ads](https://ads.google.com/) as [Search Console](https://search.google.com/search-console). Subtract paid before you claim ASO worked.
+10. **Competitor names and trademarks in Apple keywords.** [App Review](https://developer.apple.com/app-store/review/guidelines/) rejects them. Play’s metadata policy rejects misleading competitor references too. This is not “competitive SEO.” It is a blocked version.
+
+If a tactic would have been spam on a SERP (doorway pages, stuffed lists, purchased links), it is still spam on a store listing — and Apple or Google can reject the version instead of quietly discounting a page.
+
 ### Summary: ASO versus SEO
+
+We covered the same job in two indexes: what transfers from SEO (intent, relevance, iteration, keyword research as a process), what does not (crawl, backlinks, unlimited copy, character-and-byte budgets, conversion and download velocity instead of links), and how [Apple App Store](https://www.apple.com/app-store/) search is a title-tag sport while [Google Play](https://play.google.com/) is closer to full-text search. You now have a translation layer from [Search Console](https://search.google.com/search-console) to [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/). Next, we will walk through History and Evolution of ASO.
 
 ## History and Evolution of ASO
 
