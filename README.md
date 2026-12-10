@@ -761,35 +761,205 @@ We covered the same job in two indexes: what transfers from SEO (intent, relevan
 
 ## History and Evolution of ASO
 
+App Store Optimization (ASO) is younger than Search Engine Optimization (SEO), and it changed faster. The [Apple App Store](https://www.apple.com/app-store/) opened in 2008 with a few hundred apps; [Google Play](https://play.google.com/) is the 2012 name for what started as [Android Market](https://android.googleblog.com/2012/03/introducing-google-play-all-your.html) the same year. Early discovery was a directory: featuring, category browse, and charts. Search then became the default door. Keyword stuffing in 255-character names gave way to 30-character titles, conversion tests, and quality signals such as [Android vitals](https://developer.android.com/topic/performance/vitals). This chapter is the timeline you need so you do not run a 2012 playbook on a 2026 listing.
+
+Work it as history you can use. When a field, a policy, or a search chrome changed, the job changed. You still ship in [App Store Connect](https://appstoreconnect.apple.com/) and the [Google Play Console](https://play.google.com/console/). You still measure in first-party reports. You just need to know which surfaces are new, which old tricks are now rejections, and which ranking sentences the vendors actually published.
+
 ### The early days of app stores
+
+Both primary stores launched into a catalog you could still browse like a magazine. The [Apple App Store](https://www.apple.com/app-store/) shipped with the iPhone 3G on [July 10, 2008](https://www.apple.com/newsroom/2008/07/10iPhone-3G-on-Sale-Tomorrow/). [Android Market](https://android.googleblog.com/2012/03/introducing-google-play-all-your.html) opened to users in October 2008 and was folded into [Google Play](https://play.google.com/) on [March 6, 2012](https://android.googleblog.com/2012/03/introducing-google-play-all-your.html), together with Google’s music, movies, and books catalogs.
+
+In those first years there was no ASO industry, no hidden keyword-field science, and no [Apple Ads](https://ads.apple.com/app-store) search-term report. There were product pages, categories, Top charts, and a small team of editors. Getting featured, or sitting on a category shelf, beat writing metadata. That is the opposite of how you work a live listing today.
 
 #### Directory listings, featuring, and category browse
 
+Think of the early stores the way early web search thought of [Yahoo!](https://www.yahoo.com/) directories: humans and categories, not a query box.
+
+- **Featuring was the growth lever.** Apple’s Today / Apps / Games editorial (and Play’s Editors’ Choice and merchandising rows) could move an unknown app overnight. You did not “optimize” for it with a keyword. You shipped a distinctive icon, a clean product page, and you hoped. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) still calls this **editorial value**. Treat it as upside. It was never a weekly ASO ticket, and it still is not.
+- **Category browse was the index.** Users opened Games, Productivity, or Photography and scrolled. Your **primary category** decided which shelf you sat on. Apple still indexes the primary category for search ([App Store search](https://developer.apple.com/app-store/search/)); Play still uses category as metadata once intent is established. Choosing a fashionable but wrong category was already a rejection risk — [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Play’s [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy still punish it.
+- **Charts were popularity, not relevance.** Top Free / Top Paid / Top Grossing rewarded download velocity. That is why early “ASO” often meant buying installs to climb a chart, not matching a query. Play is still explicit: [Top Charts](https://support.google.com/googleplay/android-developer/answer/9958766) are popularity-heavy; search is relevance-heavy. Do not read a chart drop as a keyword failure.
+- **The listing was a catalog card.** Icon, name, a handful of screenshots, a star rating. There was no [subtitle](https://developer.apple.com/app-store/product-page/), no promotional text, no [custom product pages](https://developer.apple.com/app-store/custom-product-pages/), no [In-App Events](https://developer.apple.com/app-store/in-app-events/), no [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285). Conversion work existed (the icon had to work at small size). It was not a testable funnel yet.
+
+Working residue: browse, charts, and editorial still exist, and [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) still splits **App Store browse** from search. The early-days mistake is building the plan around being featured. The modern mistake is ignoring browse conversion because search is the main door.
+
 #### When store search became the main discovery channel
+
+Catalogs went from hundreds of apps to millions. Directories do not scale. Search does.
+
+Apple said the quiet part out loud when it launched [Search Ads](https://developer.apple.com/news/?id=09282016a) (now [Apple Ads](https://ads.apple.com/app-store)) in the U.S. in [September 2016](https://developer.apple.com/news/?id=09282016a): people already used the search box as the way into the store. The current [Apple Ads](https://ads.apple.com/app-store) placements copy still states that **70% of App Store visitors use search** and that **almost 65% of downloads happen directly after a search**. That is why this book treats the keyword field, the 30-character name, and the first three screenshots as the default growth lever — not Today-tab featuring.
+
+Play does not publish an equivalent percentage on [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766). It does say search results are heavily influenced by **relevance to the query**, including whether the query is a title or a category (and synonyms). In the [Play Console](https://play.google.com/console/) you still filter user-acquisition and store-listing reports by traffic source so *your* mix of search versus explore versus ads is visible.
+
+What changed in the job:
+
+- **Query matching replaced shelf position** as the thing you could work every week. Name, subtitle or short description, Apple’s hidden keywords, Play’s long description, and category became the index.
+- **Paid search sat next to organic search.** [Apple Ads](https://ads.apple.com/app-store) search-results units and [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) on Play share the screenshot and the conversion problem. They are labeled. They are not ASO. Their search-term reports are how you learn which queries convert.
+- **Charts and featuring did not disappear.** They became secondary. Optimize for search first, keep browse conversion from rotting, never plan the quarter around an editorial slot.
+
+If you remember one date: once [Search Ads](https://developer.apple.com/news/?id=09282016a) existed, Apple had already admitted search was the main discovery channel. Everything after that — shorter names, conversion tests, quality floors — is search-era ASO.
 
 ### From keyword stuffing to relevance and conversion
 
+Early ASO copied early SEO: put the query in the title as many times as the field allowed. Apple once let names run to 255 characters, then cut them to 50, then to **30** when the iOS 11 App Store added a [30-character subtitle](https://developer.apple.com/news/?id=06272017a). Play titles sat at 50 characters until [April 2021 guidance](https://android-developers.googleblog.com/2021/04/updated-guidance-to-improve-your-app.html) pre-announced a **30-character** cap, ranking-boast bans, and icon rules that [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723) now enforces.
+
+Stuffing died for three reasons, and they are still the working rules:
+
+1. **The stores shortened the fields on purpose.** A 30-character [Apple name](https://developer.apple.com/app-store/product-page/) cannot hold a comma-separated synonym list. A 30-character [Play title](https://support.google.com/googleplay/android-developer/answer/13393723) cannot either. Brand plus one job, or a distinctive name that still hints at the job. The rest of the query set goes to Apple’s [100-byte keyword field](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) or into Play’s [short](https://support.google.com/googleplay/android-developer/answer/13393723) and [full description](https://support.google.com/googleplay/android-developer/answer/13393723) as sentences.
+2. **Policy started matching the spam playbook.** [App Review](https://developer.apple.com/app-store/review/guidelines/) rejects competitor names, trademarks, irrelevant terms, and “app” / “game” filler in keywords. Play’s [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy forbids keyword spam, repetition, misleading competitor names, and “#1” / “Best of Play” copy in the title. [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) still says to use SEO practices in the description — then points at those policies. Stuffing is not a ranking hack that “might still work.” It is a blocked version.
+3. **Rank without conversion wasted the impression.** Once search results showed icon, name, subtitle or short description, stars, and up to three screenshots, a stuffed title that nobody tapped trained the store that the listing was a bad result. [App Store search](https://developer.apple.com/app-store/search/) names **user behavior** (downloads, ratings and reviews) next to text relevance. Play names **how users respond to results** next to metadata ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Conversion became a ranking input, not a vanity metric.
+
+What replaced stuffing, in working order:
+
+- **Relevance first.** Match the query in the fields the store actually indexes. Apple: name, subtitle, keywords, primary category. Play: title, short description, long description, category — in natural language.
+- **Conversion second.** Icon, first three screenshots, preview or feature graphic, rating. Later you got in-console tests ([Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) on Apple, [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) on Play) and pretests in [SplitMetrics](https://splitmetrics.com/) or [StoreMaven](https://www.storemaven.com/).
+- **Quality as a floor.** Crashes, ANRs, uninstalls, and (on Play) [Android vitals](https://developer.android.com/topic/performance/vitals) thresholds. A stuffed description on a crashing build is how you lose both stores at once.
+
+Do not copy a 2016 keyword-stuffed name onto a 2026 listing and call it “classic ASO.” The stores spent a decade making that move illegal or invisible.
+
 ### Significant algorithm and policy shifts
+
+Neither store publishes a named-update changelog. They publish ranking *sentences*, field limits, and policy pages, then they change the chrome around search. Read those. Track the listing in [App Store Connect](https://appstoreconnect.apple.com/), the [Play Console](https://play.google.com/console/), and an ASO suite such as [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), or [App Radar](https://appradar.com/) so you see *your* ranks move when the chrome moves. Do not treat a vendor “algorithm update” blog as Apple’s or Google’s formula.
 
 #### Apple App Store search and ranking changes
 
+Apple’s public ranking sentence is stable and short. [App Store search](https://developer.apple.com/app-store/search/) still says results use **text relevance** (title, subtitle, keywords, primary category) and **user behavior** (downloads, ratings and reviews, and more). The shifts that changed ASO were mostly *which fields exist* and *what search can show*.
+
+| When | What changed | What you do now |
+| --- | --- | --- |
+| 2008–2016 | Long names, keyword field, category, charts, featuring | Stop stuffing the name. The field is gone. |
+| [Sep 2016](https://developer.apple.com/news/?id=09282016a) | [Search Ads](https://developer.apple.com/news/?id=09282016a) (now [Apple Ads](https://ads.apple.com/app-store)) live in the U.S. | Search-term reports become keyword research. Subtract ads from [App Store Connect](https://appstoreconnect.apple.com/) “App Store search” before you claim organic lift. |
+| [Jun–Sep 2017](https://developer.apple.com/news/?id=06272017a) (iOS 11 App Store) | Name capped at 30 characters; [subtitle](https://developer.apple.com/app-store/product-page/) (30) indexed; [promotional text](https://developer.apple.com/app-store/product-page/) (170) is **not** indexed; extra previews; up to 20 promoted in-app purchases | Spend the subtitle on supporting intent. Never use promotional text as a keyword dump — Apple says it [does not affect search ranking](https://developer.apple.com/app-store/search/). |
+| 2018 | [iTunes Connect](https://developer.apple.com/app-store-connect/) becomes [App Store Connect](https://appstoreconnect.apple.com/) | Same console, new name. Ship metadata here. |
+| 2020 | [Privacy nutrition labels](https://developer.apple.com/app-store/app-privacy-details/) on the product page | Trust copy. Conversion, not a new keyword field. |
+| 2021 (iOS 15) | [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/), [custom product pages](https://developer.apple.com/app-store/custom-product-pages/), [In-App Events](https://developer.apple.com/app-store/in-app-events/) | Conversion tests in-console. Extra pages and events become search chrome (later in this chapter). |
+| Ongoing | Search results can include developer cards, [In-App Events](https://developer.apple.com/app-store/in-app-events/), promoted [in-app purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/), [custom product pages](https://developer.apple.com/app-store/custom-product-pages/), editorial, labeled [Apple Ads](https://ads.apple.com/app-store), and LLM-generated **app tags** from the metadata you entered | Write metadata a tag generator can summarize honestly. Still index only the documented text fields plus behavior. |
+
+What did **not** change, despite a decade of blogs:
+
+- **The description is still not the Apple search index.** [App Store search](https://developer.apple.com/app-store/search/) never added it. Write it for the product page (and for web search of the public listing).
+- **Improper keywords are still a common rejection.** Competitor names, trademarks, irrelevant terms ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), [App Store search](https://developer.apple.com/app-store/search/)).
+- **You still do not get a published weight** for downloads versus ratings versus the name. Ship accurate metadata, convert the impression, keep ratings fresh, read [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/).
+
 #### Google Play search, quality, and vitals changes
+
+Play’s public ranking page is longer than Apple’s and still not a formula. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) weights relevance, app-experience quality, editorial value, labeled ads, and the Play user experience differently by surface. Search is relevance-heavy. Charts are popularity-heavy.
+
+The shifts that changed ASO:
+
+- **2012 rebrand.** [Android Market](https://android.googleblog.com/2012/03/introducing-google-play-all-your.html) became [Google Play](https://play.google.com/) ([March 6, 2012](https://android.googleblog.com/2012/03/introducing-google-play-all-your.html)). The catalog, the console, and later the [Play Console](https://play.google.com/console/) reports you use today all sit on that store.
+- **Full-text listing, with a spam policy.** Play reads title, developer name, and description ([App visibility and discovery](https://support.google.com/googleplay/android-developer/answer/9042516), [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)). That invited stuffing. [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723) and the [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy then forbade it: no synonym walls, no ranking boasts, no “Free” / “No Ads” deal copy in the title, no misleading competitor names.
+- **Title 50 → 30 (2021).** Google [pre-announced](https://android-developers.googleblog.com/2021/04/updated-guidance-to-improve-your-app.html) a 30-character title, unique/recognizable icons, and preview-asset guidelines for home-surface eligibility. The live cap is in [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723). Same brutal title-tag sport as Apple, except Play still indexes the body.
+- **Quality became discoverability.** [Android vitals](https://developer.android.com/topic/performance/vitals) (user-perceived crash rate, user-perceived ANR rate, battery, and further core vitals) **affect visibility on [Google Play](https://play.google.com/)**. Exceed a bad-behavior threshold and Play may reduce discovery and show a listing warning. Play generally uses the last **28 days** ([Play Console vitals help](https://support.google.com/googleplay/android-developer/answer/9844486)). A metadata win on a crashing build is not a win.
+- **Core value, not only crashes.** Play documents a **DAU / MAU** threshold (8%) as a core-value signal; miss it and you may see a listing warning and lose eligibility on some surfaces ([Play Console vitals help](https://support.google.com/googleplay/android-developer/answer/9844486)). Retention is ASO on Play, not a separate “product” report you ignore.
+- **Experiments and extra listings.** [Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) let you A/B default graphics and localized text. [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) vary copy by country or ads traffic. They are conversion tools. They are not a second Play index.
+- **Data safety.** The [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) form is trust copy on the listing, parallel to Apple’s privacy labels. Fill it accurately. It is not a keyword field.
+
+Intent matching is the Play-specific algorithm story. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) says Play first decides whether the query is a **title** or a **category** (including synonyms), then uses metadata plus quality and how users respond. Narrow brand queries try to return that title. Broad queries are a quality fight. That is why a stuffed comma list fails twice: policy, and it does not look like the job the user typed.
 
 ### The user-focused evolution of store listings
 
+Once search was the door, the product page became the landing page. Stores stopped treating the listing as a static catalog card and started treating it as a conversion funnel you can test, plus a quality contract after the install. ASO that only edits keywords is stuck in 2014.
+
 #### Screenshots, preview video, and product-page experiments
+
+Search hits grew screenshots. [App Store search](https://developer.apple.com/app-store/search/) shows your rating and **up to three screenshots or an app preview**, depending on platform and orientation. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) is blunt: the first one to three images appear in search when no preview is available, so they have to carry the essence. Play surfaces graphic assets and the [short description](https://support.google.com/googleplay/android-developer/answer/13393723) on home and search; the [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151) is the wide still behind the listing.
+
+Then the stores gave you experiments instead of opinions:
+
+- **[Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) (Apple, iOS 15+).** Test up to three treatments (icon, screenshots, [app previews](https://developer.apple.com/app-store/app-previews/)) against the original. Traffic is a random percentage; a person stays on the same treatment. Tests run up to 90 days. Read results in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/). Apply a winner only when confidence is actually there (Apple’s own UI talks in 90% confidence). Alternate icons must live in the binary.
+- **[Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) (Play).** Default-graphics tests (icon, feature graphic, screenshots) or localized tests that can include descriptions. One default-graphics experiment or up to five localized experiments at a time. Target metric is unique install / open / pre-register clicks — not a vanity “ASO score.”
+- **Pretests when store traffic is too thin.** [SplitMetrics](https://splitmetrics.com/) and [StoreMaven](https://www.storemaven.com/) sit outside the store so you can kill a bad first screenshot before you burn a review cycle. They do not replace in-console tests. They reduce how often you ship a loser.
+
+Working rules that came with this era:
+
+- **The first three frames are the ad you do not pay for.** If the UI in frame one does not match the app, conversion falls before rank does.
+- **Preview video is optional and not free.** An [app preview](https://developer.apple.com/app-store/app-previews/) that autoplays in search can raise or *hurt* conversion. Test it. Apple’s own PPO overview exists because the winner is not obvious.
+- **Do not test name, subtitle, and screenshots in the same week** and then guess which one moved [App Store Connect](https://appstoreconnect.apple.com/) conversion. One change you can attribute, same as the rest of this book.
+
+Creative testing is its own later chapter. The history point is: conversion became a first-class ASO surface when the stores put screenshots in the search hit and then handed you an experiment console.
 
 #### Retention, crashes, and post-install quality as ranking signals
 
+The stores noticed that a download is not a success if the person immediately uninstalls, one-stars you, or never opens the app. Post-install quality moved from “engineering’s problem” into the ranking and discoverability sentence.
+
+**[Google Play](https://play.google.com/) is explicit.**
+
+- [Android vitals](https://developer.android.com/topic/performance/vitals): core vitals **affect visibility**. User-perceived crash rate and ANR rate have overall and per-device bad-behavior thresholds (for example 1.09% / 0.47% overall on the current vitals page). Exceed them and Play may suppress discovery and warn on the listing.
+- [Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486): last **28 days**, daily updates, opt-in devices only. DAU / MAU below **8%** can warn on the listing and block some surfaces.
+- [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766): quality of the app experience is a named organizing factor. Broader queries use quality and how users respond.
+
+**[Apple App Store](https://www.apple.com/app-store/) is shorter and still behavioral.**
+
+- [App Store search](https://developer.apple.com/app-store/search/) and [Discovery on the App Store](https://developer.apple.com/app-store/discoverability/) name downloads, ratings, and reviews as ranking inputs. They do not publish a crash threshold the way Play publishes vitals. They do not need to: a crashy release writes one-star reviews and uninstalls, which *are* in the sentence.
+- Ratings also sit **in the search hit**, so they move conversion as well as rank. Recency beats a lifetime average you cannot explain.
+
+Working rules that this era made non-optional:
+
+- **Check vitals in the same week you change a Play title.** A metadata ship during a crash spike is how you misread the experiment.
+- **Do not buy junk density to “push rank.”** Velocity can help; junk velocity feeds uninstalls and one-stars. That is the store version of a link scheme, and both stores admit to using the resulting behavior.
+- **Retention is an ASO input on Play** (DAU / MAU) and a conversion/review input on Apple. The Technical Quality chapter is not a side quest.
+
 ### Recent ranking surface changes
+
+Search stopped being “one default product page, text fields only.” Apple in particular turned extra metadata — caption-like screenshot text, [custom product pages](https://developer.apple.com/app-store/custom-product-pages/), [In-App Events](https://developer.apple.com/app-store/in-app-events/), promoted [in-app purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/) — into things that can appear *in the search results themselves*. Play’s extras ([custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158)) are still mostly conversion pages, not a second index. Read vendor docs first; treat suite blogs as hypotheses you verify in first-party reports.
 
 #### Indexed screenshot captions
 
+Screenshots were a conversion surface for years. The live debate is whether the **text printed on them** is also a discovery surface.
+
+What is documented:
+
+- Apple shows up to three screenshots (or a preview) in search ([App Store search](https://developer.apple.com/app-store/search/), [Creating Your Product Page](https://developer.apple.com/app-store/product-page/)). Caption-like overlay text is therefore visible in the result even if it is never “indexed.”
+- Apple’s public text-relevance list is still **title, subtitle, keywords, and primary category**. Screenshot captions are **not** on that list.
+- Play’s discovery pages talk about graphic assets and descriptions. They do not document OCR of screenshot type as a ranking field.
+
+What ASO suites reported: from June 2025, [Appfigures](https://appfigures.com/resources/guides/app-store-algorithm-update-2025) argued Apple had started extracting caption text and using it in ranking; [AppTweak](https://www.apptweak.com/en/aso-blog/app-store-ranking-factors) repeated the discussion and noted **no official confirmation**. Controlled tests in the industry have been thin. This book does not promote caption stuffing as a substitute for the keyword field.
+
+Working rules until Apple adds captions to [App Store search](https://developer.apple.com/app-store/search/):
+
+- **Write captions for the tap first.** Benefit-led, readable at small size, localized. That conversion job is not a hypothesis.
+- **Do not treat overlay text as a 100-byte keyword field.** Repeating a synonym wall across frames is ugly, may hurt conversion, and is not a documented rank lever.
+- **If a query you care about appears only on a screenshot,** still put it in a field Apple actually names (name, subtitle, keywords) or, on Play, in the title / descriptions.
+- **Track caption changes** the same way you track metadata: date, locale, old → new, then ranks and conversion in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) and suites such as [AppTweak](https://www.apptweak.com/) or [Appfigures](https://appfigures.com/). A later Visual Assets chapter returns to caption text as a ranking *surface you design for*, not a secret index.
+
 #### Custom product pages in organic search
+
+[Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) (iOS 15) started as extra landing pages: up to **70** additional versions, unique URLs, different screenshots / promotional text / previews, for ads, email, and deep links. Then Apple wired them into search.
+
+[App Store search](https://developer.apple.com/app-store/search/) and the [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) overview say you can **assign keywords** so a custom page appears in organic search for those terms **instead of** the default product page. Each keyword combination must be unique to one page and must match that page’s intent. Deep links on custom pages are supported on iOS 18 / iPadOS 18+. Metadata still goes through [App Review](https://developer.apple.com/app-store/review/guidelines/), independent of a binary.
+
+That is not “unlimited landing pages.” It is assigned extras on **one app**:
+
+- **Default page** still carries the name, subtitle, and hidden keyword field that apply to the app as a whole.
+- **Custom page** wins the *creative* for the assigned query. Use it when the screenshot story for “yoga for sleep” is the wrong story for “office stretch,” not when you want a second 30-character name.
+- **[Apple Ads](https://ads.apple.com/app-store)** can land on a custom page. Paid and organic can therefore share a creative without forcing that creative onto every generic query.
+- Measure each page in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) (impressions, downloads, conversion, retention). Kill pages that do not convert. Limits, maintenance, and wasted pages are a later chapter.
+
+**Play’s analog is not the same index trick.** [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) (up to 50) tailor name, icon, descriptions, and graphics by country, user state, or ads traffic. They improve conversion for a targeted audience. They do **not** give you a second Play search index. Do not expect a keyword-targeted Play listing to rank you for that keyword the way an Apple custom page can appear for assigned terms.
 
 #### In-app events and in-app purchase names as metadata
 
+Two more Apple surfaces turned in-app content into store-search chrome. Both have their own copy budgets. Both can show **in search results**, not only on the product page.
+
+**[In-App Events](https://developer.apple.com/app-store/in-app-events/)** (iOS 15)
+
+- Event cards: image or video, **event name (30 characters)**, **short description (50)**, badge, optional notification. Details page: **long description (120)** plus media.
+- Discovery: product page, search, Today / Apps / Games. In search, people who **already downloaded** the app may see the event card; people who have not see screenshots or previews instead. People can also search for the event itself.
+- Configure in [App Store Connect](https://appstoreconnect.apple.com/): up to 15 approved events, 10 live, review independent of a version, deep link required, duration up to 31 days, promote up to 14 days before start.
+- Metadata rules look like listing rules: no “#1,” no prices, no all-caps, no using the description to promote the whole app. [App Review](https://developer.apple.com/app-store/review/guidelines/) rejects the event the same way it rejects a subtitle.
+- Measure in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/): event impressions, details views, downloads attributed to the event, notification opt-ins.
+
+**Promoted [in-app purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/)** (product page since iOS 11; search chrome since)
+
+- Promote up to **20** IAPs at a time. They appear on the product page, can appear in search, and may be featured. A tap by someone who does not have the app prompts a download, then continues the purchase in-app.
+- Copy: **display name** (short, understandable, tied to the app — include duration on subscriptions) and a **description** that distinguishes the offer, plus a 1024×1024 promotional image that is **not** a screenshot and should not be text-heavy. Consumable IAPs **do not** appear in search results.
+- This is metadata. “100 gems” is a wasted 30-character slot. “Pro monthly — 30 days” is a searchable offer name. Do not stuff competitor terms here; [App Review](https://developer.apple.com/app-store/review/guidelines/) still applies.
+
+Play does not ship In-App Events or promoted-IAP search cards of this shape. On Play, in-app products stay inside the app and the [Play Console](https://play.google.com/console/); store discovery still runs through the listing, [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158), and labeled [App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en). Do not invent an Apple event name and paste it into the Play short description as if it were a new index.
+
 ### Summary: History and Evolution of ASO
+
+We covered how ASO moved from directory browse and featuring (2008–early 2010s) to search as the main discovery channel, how keyword stuffing lost to relevance plus conversion plus policy, and how [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/) each changed the fields, the chrome, and the quality floors. Recent surfaces — screenshot captions (conversion first, indexing unconfirmed), [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) in organic search, [In-App Events](https://developer.apple.com/app-store/in-app-events/), and promoted [in-app purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/) — are extras on top of the same two consoles. Next, we will walk through Core Principles of ASO.
 
 ## Core Principles of ASO
 
