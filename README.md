@@ -963,23 +963,212 @@ We covered how ASO moved from directory browse and featuring (2008–early 2010s
 
 ## Core Principles of ASO
 
+Stores do not publish a ranking formula. They publish a short list of inputs: the text you submit, how people behave when they see you, and whether the app is still good after they install. This chapter is the working model for the rest of the book. Metadata, behavior, and quality are three signal buckets. Relevance, intent, and category are how the store decides you belong in the result at all. Paid user acquisition shares the keywords and the product page; it does not share the report. The loop that ties it together is research, ship, measure, repeat.
+
+You already saw these pieces arrive in the history chapter. Here they become a checklist. Later chapters fill each field, each experiment, and each report. Do not wait for a vendor “ASO score.” Work the signals the [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/) actually named, in [App Store Connect](https://appstoreconnect.apple.com/) and the [Google Play Console](https://play.google.com/console/).
+
 ### Metadata signals you control
+
+Metadata is everything you type, upload, or pick in [App Store Connect](https://appstoreconnect.apple.com/) and the [Google Play Console](https://play.google.com/console/) that the store can read. It is the only bucket you can change on a Tuesday without waiting for users. Rank still needs the other buckets. Metadata without conversion is a well-indexed listing nobody taps.
+
+**[Apple App Store](https://www.apple.com/app-store/) — what [App Store search](https://developer.apple.com/app-store/search/) names as text relevance**
+
+- **App name (30 characters):** the title tag and the H1. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) says it plays a critical role in discovery.
+- **Subtitle (30 characters):** visible under the name. Indexed. Supporting intent, not a second copy of the name.
+- **Keywords ([100 bytes](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)):** hidden, comma-separated, no spaces after commas. [App Store search](https://developer.apple.com/app-store/search/) describes the same limit as 100 characters; for English they agree, for accented or CJK text you count bytes. Do not repeat the name, subtitle, or category.
+- **Primary category:** indexed. Wrong category is a relevance miss and an [App Review](https://developer.apple.com/app-store/review/guidelines/) risk.
+- **Not search-indexed (conversion copy):** description (4,000 characters) and promotional text. Apple says promotional text [does not affect search ranking](https://developer.apple.com/app-store/search/).
+- **Search chrome you also write:** [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) with assigned keywords, [In-App Events](https://developer.apple.com/app-store/in-app-events/) names, promoted [in-app purchase](https://developer.apple.com/app-store/promoting-in-app-purchases/) display names. Extra fields, same review queue.
+
+**[Google Play](https://play.google.com/) — what [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) and [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) name as metadata**
+
+- **Title (30 characters):** strongest text signal. Unique, accurate, no ranking boasts ([Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723), [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+- **Short description (80 characters):** visible without a tap on many surfaces. Indexed.
+- **Full description (4,000 characters):** indexed. Natural language. Google’s own anti-example is a synonym wall.
+- **Category, developer name, graphic assets:** Play uses them once intent is established. Developer name is a discovery factor ([App visibility and discovery](https://support.google.com/googleplay/android-developer/answer/9042516)).
+- **[Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158):** conversion pages by country or ads traffic. Not a second Play search index.
+
+**Visual assets are metadata you control for conversion**, even when they are not on Apple’s text-relevance list: icon, first three screenshots, [app preview](https://developer.apple.com/app-store/app-previews/), Play [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151). They appear in the search hit. That is the snippet. Test them with [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) and [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285), or pretest in [SplitMetrics](https://splitmetrics.com/) or [StoreMaven](https://www.storemaven.com/) when store traffic is thin.
+
+| Field | Apple search? | Play search? |
+| --- | --- | --- |
+| Name / title (30) | Yes | Yes |
+| Subtitle (30) / short description (80) | Yes | Yes |
+| Hidden keyword field | Yes (100 bytes) | Does not exist |
+| Long description (4,000) | No (product page + web) | Yes |
+| Promotional text | No | n/a |
+| Primary category | Yes | Yes (after intent) |
+| Icon, first three screenshots | Conversion in the search hit | Conversion in the search hit |
+
+Working rules:
+
+- **Ship the fields the store indexes.** Apple: name, subtitle, keywords, primary category. Play: title, short description, long description, category — in sentences.
+- **Do not invent a secret field.** Screenshot captions convert first; they are not on Apple’s published text-relevance list. Promotional text is not a keyword dump.
+- **Count characters and bytes.** Repeating a token across Apple fields wastes budget. Stuffing Play is policy, not density.
+- **Localize as extra budget, not as an afterthought.** Additional Apple locales buy extra keyword fields. Play [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) buy country-specific conversion copy.
+- **Keep a rollback.** Date, store, locale, field, old → new. Some Apple fields need a version and [App Review](https://developer.apple.com/app-store/review/guidelines/). Play listing edits can still be rejected.
+
+Research the words in [Apple Ads](https://ads.apple.com/app-store) search-term reports, [Play Console](https://play.google.com/console/) acquisition reports, store autosuggest, and suites such as [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/). The Keyword Research and Metadata Optimization chapters are where those lists land. This chapter’s job is: metadata is the lever you pull first, and only in fields the vendor named.
 
 ### Behavioral signals the stores measure
 
+You cannot type a behavioral signal into a form. The stores watch what people do after they see you. Apple’s public ranking sentence puts **user behavior** next to text relevance: downloads, ratings and reviews, and more ([App Store search](https://developer.apple.com/app-store/search/), [Discovery on the App Store](https://developer.apple.com/app-store/discoverability/)). Play puts **how users respond to results** next to metadata, and weights it more on broader queries ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) is blunt: apps are ranked on a combination of ratings, reviews, downloads, and other factors whose weights Google does not publish.
+
+What that means in working order:
+
+1. **Conversion of the impression.** Icon, first three screenshots, subtitle or short description, and stars decide the tap. A #3 that converts will often beat a #1 that does not, and both stores watch that behavior. Read it in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) (filter by source type) and [Play Console store listing reports](https://support.google.com/googleplay/android-developer/answer/9859173).
+2. **Downloads (velocity and quality).** Neither store says “paid downloads do not count.” A burst of installs can help. A burst of installs from people who immediately uninstall or one-star you feeds the same behavioral bucket. Do not buy junk traffic to “push rank.”
+3. **Ratings and reviews.** They sit in the search hit, so they move conversion as well as rank. Recency and quality beat a lifetime average you cannot explain. Play also treats ratings, reviews, and engagement as user feedback that helps it understand the app ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Apple is tighter on the words you entered; ratings still matter on the hit.
+4. **Engagement after the tap.** Opening, keeping, rating. Play is more explicit (DAU / MAU as a core-value signal — next section). Apple is shorter and still behavioral: a crashy release writes one-stars, which *are* in the sentence.
+
+| Signal | Apple names it | Play names it | Where you read it |
+| --- | --- | --- | --- |
+| Text relevance | Title, subtitle, keywords, primary category | Title, description, category (after intent) | The listing itself |
+| Downloads | User behavior | Ratings, reviews, downloads, other factors | [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/), [Play Console](https://play.google.com/console/) |
+| How users respond | Implied in conversion / ratings | Explicit for broader queries | Listing reports, filtered by source |
+| Ratings and reviews | Number and quality; shown in search | Ratings, reviews, engagement | Same consoles; later Ratings chapter |
+
+Working rules:
+
+- **Diagnose the funnel before you rewrite keywords.** High impressions and a weak conversion rate is a listing problem. Strong conversion and no impressions is a relevance or rank problem.
+- **Filter source type.** [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) **App Store search** includes views and downloads from [Apple Ads](https://ads.apple.com/app-store) in search results. Play keeps ads and referrals apart from organic store traffic; spend and CPI live in [Google Ads](https://ads.google.com/).
+- **Velocity is not a strategy.** It is a side effect of converting the right queries. Paid UA that lands on a weak product page trains you (and the store) that the listing does not convert.
+- **Do not treat a suite “ASO score” as behavior.** [AppTweak](https://www.apptweak.com/) and [Sensor Tower](https://sensortower.com/) are useful for ranks and competitors. First-party conversion is the store analog of [Search Console](https://search.google.com/search-console).
+
+Behavior is why ASO is not a metadata-only sport. The Visual Assets and Ratings chapters are how you move this bucket on purpose.
+
 ### Quality and trust signals after the install
+
+A download is not a success if the person immediately uninstalls, one-stars you, or never opens the app. Post-install quality is ASO because both stores use it to decide whether you deserve the next impression.
+
+**[Google Play](https://play.google.com/) is explicit.**
+
+- **[Android vitals](https://developer.android.com/topic/performance/vitals):** core vitals **affect visibility**. User-perceived crash rate and ANR rate have overall and per-device bad-behavior thresholds. Exceed them and Play may suppress discovery and warn on the listing ([Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486), [technical quality requirements](https://support.google.com/googleplay/android-developer/answer/17492799)). Play generally uses the last **28 days**.
+- **DAU / MAU:** Play documents an **8%** core-value threshold. Miss it and you may see a listing warning and lose eligibility on some surfaces ([Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486)).
+- **[Data safety](https://support.google.com/googleplay/android-developer/answer/10787469):** trust copy on the listing. Fill it accurately. It is not a keyword field.
+- **[App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766):** quality of the app experience is a named organizing factor. Broader queries use quality and how users respond.
+
+**[Apple App Store](https://www.apple.com/app-store/) is shorter and still behavioral.**
+
+- [App Store search](https://developer.apple.com/app-store/search/) does not publish a crash threshold. It does not need to: a crashy release writes one-star reviews and uninstalls, which *are* in the ranking sentence.
+- **[Privacy nutrition labels](https://developer.apple.com/app-store/app-privacy-details/)** sit on the product page. Conversion and trust, not a new index.
+- Ratings also sit **in the search hit**, so they move conversion as well as rank.
+
+Trust copy and compliance are quality’s public face:
+
+- Honest screenshots that match the app ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+- No ranking boasts, no “Free” / “No Ads” deal copy in the Play title, no competitor names in Apple keywords.
+- Age ratings, content ratings, permission copy. A rejected version pauses every ASO test you had in flight.
+- Release cadence: a listing that has not shipped in a year looks abandoned. A listing that ships a crashing build every week looks worse.
+
+Working rules:
+
+- **Check vitals in the same week you change a Play title.** A metadata ship during a crash spike is how you misread the experiment.
+- **Do not buy junk density.** Velocity can help; junk velocity feeds uninstalls and one-stars.
+- **Retention is an ASO input on Play** (DAU / MAU) and a conversion/review input on Apple. The Technical Quality chapter is not a side quest.
+- **Privacy and data-safety forms are listing copy.** Incomplete or dishonest answers cost taps even when they do not change the keyword field.
 
 ### Relevance, intent, and category fit
 
+Before the store ranks you, it decides whether you belong in the result. That decision is relevance: does this listing mean the job the person typed? Intent is the job. Category is the shelf you claimed.
+
+**Three intents, three tickets** (same split you already know from SEO, store-shaped):
+
+- **Brand:** they typed your name or a close variant. Play tries to return that title ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Apple is lexical: if the name is in the query, you should be in the set. Do not spend the 30-character title on a category phrase if the brand is what people type — unless the brand is unsearchable.
+- **Category / job:** “photo editor,” “habit tracker.” Play detects category intent and synonyms. Apple matches the words you entered in name, subtitle, keywords, and primary category. This is where most ASO work lives.
+- **Competitor:** they typed a rival. You may appear as a neighbor (similar apps, “you might also like”). You may not put their name in Apple keywords or as misleading Play copy — [App Review](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) reject it.
+
+**Category is indexed and it is conversion.**
+
+- Apple indexes the **primary category** for search ([App Store search](https://developer.apple.com/app-store/search/)). Pick the honest shelf. A fashionable but wrong category is a rejection risk and puts you next to the wrong competitors on browse and charts.
+- Play uses category as metadata once intent is established. Similar-apps rows are a discovery channel you influence mainly by category fit, quality, and being a reasonable neighbor — not by stuffing the title.
+- Secondary category (Apple) and Play tags help browse and “also like.” They are not a second 100-byte keyword field.
+
+**Fit is a conversion test.** If the first three screenshots and the subtitle promise a different job than the query, people bounce. That bounce is a behavioral signal. Relevance you cannot convert is wasted budget.
+
+Working rules:
+
+- **Match the query in the fields the store reads**, then convert the people who matched.
+- **Do not copy an Apple list onto Play.** Play’s synonym matching does not excuse a comma dump. Apple’s tightness does not excuse a Play essay that never says the job in the title.
+- **One primary job per default listing.** Extra intents belong on [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) (Apple, assigned keywords) or [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) (Play, country / ads) — still one app.
+- **Research per store and per country.** Intent words are local. The Localization chapter is that work. The principle starts here: a German query is not a translated English field.
+
 ### ASO versus user acquisition
+
+ASO is unpaid placement and conversion of the listing. User acquisition (UA) is paid traffic you buy to the same listing, or to a [custom product page](https://developer.apple.com/app-store/custom-product-pages/) / [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158). They share keywords, screenshots, and often a budget meeting. They do not share a ranking formula, a report, or a job description. If you cannot say whether an install was organic search or a search-results ad, you cannot tell whether ASO worked.
+
+This book is not an ads course. You still need the split, because paid search-term reports are how you learn which queries convert, and because paid velocity can move (or poison) the behavioral bucket.
 
 #### Shared keywords, separate jobs
 
+The query the person types is the same. What you do with it is not.
+
+| | ASO (organic) | UA (paid) |
+| --- | --- | --- |
+| Job | Rank and convert the default listing (and assigned extras) | Buy an attributed install, action, or value at a cost you accept |
+| Surface | Unpaid search, browse, similar apps, editorial | Labeled [Apple Ads](https://ads.apple.com/app-store); [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) on Play, [Google Search](https://www.google.com/), [YouTube](https://www.youtube.com/), and the [Google Display Network](https://ads.google.com/home/campaigns/display-ads/) |
+| Keywords | Name, subtitle, Apple keyword field, Play descriptions | Campaign keywords, [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match), Google’s automated matching |
+| Creative | Default product page; Apple [PPO](https://developer.apple.com/app-store/product-page-optimization/); Play [experiments](https://support.google.com/googleplay/android-developer/answer/12053285) | Same assets, or a custom page / listing attached to the ad |
+| Report | [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) (filtered), [Play listing / acquisition reports](https://support.google.com/googleplay/android-developer/answer/9859173) | [Apple Ads](https://ads.apple.com/app-store), [Google Ads](https://ads.google.com/), plus your MMP |
+| When spend stops | Listing can still rank | Traffic stops |
+
+How they feed each other, in working order:
+
+- **Paid search terms are organic candidates.** A query that converts in [Apple Ads](https://ads.apple.com/app-store) [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match) or in [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) is evidence for the keyword field or the Play title/description. Ad appearance is not organic rank.
+- **Organic conversion rate prices paid traffic.** Ads that land on a weak product page make CPI look like a media problem when it is a listing problem. Fix the listing before you scale spend.
+- **Do not let one campaign rewrite the default listing.** Use [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) and [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) when the screenshot story for a paid audience is the wrong story for generic search.
+- **Shared keywords, separate owners is a process failure.** The queries are shared. The jobs are not. Run one research sheet, two destinations: organic fields and paid campaigns.
+
+The Paid User Acquisition and Organic ASO chapter is the system. This chapter’s principle: UA is a research instrument and a velocity source. It is not a substitute for the listing.
+
 #### Measuring organic lift without mixing paid vanity metrics
+
+The failure mode is claiming “ASO worked” on a chart that still contains ads.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- In [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/), the **App Store search** source type *includes views and downloads from ads that appear in App Store search results*. Apple also notes on [App Store search](https://developer.apple.com/app-store/search/) that Apple Ads performance shows up in App Analytics.
+- Subtract [Apple Ads](https://ads.apple.com/app-store) attributed installs (or read [Insights](https://ads.apple.com/app-store/help/reporting/0091-explore-and-visualize-insights)) before you call a metadata change an organic win.
+- Filter browse versus search. Do not “fix keywords” because browse conversion fell.
+
+**[Google Play](https://play.google.com/)**
+
+- Keep ads and referrals apart from organic store traffic in the [Play Console](https://play.google.com/console/). Store listing reports are not [Google Ads](https://ads.google.com/) campaign reports. Play is explicit about that.
+- Read spend, CPI, and ad-attributed installs in [Google Ads](https://ads.google.com/). [App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) can appear on Play search, similar apps, and home — labeled, but easy to mix if you only watch “store listing visitors.”
+
+**MMPs and rank trackers are extra lenses, not the organic source of truth.**
+
+- [AppsFlyer](https://www.appsflyer.com/), [Adjust](https://www.adjust.com/), and [Branch](https://www.branch.io/) attribute paid and owned channels. They will disagree with store-reported organic. That overlap is a later Analytics chapter. The principle now: store-reported organic is what you use to judge the listing; MMP organic is what you use to judge the mix. Do not average them into one vanity number.
+- Suites such as [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) track keyword ranks. A rank move with no first-party impression or download move is a tracking curiosity, not a business outcome.
+
+Working rules:
+
+- **One change, then a filtered chart.** Date the metadata or creative ship. Read organic search impressions, conversion, and downloads with paid removed.
+- **Rank is a means.** Downloads that stay, rate, and pay are the goal.
+- **Do not use unsplit “search” as the ASO scoreboard.** You already know not to read [Google Ads](https://ads.google.com/) as [Search Console](https://search.google.com/search-console). Same split, store dashboards.
 
 ### The working loop: research, ship, measure, repeat
 
+ASO is not a launch checklist. It is a cadence. The four steps are the same every week; the artifact you ship changes.
+
+1. **Research.** Collect queries people actually type: store autosuggest, competitor listings, [Apple Ads](https://ads.apple.com/app-store) search-term reports (including [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match)), [Play Console](https://play.google.com/console/) acquisition reports, and suites such as [AppTweak](https://www.apptweak.com/) or [Sensor Tower](https://sensortower.com/). Score for demand versus difficulty versus relevance versus conversion. Pick one primary job for the default listing. Note one problem: impressions down, conversion down, a query ads convert and organic does not, a locale that lags, or a vitals warning.
+2. **Ship.** One change you can attribute, in the fields the store actually indexes (or on the conversion surface you meant to test). A keyword-field pass, a screenshot swap, promotional text, a Play short-description line, or a vitals fix — not all of them on the same day. Keep the previous copy. Some Apple fields need a version and [App Review](https://developer.apple.com/app-store/review/guidelines/). Play listing edits can ship without a new App Bundle and can still be rejected.
+3. **Measure.** Wait through indexing and a weekday/weekend cycle. Read first-party search and listing numbers in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) (filter source type; subtract [Apple Ads](https://ads.apple.com/app-store)) and the [Play Console](https://play.google.com/console/) store listing / user-acquisition reports. Check [Android vitals](https://developer.android.com/topic/performance/vitals) in the same window as a Play metadata change. Rank trackers are a supplement.
+4. **Repeat.** Record what you shipped (date, store, locale, field, old → new) so the next rank drop has a timeline. Keep what moved organic numbers. Roll back what did not. Start the next ticket from evidence, not from a blog that said “refresh metadata monthly.”
+
+Guardrails that keep the loop honest:
+
+- **Do not thrash the Apple keyword field every other day.** Indexing is not instant. Competitive queries take longer.
+- **Do not test name, subtitle, and screenshots in the same week** and then guess which one moved conversion.
+- **Quality is a loop input.** A crashing build invalidates the metadata experiment. Fix vitals first.
+- **Two stores, two loops.** An Apple-only sheet is not a Play strategy. Run both every cycle.
+- **Agents can draft; you still ship.** A model can propose copy. You still verify against the live listing in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) before you submit. Never let a model invent a rank.
+
+Update when the evidence says so. Dead listings are the ones nobody measured.
+
 ### Summary: Core Principles of ASO
+
+We covered the working model: metadata signals you control, behavioral signals the stores measure, quality and trust after the install, and relevance / intent / category as the matching layer. ASO and user acquisition share keywords and the product page; they do not share a report — subtract [Apple Ads](https://ads.apple.com/app-store) and [Google Ads](https://ads.google.com/) before you claim organic lift. The operating system is research, ship, measure, repeat, in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/). Next, we will walk through App Store Search Basics.
 
 ## App Store Search Basics
 
