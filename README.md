@@ -1172,33 +1172,308 @@ We covered the working model: metadata signals you control, behavioral signals t
 
 ## App Store Search Basics
 
+The last chapter named the signal buckets. This chapter is the index: which fields each store actually reads when someone types a query, which ranking inputs you can still move after you are in the set, and how browse, charts, similar apps, and search suggestions differ from query matching.
+
+You already know search is the default door and that Apple is lexical while Play is closer to full-text. Here we walk the fields in [App Store Connect](https://appstoreconnect.apple.com/) and the [Google Play Console](https://play.google.com/console/) the way the vendors named them. Keyword lists, scoring, and research tools are the next chapter. Do not wait for a leaked formula. Ship the fields [App Store search](https://developer.apple.com/app-store/search/) and [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) publish, convert the impression, and read first-party reports.
+
 ### How Apple App Store search indexes your listing
+
+[Apple App Store](https://www.apple.com/app-store/) search is a closed index of the record you submit. There is no crawl of your marketing site. [App Store search](https://developer.apple.com/app-store/search/) names the text-relevance inputs: **title, subtitle, keywords, and primary category**. The same page now also says the optional **secondary category** is indexed. User behavior (downloads, ratings and reviews, and more) ranks you inside the matching set.
+
+What that means in practice: if a token is not in those fields, [App Store search](https://developer.apple.com/app-store/search/) has no documented reason to retrieve you for it. The 4,000-character description, promotional text, What’s New, and URLs do other jobs. Extra chrome — [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) with assigned keywords, [In-App Events](https://developer.apple.com/app-store/in-app-events/), promoted [in-app purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/), LLM-generated app tags — can appear *in* search results. They do not replace the name, subtitle, and hidden keyword field.
+
+Apple can generate **app tags** from the metadata you entered in [App Store Connect](https://appstoreconnect.apple.com/). You do not type the tags. You still write the fields the tags are generated from.
 
 #### App name, subtitle, and the hidden keyword field
 
+These three fields are the lexical ticket. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) says the name plays a critical role in discovery. [App Store search](https://developer.apple.com/app-store/search/) puts subtitle and keywords next to it. [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) adds that the app is already searchable by **app name and company name**, so you should not duplicate those values in the keyword list.
+
+**App name (30 characters)**
+
+- Visible in the search hit, on the product page, and on the home screen after install.
+- Brand plus one primary job, or a distinctive name that still hints at the job. Generic names lose the 30-character war.
+- Indexed. If the query is your brand, the name should contain it. If the query is the job and the brand is unsearchable, the name has to carry the job — you do not get a second 30-character title.
+- [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) reject misleading names, ranking boasts, and competitor terms. A rejected name is not a ranking experiment; it is a blocked version.
+
+**Subtitle (30 characters)**
+
+- Visible under the name in search and on the product page. Indexed.
+- Supporting intent, not a second copy of the name. If the name is the brand, the subtitle is the job. If the name is the job, the subtitle is the differentiator.
+- Do not burn it on “The best app for…” copy. Apple’s search page is explicit that promotional text does not affect ranking; the subtitle *does*, so treat it as a second title tag, not as a slogan.
+
+**Keywords ([100 bytes](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/))**
+
+- Hidden. Users never see this field. [App Store search](https://developer.apple.com/app-store/search/) describes the same limit as 100 characters; for English they agree, for accented or CJK text you count **bytes** in [App Store Connect](https://appstoreconnect.apple.com/).
+- Comma-separated, **no spaces after commas**. You may use spaces inside a phrase (`Real Estate`). Each term must be greater than two characters.
+- Do not repeat the name, subtitle, category, or company name. Apple already indexes those. Repeats waste budget; they do not add density.
+- Skip plurals of words you already have, filler (`the`, `to`), generic `app` / `game`, and special characters unless they are the brand.
+- [App Review](https://developer.apple.com/app-store/review/guidelines/) rejects trademarked terms, celebrity names, competing app names, irrelevant terms, and offensive copy. Improper keywords are a common rejection reason.
+
+| Field | Limit | Visible in search hit? | Indexed for [App Store search](https://developer.apple.com/app-store/search/)? |
+| --- | --- | --- | --- |
+| App name | 30 characters | Yes | Yes |
+| Subtitle | 30 characters | Yes | Yes |
+| Keywords | 100 bytes | No | Yes |
+| Primary (and optional secondary) category | Pick from Apple’s list | Filter / browse | Yes |
+| Company / developer name | Account name | Sometimes (developer card) | Yes (do not repeat in keywords) |
+
+Working rules:
+
+- **Fill the set, do not write an essay.** The keyword field is a unique-token list, not TF-IDF body copy.
+- **Count bytes in the console, not in a spreadsheet font.** A German umlaut or a CJK character can cost more than one English letter.
+- **Research first, then spend the 100 bytes.** Store autosuggest, [Apple Ads](https://ads.apple.com/app-store) search-term reports, and suites such as [AppTweak](https://www.apptweak.com/) or [Sensor Tower](https://sensortower.com/) tell you which tokens are worth the slot. The Keyword Research chapter is that process.
+- **One change you can attribute.** Do not thrash the keyword field every other day. Indexing is not instant. Competitive queries take longer.
+
 #### What Apple does not index in the description
+
+The 4,000-character description is the field SEO people waste first. It is not on Apple’s text-relevance list.
+
+What [App Store search](https://developer.apple.com/app-store/search/) and [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) actually say:
+
+- **Description (4,000 characters):** required, localizable, plain text. It appears on the product page, when users install the app, and **will be used for web engine search results** once you release. That is [Google Search](https://www.google.com/) / web SEO of the public product URL, not [App Store search](https://developer.apple.com/app-store/search/).
+- **Promotional text (170 characters):** sits above the description on iOS 11+. You can edit it without a new version. Apple is blunt: it [does not affect search ranking](https://developer.apple.com/app-store/search/) and should not be used to display keywords.
+- **What’s New (4,000 characters):** version notes for humans who already care. Not a keyword field.
+- **Support URL and marketing URL:** links on the product page. Not App Store search tokens.
+- **App Review notes:** invisible to customers. Not an index.
+- **Screenshot overlay captions:** conversion copy in the search hit (up to three screenshots or an [app preview](https://developer.apple.com/app-store/app-previews/)). They are **not** on the published text-relevance list. Write them for the tap. Do not treat overlay text as a second 100-byte field. The History chapter covered the suite hypothesis; this chapter’s rule is the same: if a query matters, put it in name, subtitle, or keywords.
+
+What *can* still show in search without being “the description”:
+
+- [Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) with **assigned keywords** — the *creative* for those queries, not a second name.
+- [In-App Events](https://developer.apple.com/app-store/in-app-events/) event names (existing users may see the event card instead of screenshots).
+- Promoted [in-app purchase](https://developer.apple.com/app-store/promoting-in-app-purchases/) display names (consumables do not appear in search).
+- Ratings and up to three screenshots in the result.
+
+Working rules:
+
+- **Write the description so a human on the product page converts.** Front-load benefits. Do not paste a comma dump “for Apple.”
+- **Do not hide keywords in promotional text.** It is conversion copy you can ship without a version. Use it.
+- **Web SEO of the public product page is a bonus, not the store job.** A well-written description can rank in [Google Search](https://www.google.com/). It still does not get you into the App Store results list for that query.
 
 #### Locales, additional localizations, and extra character budget
 
+Apple search is local. A German query on the German storefront is not your English keyword field with a translation memory on top.
+
+[Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/) is the official mechanic:
+
+- Each localization is its own name, subtitle, keywords, description, promotional text, screenshots, and previews. [App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) lists the languages and locales you can add in [App Store Connect](https://appstoreconnect.apple.com/).
+- If you only ship English, English shows everywhere. If you add French, French shows to users whose language setting is French, and in countries or regions where the store supports French but not English.
+- **Users can search using localized keywords in all countries or regions where the App Store supports that language.** That sentence is the extra budget. Each added localization is another 30 + 30 + 100-byte set, not a translated screenshot folder.
+- If no localization matches, Apple uses the next most relevant localization, then the primary language.
+
+What “extra character budget” means in working order:
+
+1. **Additional locales are extra keyword fields.** English (U.K.), English (Australia), English (Canada), and the other English locales in [App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) each get their own 100 bytes. So do German, French, Spanish (Mexico), Spanish (Spain), Portuguese (Brazil), Japanese, Korean, and the rest.
+2. **Spend them on the language and storefront they belong to.** Official behavior is: localized keywords are searchable where that language is supported. Do not treat English (U.K.) as a secret dump into United States search unless you can measure impressions there in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/). Plan from the docs; verify in first-party reports.
+3. **Do not copy-paste the same 100 bytes into every locale.** A translated list that nobody types is wasted budget. Research per language. The Localization chapter is the full workflow; the search fact starts here.
+4. **Name and subtitle localize too.** A 30-character English job phrase may not fit, or may not be how people search, in Japanese. Count characters per locale.
+5. **You can manage languages only when the app status is editable.** Some fields still need a version and [App Review](https://developer.apple.com/app-store/review/guidelines/). Keep a rollback per locale.
+
+[Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) are localizable as well. Assigned keywords are per localization. Unique combinations, one page. That is extra *creative* for a query, not a third 100-byte field on the default listing.
+
 ### How Google Play search indexes your listing
+
+[Google Play](https://play.google.com/) is still not [Google Search](https://www.google.com/). It is closer than Apple is. [App visibility and discovery issues](https://support.google.com/googleplay/android-developer/answer/9042516) says Play search takes multiple factors into account, “such as app titles, developer names, and app descriptions,” similar to a search on Google. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) is the ranking page: establish **intent** (specific title versus a category, including **synonyms**), then use **metadata** (title, description, category) plus quality and how users respond.
+
+There is no hidden 100-byte field. The listing *is* the index. [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) tells you to build a thorough store listing and to use SEO best practices in the description — under [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy that forbids stuffing.
 
 #### Title, short description, and long description
 
+These three fields are the Play text ticket. Character limits live in the [Play Console](https://play.google.com/console/) counters and in [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723).
+
+**Title (30 characters)**
+
+- Strongest text signal. Unique, accurate, no ranking boasts, no “Free” / “No Ads” deal copy, no CAPS unless the brand is capitalized, no emoji spam ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723), [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+- [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378): keep it focused (long titles get shortened), avoid subtle misspellings of general terms, avoid excessive emoji or ASCII that break screen readers.
+- Title, icon, and developer name are “particularly helpful for users to find and learn about your app.”
+
+**Short description (80 characters)** — Play also calls this the promotional description in [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)
+
+- Visible without a tap on many surfaces, including search results. Indexed.
+- One line of value and keywords in natural language. Do not repeat it as the first line of the full description.
+- Same policy: no ranking claims, no deal copy, suitable for a general audience.
+
+**Full description (4,000 characters)**
+
+- Indexed. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) names description as metadata once intent is established. [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) says to use SEO best practices here, and to keep the most important text in the **top half** of the web listing so people do not have to scroll.
+- Sentences, not a synonym wall. Google’s own anti-example is `"Car racing, car driving, race cars, car races, race track, driving, drive, race, cars, vehicles, automobiles, trucks"` ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)). That is policy, not a ranking hack that “might still work.”
+- Users may only read the first few sentences. Front-load the job, the differentiator, and the primary phrase.
+
+| Field | Limit | Visible in search hit? | Indexed for Play search? |
+| --- | --- | --- | --- |
+| Title | 30 characters | Yes | Yes (strongest text signal) |
+| Short description | 80 characters | Often (promo line) | Yes |
+| Full description | 4,000 characters | After tap (front-load for web) | Yes |
+| Hidden keyword field | n/a | n/a | Does not exist |
+| Category | Pick in console | Browse / filters | Yes (after intent) |
+
+Working rules:
+
+- **Put the primary phrase in the title, again in the short description, and in readable sentences at the top of the long description.** That is Play’s version of title-tag plus on-page copy.
+- **Never paste the Apple keyword field into the long description.** Comma-separated tokens with no spaces are Apple’s format. On Play they read as spam and they convert no one.
+- **Translations of this listing are still this listing.** Policy applies to every language ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)). A stuffed German description is still stuffing.
+
 #### Reviews, developer name, and semantic matching
+
+Play does not stop at the three text fields you typed.
+
+**Developer name**
+
+- [App visibility and discovery issues](https://support.google.com/googleplay/android-developer/answer/9042516) names developer names next to titles and descriptions as a search factor. [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) groups title, icon, and developer name as how people find and learn about the app.
+- Keep it aligned with the brand people will type. Do not put “Free” or deal copy in the developer name. Do not impersonate another entity ([Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+
+**Ratings, reviews, and engagement as understanding, not as a keyword dump**
+
+- [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766): Google identifies extra characteristics from the app and **analyzes user feedback** (ratings, reviews, and engagement). That information informs ranking and how Play organizes apps.
+- [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378): apps are ranked on a combination of ratings, reviews, downloads, and other unpublished factors. Encourage feedback, respond, ship updates.
+- This is **not** “seed the long description by writing fake reviews.” Fake reviews are policy. Real review text helps Play understand what the app *is* — which is why a listing that converts the wrong people can teach the index the wrong job. The Ratings chapter is how you prompt and reply without getting banned.
+
+**Semantic matching (intent, then synonyms)**
+
+- Play first decides whether the query is a **specific title** or a **category** (for example, “photo editing” / “racing games”). It may include **synonyms** when it builds the result set ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)).
+- Narrow brand queries try to return that title. Broader queries also use quality and how users respond.
+- That is why a well-written long description in everyday language beats a comma list: Play is matching meaning, not only exact tokens. It is also why you still put the primary phrase in the title — synonyms help the set; they do not replace the title.
+
+Working rules:
+
+- **Brand queries: make the title and developer name match what people type.** Do not spend the 30 characters on a category phrase if the brand is the query.
+- **Category queries: write the job in the title and in prose.** Trust Play’s synonym matching for related terms; do not stuff every synonym into the first line.
+- **Reviews are a signal you earn.** Reply in the [Play Console](https://play.google.com/console/). Do not try to index a missing keyword by asking users to mention it.
 
 #### Custom store listings versus one default listing
 
+You get **one default store listing**. That default is the Play search document: title, descriptions, category, graphics. [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) (up to **50**) tailor what a *segment* sees. They are not a second app in the index.
+
+What you can customize per listing: name, icon, descriptions, and graphic assets (phone, foldable, tablet, Chromebook, and other device screenshots). What stays shared: contact details, privacy policy, and **app category**.
+
+Who can see a custom listing (targeting in the [Play Console](https://play.google.com/console/)):
+
+- **Country / region** — one country on one listing at a time. Conversion copy for that storefront, not a second global index.
+- **Search keywords** — users who already discover you on Play for selected terms see this listing instead of the default. Play lets you pick from keywords known to bring you traffic, including spelling variants and translations. That is **creative for a query you already rank or appear for**, not a way to enter a new keyword the default listing never mentioned. Do not expect it to work like an Apple [custom product page](https://developer.apple.com/app-store/custom-product-pages/) assigned-keyword retrieval trick.
+- **Ads traffic** — attach a [Google Ads](https://ads.google.com/) ad group. Ads-targeted listings currently display on [AdMob](https://admob.google.com/) and exclude Google Play search ads.
+- **User state** — churned, lapsed (28 days), buyers, pre-registration, custom audiences. Re-engagement creative, not search indexing.
+
+Translations versus custom listings:
+
+- Default listing: Play can show **automated machine translations** if you did not define a language. [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) still prefers a professional translation of the description for worldwide discoverability; you can buy human translations in the [Play Console](https://play.google.com/console/).
+- Custom listings: **no automated translations**. Pick a default language and add translations yourself, or users see that default language.
+
+Working rules:
+
+- **Optimize the default listing for search first.** Custom listings do not give you a second Play index.
+- **Use search-keyword targeting when the screenshot story for a query is the wrong story for everyone else.** Same app, different conversion page.
+- **Use country listings for conversion and cultural cues, not as a substitute for translating the default listing.** Language and country are different axes. The Localization chapter splits them.
+- **Kill listings that do not convert.** Fifty pages is a maintenance budget. Shared category means you cannot “recategorize” a custom listing to sneak onto another shelf.
+
 ### Ranking factors you can influence
+
+Text relevance gets you into the set. Rank inside that set is behavior and quality. Neither store publishes weights. Both name the inputs.
+
+[App Store search](https://developer.apple.com/app-store/search/): text relevance **and** user behavior (downloads, ratings and reviews, and more). [Discovery on the App Store](https://developer.apple.com/app-store/discoverability/) is the same sentence in discoverability language.
+
+[Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378): ratings, reviews, downloads, and other factors. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766): on broader queries, quality and how users respond; search is relevance-heavy relative to charts.
+
+You influence three levers without pretending you have the formula: **how many people download you (and how fast), whether the search hit converts, and whether they stay, rate, and do not crash.**
 
 #### Download velocity and conversion rate
 
+**Downloads** are in both ranking sentences. **Velocity** (downloads in a recent window versus a lifetime total) is the working interpretation, not a published Apple or Play metric named “velocity.” Plan from “downloads” plus “how users respond,” then measure recent organic installs, not a five-year counter.
+
+**Conversion of the impression** is the coupling. The search hit is icon, name, subtitle or short description, stars, and up to three screenshots (Apple: [App Store search](https://developer.apple.com/app-store/search/); Play: graphic assets in [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)). A #3 that converts will often beat a #1 that does not, because both stores watch the tap.
+
+Where you read it:
+
+- [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) — impressions, conversion rate, downloads. Filter by **source type**. **App Store search** includes views and downloads from [Apple Ads](https://ads.apple.com/app-store) in search results. Subtract Ads before you call a metadata change an organic win.
+- [Play Console store listing / user-acquisition reports](https://support.google.com/googleplay/android-developer/answer/9859173) — keep ads and referrals apart from organic store traffic. Spend and CPI live in [Google Ads](https://ads.google.com/).
+
+Working rules:
+
+- **Diagnose the funnel before you rewrite keywords.** High impressions and a weak conversion rate is a listing problem (icon, first three screenshots, subtitle or short description, stars). Strong conversion and no impressions is a relevance or rank problem (fields the store indexes, or not enough downloads yet).
+- **Velocity can help; junk velocity can hurt.** Neither store says paid downloads do not count. A burst of installs from people who immediately uninstall or one-star you feeds the same behavioral bucket. Do not buy cheap traffic to “push rank.”
+- **Organic conversion rate prices paid traffic.** Ads that land on a weak product page make CPI look like a media problem when it is a listing problem.
+- **Rank trackers are a supplement.** [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) show keyword rank. A rank move with no first-party impression or download move is a tracking curiosity, not a business outcome.
+
 #### Ratings recency versus star average
+
+Ratings sit **in the search hit**, so they move conversion as well as rank. A lifetime 4.8 from five years ago does not convert like a recent 4.6 with volume you can explain.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- Individual ratings inform a **summary rating per territory**, shown on the product page and in search ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)).
+- You can **reset the overview rating** when you release a new version. Apple recommends using that sparingly: few ratings after a reset can discourage downloads, and **written reviews are not reset**.
+- Number and quality of ratings and reviews are in the [App Store search](https://developer.apple.com/app-store/search/) ranking sentence.
+- LLM **review summaries** on the product page compile recent review themes. They are conversion copy you do not write; you still earn the underlying reviews.
+
+**[Google Play](https://play.google.com/)**
+
+- Ratings, reviews, and engagement are named ranking and understanding signals ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766), [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)).
+- Play’s public rating on the listing is not a lifetime vanity average you ignore. Recent ratings move what people see. Volume still matters; a 5.0 from three ratings converts worse than a 4.4 from thousands.
+- Responding to reviews is customer service *and* a signal Play tells you to work ([Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)). Play review text also helps the index understand the app (previous section).
+
+Working rules:
+
+- **Optimize for recent quality, not a lifetime average you cannot defend.** Ship a version that fixes the one-star themes, then prompt with the in-app APIs (Ratings chapter) — do not reset Apple’s overview rating as a cosmetic trick.
+- **Stars in the search hit are conversion.** A metadata win that coincides with a rating crash is not a metadata win.
+- **Do not buy reviews.** Both stores police this. Junk ratings are a ranking and a policy problem.
 
 #### Retention, uninstalls, crashes, and Android Vitals
 
+A download that never opens, immediately uninstalls, or crashes is a ranking problem, not only a product problem.
+
+**[Google Play](https://play.google.com/) is explicit.**
+
+- **[Android vitals](https://developer.android.com/topic/performance/vitals)** core vitals **affect discoverability**. User-perceived crash rate and user-perceived ANR rate have overall and per-device bad-behavior thresholds. Exceed them and Play may suppress discovery and warn on the listing ([Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486), [technical quality requirements](https://support.google.com/googleplay/android-developer/answer/17492799)). Play generally uses a recent window (vitals overview is built for the last days and weeks, not a lifetime).
+- **DAU / MAU:** Play documents an **8%** core-value threshold. Miss it and you may see a listing warning and lose eligibility on some surfaces ([Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486)).
+- Quality of the app experience is a named organizing factor; broader queries use it more ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)).
+
+**[Apple App Store](https://www.apple.com/app-store/) is shorter and still behavioral.**
+
+- [App Store search](https://developer.apple.com/app-store/search/) does not publish a crash threshold. It does not need to: a crashy release writes one-star reviews and uninstalls, which *are* in the ranking sentence.
+- Uninstalls and session quality show up as ratings, support tickets, and the next conversion rate. There is no Play-style vitals badge on the listing.
+- [Privacy nutrition labels](https://developer.apple.com/app-store/app-privacy-details/) sit on the product page. Trust and conversion, not a new index.
+
+Working rules:
+
+- **Check vitals in the same week you change a Play title.** A metadata ship during a crash spike is how you misread the experiment.
+- **Retention is an ASO input on Play** (DAU / MAU) and a conversion/review input on Apple.
+- **Do not buy junk density.** Velocity that uninstalls trains both stores that the listing over-promised.
+- **The Technical Quality chapter is the deep dive.** This chapter’s search fact: Play can hide you for crashes and ANRs; Apple can bury you in one-stars for the same build.
+
 ### Browse, charts, similar apps, and search suggestions
 
+Search is typed intent. Everything else on the store is a different ranking job. If you “fix keywords” because a browse chart moved, you are debugging the wrong surface.
+
+**Search suggestions (hints)**
+
+- **Apple:** [App Store search](https://developer.apple.com/app-store/search/) — search hints appear once someone types in the Search tab. Everyday language is allowed. Hints are a research instrument: they are queries Apple is willing to complete. Log them per storefront. They are not a ranking report.
+- **Play:** the search box suggests completions as the user types. Same job: demand clues for the Keyword Research chapter, not proof you rank.
+
+**Browse and editorial**
+
+- **Apple:** Today, Apps, and Games tabs, category pages, stories, collections. [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) labels this **App Store browse**. Conversion here is a different number from search conversion. Editorial featuring is upside you do not buy with a keyword.
+- **Play:** Home, categories, Editors’ Choice, merchandising. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) calls this editorial value and user experience on Play. Treat it as upside. The default listing is the job you control every week.
+
+**Charts**
+
+- **Apple:** Top Charts and category charts. Popularity-shaped. Useful for category context; a chart drop is not automatically a keyword-field failure.
+- **Play:** Top Charts are **heavily influenced by popularity**; search results are **heavily influenced by relevance** ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Do not use a chart position as your ASO scoreboard.
+
+**Similar apps / “you might also like”**
+
+- Neighbor rows are a discovery channel you influence mainly by **category fit, quality, and being a reasonable neighbor** — not by stuffing the title. Apple indexes primary (and secondary) category; Play uses category once intent is established.
+- You may appear next to a competitor. You may not put their name in Apple keywords or as misleading Play copy ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+
+**Ads (labeled, paid)** sit on the same screens. They are not browse and they are not organic search. Filter them out of the organic chart the way the Core Principles chapter already required.
+
+Working rules:
+
+- **Optimize for search first.** Keep browse conversion from rotting. Never build the plan around being featured or around a chart position.
+- **Filter source type in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) and the [Play Console](https://play.google.com/console/).** Search, browse, explore, and ads are different funnels.
+- **Use suggestions as research, not as rank.** The next chapter is where those hint lists become a scored keyword sheet.
+
 ### Summary: App Store Search Basics
+
+We covered how [Apple App Store](https://www.apple.com/app-store/) search indexes name, subtitle, the hidden [100-byte keyword field](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/), and category — not the description — and how additional localizations buy extra character budget. We covered how [Google Play](https://play.google.com/) search reads title, short description, and long description, then uses reviews, developer name, and semantic matching, with [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) as conversion pages on one default index. Rank inside the set is download velocity and conversion, ratings recency versus a lifetime average, and retention / uninstalls / crashes / [Android vitals](https://developer.android.com/topic/performance/vitals). Browse, charts, similar apps, and search suggestions are different surfaces; do not debug them as if they were query matching. Next, we will walk through Keyword Research.
 
 ## Keyword Research
 
