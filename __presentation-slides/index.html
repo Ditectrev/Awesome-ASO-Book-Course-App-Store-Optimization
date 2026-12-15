@@ -1117,6 +1117,269 @@
 * Subtract [Apple Ads](https://ads.apple.com/app-store) and [Google Ads](https://ads.google.com/) before you claim organic lift <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Loop: research, ship, measure, repeat in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Next: App Store Search Basics <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+## App Store Search Basics <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+## App Store Search Basics <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* The index: which fields each store actually reads <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Rank inside the set: behavior and quality you can still move <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Browse, charts, similar apps, and suggestions ≠ query matching <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Ship what [App Store search](https://developer.apple.com/app-store/search/) and [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) name <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Keyword lists and scoring are the next chapter <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### How Apple App Store search indexes your listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### How Apple App Store search indexes your listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Closed index of the record in [App Store Connect](https://appstoreconnect.apple.com/); no crawl of your marketing site <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Text relevance: title, subtitle, keywords, primary category ([App Store search](https://developer.apple.com/app-store/search/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Optional secondary category is also indexed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* User behavior ranks you inside the matching set <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If a token is not in those fields, Apple has no documented reason to retrieve you <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### How Apple App Store search indexes your listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Extra chrome in results: [custom product pages](https://developer.apple.com/app-store/custom-product-pages/), [In-App Events](https://developer.apple.com/app-store/in-app-events/), promoted [IAPs](https://developer.apple.com/app-store/promoting-in-app-purchases/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* LLM app tags are generated from metadata you already entered <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Extra chrome does not replace name, subtitle, and the hidden keyword field <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### App name, subtitle, and the hidden keyword field <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### App name, subtitle, and the hidden keyword field <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Name 30: brand plus one job, or a distinctive name that hints at the job ([Creating Your Product Page](https://developer.apple.com/app-store/product-page/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Subtitle 30: supporting intent, indexed, not a slogan <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Keywords: [100 bytes](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/), hidden, comma-separated, no spaces after commas <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Already searchable by app name and company name — do not repeat them <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Skip plurals, filler, generic `app` / `game`, competitor names ([App Review](https://developer.apple.com/app-store/review/guidelines/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### App name, subtitle, and the hidden keyword field <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* The keyword field is a unique-token list, not TF-IDF body copy <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Count bytes in [App Store Connect](https://appstoreconnect.apple.com/); CJK and accents can cost more than one English letter <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Research first: autosuggest, [Apple Ads](https://ads.apple.com/app-store), [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* One change you can attribute; do not thrash the field every other day <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### What Apple does not index in the description <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### What Apple does not index in the description <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Description 4,000: product page + web engine search, **not** [App Store search](https://developer.apple.com/app-store/search/) ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Promotional text 170: conversion copy; [does not affect search ranking](https://developer.apple.com/app-store/search/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* What’s New, support URL, marketing URL, App Review notes: not App Store search tokens <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Screenshot captions convert in the hit; not on the published text-relevance list <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### What Apple does not index in the description <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Write the description so a human on the product page converts <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not hide keywords in promotional text <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Web SEO of the public product page is a bonus, not the store job <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If a query matters, put it in name, subtitle, or keywords <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Locales, additional localizations, and extra character budget <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Locales, additional localizations, and extra character budget <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Each localization is its own name, subtitle, keywords, description, screenshots ([Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Users can search using localized keywords where that language is supported <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Additional locales = extra 30 + 30 + 100-byte sets ([App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Spend them on the language and storefront they belong to; verify in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not copy-paste the same 100 bytes into every locale <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### How Google Play search indexes your listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### How Google Play search indexes your listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Still not [Google Search](https://www.google.com/); closer than Apple is <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Titles, developer names, and descriptions ([App visibility and discovery](https://support.google.com/googleplay/android-developer/answer/9042516)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Intent first (title vs category, including synonyms), then metadata ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No hidden 100-byte field; the listing *is* the index <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* SEO best practices in the description, under [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy ([Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Title, short description, and long description <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Title, short description, and long description <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Title 30: strongest text signal; unique; no ranking boasts or deal copy ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Short description 80: visible on many surfaces, including search; indexed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Full description 4,000: indexed; front-load the top half of the web listing <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Sentences, not a synonym wall; Google published the stuffed car-racing list as a *do not* <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Never paste the Apple keyword field into the long description <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Reviews, developer name, and semantic matching <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Reviews, developer name, and semantic matching <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Developer name is a Play search factor ([App visibility and discovery](https://support.google.com/googleplay/android-developer/answer/9042516)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play analyzes ratings, reviews, and engagement to understand the app ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Rank also uses ratings, reviews, downloads, unpublished weights ([Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Intent: specific title vs category; synonyms expand the set <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Reviews are a signal you earn; do not seed fake review keywords <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Custom store listings versus one default listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Custom store listings versus one default listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* One default listing is the Play search document <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158): up to 50 conversion pages, not a second app in the index <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Customize name, icon, descriptions, graphics; category stays shared <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Targeting: country, search keywords, ads, user state <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Search-keyword targeting is creative for queries you already appear for, not Apple-style assigned retrieval <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Custom store listings versus one default listing <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Default listing can get automated machine translations <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Custom listings: no automated translations; add languages yourself <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Optimize the default listing for search first <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Country ≠ language; kill listings that do not convert <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Ranking factors you can influence <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Ranking factors you can influence <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Text relevance gets you into the set; rank inside it is behavior and quality <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Neither store publishes weights; both name the inputs <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: downloads, ratings and reviews, and more ([App Store search](https://developer.apple.com/app-store/search/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: ratings, reviews, downloads; broader queries also use quality and response ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Three levers: downloads (and how fast), conversion of the hit, stay / rate / do not crash <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Download velocity and conversion rate <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Download velocity and conversion rate <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Downloads are named; “velocity” is the working reading of recent vs lifetime <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Conversion of the impression is the coupling: icon, first three screenshots, subtitle or short description, stars <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A #3 that converts often beats a #1 that does not <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Read [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) (subtract [Apple Ads](https://ads.apple.com/app-store)) and [Play listing reports](https://support.google.com/googleplay/android-developer/answer/9859173) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Velocity can help; junk velocity (uninstall / one-star) can hurt <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Download velocity and conversion rate <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* High impressions + weak conversion = listing problem <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Strong conversion + no impressions = relevance or rank problem <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Rank trackers ([AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), [App Radar](https://appradar.com/)) are a supplement <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A rank move with no first-party impression/download move is not a business outcome <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Ratings recency versus star average <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Ratings recency versus star average <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Stars sit in the search hit: conversion **and** rank <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: summary rating per territory; reset on a new version is sparingly, and reviews are not reset ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: ratings, reviews, and engagement are named signals; recent quality beats a lifetime vanity average <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A 5.0 from three ratings converts worse than a 4.4 from thousands <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not buy reviews; do not reset Apple’s overview rating as a cosmetic trick <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Retention, uninstalls, crashes, and Android Vitals <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Retention, uninstalls, crashes, and Android Vitals <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Android vitals](https://developer.android.com/topic/performance/vitals) core vitals **affect discoverability** ([Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Crash / ANR bad-behavior thresholds; listing warning possible ([technical quality requirements](https://support.google.com/googleplay/android-developer/answer/17492799)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* DAU / MAU below **8%** can warn on the listing and block surfaces <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple publishes no crash threshold; one-stars and uninstalls *are* in [App Store search](https://developer.apple.com/app-store/search/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Check vitals in the same week you change a Play title <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Browse, charts, similar apps, and search suggestions <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Browse, charts, similar apps, and search suggestions <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Search is typed intent; everything else is a different ranking job <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple hints and Play completions are research, not a rank report ([App Store search](https://developer.apple.com/app-store/search/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Browse / editorial: Today, Apps, Games, Home, Editors’ Choice — upside, not the weekly job <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Charts are popularity-shaped; Play search is relevance-heavy ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Similar apps: category fit and quality, not competitor names in keywords <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Browse, charts, similar apps, and search suggestions <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Do not “fix keywords” because a browse chart moved <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Filter source type in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) and the [Play Console](https://play.google.com/console/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Ads on the same screens are labeled and paid; subtract them from organic <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Optimize for search first; keep browse conversion from rotting <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Summary: App Store Search Basics <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Summary: App Store Search Basics <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Apple indexes name, subtitle, the hidden [100-byte keyword field](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/), and category — not the description <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Additional localizations buy extra character budget <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play reads title, short description, and long description, plus reviews, developer name, and synonyms <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) convert on one default index <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Rank: velocity and conversion, ratings recency, retention / crashes / [Android vitals](https://developer.android.com/topic/performance/vitals) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Next: Keyword Research <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
         </textarea>
       </section>
     </div>
