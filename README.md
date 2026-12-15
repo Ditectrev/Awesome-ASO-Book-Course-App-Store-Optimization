@@ -1477,51 +1477,472 @@ We covered how [Apple App Store](https://www.apple.com/app-store/) search indexe
 
 ## Keyword Research
 
+The last chapter was the index: which fields each store actually reads. This chapter is the list. Keyword research is how you collect the queries people type in the [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/), score them, pick a set you can defend, and prove the set with first-party data before you spend metadata on it.
+
+Where those words land — Apple name, subtitle, and hidden keyword field; Play title and descriptions — is [App Store Search Basics](#app-store-search-basics). Do not relearn the fields here. The Metadata Optimization chapter is how you place the winners. This chapter is the process: intent, scoring, store-and-country splits, strategy, validation, seasonality, and tools.
+
+You already know from [ASO versus SEO](#aso-versus-seo) that research is a process, not a box, and that [Ahrefs](https://ahrefs.com/), [SEMrush](https://www.semrush.com/), and [Google Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) volume is the web. Store demand is per storefront and per country. Work it that way.
+
 ### What app-store keywords are
+
+An app-store keyword is a query someone types (or taps from a suggestion) in the store search box. It is not a web keyword, not a hashtag, and not “whatever is left in the Apple field.” It is the language of a person who already has a phone in their hand and is closer to Install than a web searcher reading a blog.
+
+The stores retrieve apps that look relevant for that query, then rank them. Your job is to know the queries, know which ones you can win and convert, and ignore the rest. A list of 2,000 terms is not research. A scored sheet per store per country is.
+
+Collect from the places people actually type:
+
+- **Live store suggestions.** Apple search hints and Play completions, as [App Store Search Basics](#browse-charts-similar-apps-and-search-suggestions) already framed them: demand clues, not a rank report. Seed a job phrase, log every completion, repeat in the other store and the other country.
+- **Competitor listings.** The jobs in their names and subtitles or short descriptions, plus the queries they visibly rank for in a live search. You are stealing language, not their brand.
+- **Reviews and support tickets.** Users describe the job in words you would not have brainstormed. That language is a seed list, not an index hack.
+- **Paid search terms.** [Apple Ads](https://ads.apple.com/app-store) and [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) show queries that already produced a tap or an install. Later sections are the reports.
+- **Suites.** [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) expand a seed into related terms, competitor overlaps, and trending lists. Treat the expansion as candidates.
+
+Do not start from your marketing tagline. Start from what a stranger would type at 11 p.m. when they want the job done.
 
 #### How search intent differs from the web
 
+Web SEO splits intent into informational, navigational, commercial, and transactional, then often answers with another URL. Store search is a much narrower funnel. Almost everyone in the box is shopping for an app to install *now*. There is no “how does photosynthesis work” content play, and you do not get a new product page for a new question.
+
+What that does to research:
+
+- **Install intent is the default.** “photo editor,” “habit tracker,” “mortgage calculator” are category jobs. The searcher wants a download, not an article. If you cannot be that job, do not target the query.
+- **Brand (navigational) still exists, and it is winner-take-most.** People type your name, a misspelling, or a competitor’s name. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) is explicit that Play first decides whether the query is a **specific title** or a **category**. Apple is lexical and tight, as [ASO versus SEO](#apple-is-lexical-and-tight-like-a-title-tag-sport) already mapped. Brand queries are defense and conquest, not a blog strategy.
+- **Fewer research / compare queries, more “give me the tool.”** “best running app 2026” happens. “how to train for a 5k” mostly happens on the web. Do not pad a store list with web informational head terms from [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/).
+- **One listing, many intents.** On the web you map a cluster to a URL. In the store the default listing has to pick a primary job. Extra intents get supporting terms, [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) / [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) for conversion, or they wait. They do not each get a new app.
+- **Suggestions are the store’s autocomplete, not [People Also Ask](https://developers.google.com/search/docs/appearance/featured-snippets).** Log them. They are queries the store is willing to complete in that country.
+
+Working rules:
+
+- **Search the live store before you score a term.** The results page is the SERP. If the top hits are a different job than yours, the query is not yours.
+- **Do not import a web content calendar.** Store keywords are jobs, brands, features, and competitor names — not outline headings.
+- **Play’s synonym matching does not make web-style semantic SEO the plan.** [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) may include synonyms when it builds a category set. You still pick a primary phrase people type. You do not stuff every synonym because “Google will understand.”
+
 #### Brand, category, competitor, and long-tail terms
+
+Sort every candidate into one of four buckets before you score it. The bucket decides what you are trying to win, and what [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) will let you say.
+
+**Brand**
+
+- Your name, obvious misspellings, short forms, old names after a rebrand.
+- Highest conversion when it is actually you. Lowest difficulty when the name is distinctive. Highest difficulty when the brand is a dictionary word.
+- Defense: you should appear first for yourself. If you do not, the listing and the developer name are the bug, not a missing long-tail.
+
+**Category**
+
+- The job: “meditation,” “expense tracker,” “learn spanish.” This is where most organic volume lives and where competition is honest.
+- Play treats many of these as category queries and may expand with synonyms. Apple still wants the tokens in indexed fields.
+- Generic head terms (“game,” “app,” “free”) are usually junk. Everyone is in that SERP and nobody converts on the word “app.”
+
+**Competitor**
+
+- Their brand, and the jobs they own in search.
+- **Research the jobs. Do not paste their name into your metadata.** [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) reject competing app names in Apple keywords. Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) forbids impersonation and misleading copy. Gap analysis (later in this chapter) is how you steal *queries*, legally.
+- Paid: bidding on competitor terms in [Apple Ads](https://ads.apple.com/app-store) is a UA decision, not an organic metadata decision. Keep the split.
+
+**Long-tail**
+
+- Specific jobs, constraints, and feature phrases: “meditation for sleep,” “expense tracker for freelancers,” “spanish with audio.”
+- Lower volume, clearer intent, often better conversion, often easier rank.
+- On Apple, phrases still have to fit the token budget you already learned; on Play, they belong in readable sentences. Placement is Metadata Optimization. Selection is here.
+
+| Bucket | Typical intent | Research use | Metadata use |
+| --- | --- | --- | --- |
+| Brand | Find this app | Misspellings, old names | Name / developer name first |
+| Category | Find a job | Head terms you might actually rank | Primary and secondary |
+| Competitor | Find *their* app | Jobs they rank for; not their trademark | Never their name in your fields |
+| Long-tail | Find this job with a constraint | Suggestions, [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match), reviews | Supporting set |
+
+Working rules:
+
+- **Label the bucket on the sheet.** A volume number without a bucket is how you “optimize” for a competitor brand and get rejected.
+- **One primary category job per default listing.** You can support adjacent tails. You cannot be four products in one name.
+- **Long-tail is a strategy, not leftover crumbs.** If you cannot win the head term this quarter, the tail is the plan, not the apology.
 
 ### Scoring keywords
 
+A raw list is inventory. Scoring is how you decide what earns a slot. Four numbers (or four honest labels) beat a gut feel: **volume, difficulty, relevance, and conversion potential.** None of them is a vendor “ASO score.” You combine them against a business goal in the strategy section.
+
+Work in a sheet with at least: store, country, locale, keyword, bucket, volume, difficulty, relevance (1–5 from you), conversion signal, source, role (primary / secondary / supporting / ignore), date.
+
 #### Volume, difficulty, relevance, and conversion potential
+
+**Volume (does anyone type this?)**
+
+- [Apple Ads](https://ads.apple.com/app-store) documents [Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) as a **1–5** indicator of how often a keyword is searched on the App Store, with 5 the most popular. The [Apple Ads Platform API](https://developer.apple.com/documentation/apple-ads-platform-api/query-app-search-term-popularity-data) also exposes a 1–100 scale and a per-genre rank. Both are relative.
+- Suites such as [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) publish their own volume or popularity estimates, often on a 0–100 style scale. They are not Apple’s or Play’s census.
+- Play does not publish a public popularity score like Apple Ads. You infer demand from [Play Console](https://play.google.com/console/) [search-term visits](https://support.google.com/googleplay/android-developer/answer/9859173), live suggestions, and suite estimates.
+- Zero in a tool can mean “below the floor,” not “nobody searches.” Apple’s own Search Popularity floor is why suites invent a finer scale underneath the 1–5.
+
+**Difficulty (can we realistically rank?)**
+
+- Look at the live results: who is in the top 10, their ratings velocity, download footprint, and how tightly their name matches the query.
+- Suites ship a difficulty / chance / competitiveness score. Use it to sort, then open the SERP. A “low difficulty” term owned by three category giants is not low for you.
+- Brand-new apps lose most generic head terms. That is a relevance-plus-behavior problem from [App Store Search Basics](#ranking-factors-you-can-influence), not a reason to stuff the head term anyway.
+
+**Relevance (is this our job?)**
+
+- You score this. A high-volume query for a job you do not do will get you impressions, uninstalls, and one-stars — which then hurt rank.
+- [AppTweak](https://www.apptweak.com/) and peers may show an AI relevancy score. Treat it as a second opinion. If the live SERP is a different category, your app is not relevant, whatever the model said.
+- Irrelevant terms also fail review when they look like stuffing ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+
+**Conversion potential (will they tap Install and stay?)**
+
+- First-party beats estimates: tap-through and conversion on that query in [Apple Ads](https://ads.apple.com/app-store), and click-through by search term in the [Play Console](https://play.google.com/console/) [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173).
+- High volume + low conversion is usually a listing problem (icon, first screenshots, stars) or a relevance miss. Do not “fix” it by adding more of that keyword.
+- A smaller term that installs people who keep the app is worth more than a head term that bounces.
+
+| Score | Question | First-party signal | Suite signal |
+| --- | --- | --- | --- |
+| Volume | Do people type this here? | Apple Ads Search Popularity; Play search-term visits | Estimated volume / popularity |
+| Difficulty | Can we rank? | Live SERP + your ratings and downloads | Difficulty / chance / competitiveness |
+| Relevance | Is this our job? | You, plus the live SERP’s job | Optional AI relevancy |
+| Conversion | Will they install and stay? | Ads TTR / CR; Play CTR by term | Estimated installs; still a model |
+
+Working rules:
+
+- **Score all four.** Volume without relevance is a trap. Relevance without volume is a diary.
+- **Sort, then search the store.** The tool is a filter. The SERP is the decision.
+- **Conversion can veto volume.** A query ads convert and organic does not is a placement or creative problem, not proof the keyword is wrong — and a query ads cannot convert is a bad organic target.
 
 #### Why tool volume is a comparison, not a census
 
+Nobody hands you [Search Console](https://search.google.com/search-console) for the App Store. [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) will tell you search impressions and downloads. It will not give you a per-query organic search-term report the way [Search Console](https://search.google.com/search-console) does on the web. Play is closer — search term is a dimension in [store listing reports](https://support.google.com/googleplay/android-developer/answer/9859173) — and even there low-volume terms collapse into “Other.”
+
+So every “volume” number you buy is a model:
+
+- **Different scales.** Apple Ads UI is 1–5. The API can be 1–100. [AppTweak](https://www.apptweak.com/) shows Apple’s popularity *and* its own volume estimate. [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) each have a house scale. A “47” in one suite is not a “47” in another, and none of them is “47,000 searches last month” unless the vendor literally says so — and they usually do not.
+- **Different stores, different models.** An Apple volume and a Play volume for the same English phrase are not interchangeable. The query mix differs. The competitors differ. The index differs.
+- **Floors and privacy.** Low-volume [Apple Ads search terms](https://developer.apple.com/documentation/apple-ads-platform-api/get-app-search-term-reports) are suppressed. Play search terms below threshold become “Other.” A zero is not proof of zero demand.
+- **Web tools stay web tools.** [Ahrefs](https://ahrefs.com/), [SEMrush](https://www.semrush.com/), [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/), and [Google Trends](https://trends.google.com/) can hint at language and seasonality of *words*. They cannot census App Store or Play search in Germany.
+
+Working rules:
+
+- **Use one suite’s volume to rank *your* list, not to forecast downloads.** Directionally: 5 beats 2, 80 beats 20. Do not build a revenue model on a popularity widget.
+- **Never mix scales in one column.** Pick a source per store, label it, and keep Apple and Play on separate sheets.
+- **When two tools disagree, open the store.** Suggestions, live result density, and first-party search-term reports are the tie-breakers.
+- **Re-score on a cadence.** Popularity moves. A quarterly pass beats a one-time export you treat as scripture.
+
 ### Research per store and per country
+
+Keyword research is not a global English brainstorm you translate later. It is a matrix: **store × country (and language)**. [App Store search](https://developer.apple.com/app-store/search/) and [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) are different indexes. A German query on the German storefront is not your US English list with a translation memory on top. The Localization chapter is the full workflow; the research fact starts here: **do not reuse lists unchanged.**
 
 #### Never reuse an Apple list on Play unchanged
 
+Apple and Play do not share an index, a query mix, or a competitor set. An Apple winner can be a Play dud, and the reverse.
+
+Why the list breaks when you paste it:
+
+- **Different retrieval.** Apple is lexical and tight. Play is closer to full-text, including the description, with synonym expansion on category queries. A token that only worked because you stuffed Apple’s hidden field may already be “understood” on Play — or it may never have been a Play query.
+- **Different SERPs.** Search the same phrase on both stores. The top 10 will not match. Difficulty is therefore not portable.
+- **Different language of the box.** iOS users and Android users in the same country do not type identically. Game, utility, and fintech mixes differ by platform. Log suggestions on both.
+- **Different policy and placement.** Competitor brands, trademarked terms, and stuffing fail both review queues, but the *destination fields* are not the same. Do not paste an Apple comma list into a Play description. [App Store Search Basics](#app-store-search-basics) already covered why. Research-wise: build Play candidates as phrases you can write in sentences, not as a token dump.
+- **Different first-party proof.** Apple validation is [Apple Ads](https://ads.apple.com/app-store) search terms plus organic search in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) (no per-query organic report). Play validation is [search term](https://support.google.com/googleplay/android-developer/answer/9859173) in conversion analysis. The evidence channels are not copies of each other.
+
+Working rules:
+
+- **Two sheets, same process.** Seed → expand → score → validate, once per store.
+- **A shared seed list is fine. A shared ranking is not.** Start from the same jobs. Re-score on each store’s SERP and tools.
+- **Never ship Play copy that is an Apple keyword-field export.** If you needed this sentence, you skipped Search Basics.
+
 #### Country-by-country lists, not one global sheet
+
+Stores are local. Popularity, competitors, currency of the job (“football” vs “soccer,” “CV” vs “resume”), and even whether the category exists as a typed query all move by country.
+
+What “per country” means in practice:
+
+- **One row is one country.** US English is not UK English is not Australian English. DE is not AT. ES is not MX. BR Portuguese is not PT Portuguese. Additional Apple localizations and Play translations are extra research jobs, not duplicated cells.
+- **Suggestions are per storefront.** Stand in that country’s store (or use a suite’s country switch) and type. Exporting a US hint list into Japan is fiction.
+- **Suite volume is per country.** [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) all take a country. If you scored the US and shipped DE, you did not research DE.
+- **Ads popularity is per country.** [Search Term Popularity](https://developer.apple.com/documentation/apple-ads-platform-api/query-app-search-term-popularity-data) is scoped by country or region and genre. So is the Search Terms tab in [Apple Ads](https://ads.apple.com/app-store).
+- **Play search terms are per country.** [Conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) filters by country/region and language. Use both. Language ≠ country.
+
+Working rules:
+
+- **Research the countries you will actually localize.** A 40-country sheet you never ship is theatre. Pick markets with demand, a storefront, and a willingness to pay — Localization will deepen the cut; research still has to be local.
+- **Do not average countries into a “global volume.”** There is no global App Store query.
+- **Keep a source column.** Hint, suite, ads, Play search term, review — so you can see when a country list is only a translation of US English.
 
 ### Building a keyword strategy
 
+Scoring tells you what *could* work. Strategy tells you what you will try to win this quarter on the default listing, what you support, and what you ignore. The constraint is the same listing you already indexed in [App Store Search Basics](#app-store-search-basics): one primary job in the strongest fields, a short supporting set, and no second app.
+
 #### Primary, secondary, and supporting terms
+
+Give every kept keyword a **role**, or the sheet will try to rank for everything and place nothing.
+
+**Primary (one per store per country, maybe two if they share tokens)**
+
+- The job you want the default listing to mean. If someone types this, you should be in the set, and the search hit should look like the answer.
+- Lands in the strongest indexed fields on that store. Placement details are Metadata Optimization. Selection rule: if you cannot say the job in the name without wrecking the brand, the primary is wrong or the brand is the primary.
+- Change it rarely. A primary swap is a repositioning, not a weekly tweak.
+
+**Secondary (a handful)**
+
+- Adjacent jobs or the next-best category phrase you can still be. Subtitle / short description territory, plus Apple hidden-field tokens, plus Play sentences.
+- They should not fight the primary. “Photo editor” and “video editor” on one listing is a fork; pick the one the product actually is, support the other only if the app truly does both.
+
+**Supporting (the rest of the budget)**
+
+- Long-tails, features, synonyms Play can write in prose, Apple unique tokens you have not used yet, misspellings of *your* brand.
+- This is where gap-analysis leftovers go when they are relevant and you have room.
+- Supporting terms are not a junk drawer. If it is irrelevant, it is **ignore**, not supporting.
+
+**Ignore**
+
+- Competitor brands (organic metadata).
+- Generic `app` / `game` / `free` filler.
+- Web informational head terms with no store SERP that looks like you.
+- Terms you cannot convert. Terms that fail review.
+
+Working rules:
+
+- **Write the primary in one sentence a stranger would type.** If you need a paragraph, you do not have a primary.
+- **Count roles, not wishes.** If everything is “primary,” nothing is.
+- **Revisit roles after validation.** Ads and Play search terms will tell you the market’s primary may not be yours.
 
 #### Prioritizing keywords against business goals
 
+Volume × low difficulty is not a strategy. The same scored list yields different winners if you need revenue, market entry, brand defense, or a feature launch.
+
+Score a **business value** (1–5) next to the four research scores. Examples of goals, not case studies:
+
+- **Defend the brand.** Prioritize your name, misspellings, and the job you already own. Losing your own brand query is an emergency; a new tail is not.
+- **Acquire in a job.** Prioritize category and long-tail terms that match the product you will still be next quarter. Skip trophy head terms you cannot convert.
+- **Enter a country.** Prioritize local job language with mid difficulty, not a translated US head term owned by incumbents.
+- **Launch a feature.** A supporting term and a [custom product page](https://developer.apple.com/app-store/custom-product-pages/) or [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158) may beat shoving the feature into the default name.
+- **Revenue, not downloads.** A smaller finance or subscription query that pays beats a viral camera filter you cannot monetize. Conversion potential includes *who* installs, not only that they tap.
+
+Working rules:
+
+- **Put the goal at the top of the sheet.** “US iOS, Q1: own ‘habit tracker’ long-tails; do not touch the brand name.”
+- **Do not pick a primary because a competitor ranks there.** Gap analysis is input. Fit and conversion are the veto.
+- **Paid can buy a term organic cannot win yet.** That is UA, measured in [Apple Ads](https://ads.apple.com/app-store) and [Google Ads](https://ads.google.com/), not a reason to wreck the default name. The Paid User Acquisition chapter is that system.
+
 #### Keyword gap analysis against competitors
+
+Gap analysis asks: **which relevant queries do competing apps rank for that we do not?** It is not a list of their brands to paste into your field.
+
+How to run it without turning it into a case study:
+
+1. **Pick a real competitor set** for that store and country: the apps that occupy the SERP for your primary and secondary jobs, plus two that own an adjacent job you might honestly do. Charts and “similar apps” help you find them; they are not the scoreboard.
+2. **Export their visible language.** Name, subtitle or short description, and (on Play) what the long description repeats as the job. That is public. You still do not copy trademarked names into your metadata.
+3. **Pull ranked keywords from a suite.** [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) all offer competitor keyword overlap / gap views. Filter to your country and store.
+4. **Keep only relevant gaps.** If they rank for a job you do not do, that is their business, not a gap. If they rank for a job you do, and you do not appear, that is a candidate.
+5. **Re-score the candidates** with your four scores plus business value. A gap with brutal difficulty is a note, not a primary.
+6. **Check the live SERP and policy.** Confirm the results still look like your job. Drop anything [App Review](https://developer.apple.com/app-store/review/guidelines/) or Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) would reject (their name, celebrity, ranking boasts).
+
+Working rules:
+
+- **Gaps are hypotheses.** Ranking for a stolen term still needs relevance and conversion. Ship, then measure.
+- **Do not mirror a giant’s entire list.** They can afford head terms you cannot. Steal tails they ignore.
+- **Repeat when a new competitor enters the SERP.** Gap analysis is part of the working loop, not a launch deliverable.
 
 ### Validating keywords with first-party data
 
+Suites guess. The live store is a snapshot. First-party data is the only evidence that a query already brings *you* people — or that paid demand exists before you spend the default listing on it.
+
+Apple will not give you organic search terms in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/). Play will give you some. [Apple Ads](https://ads.apple.com/app-store) will give you paid search terms on Apple. Use each for what it actually reports.
+
 #### Apple Ads search-term reports
+
+[Apple Ads](https://ads.apple.com/app-store) is a paid product. It is also the best first-party window into what people type on the App Store, because Apple does not expose those queries on the organic analytics side.
+
+What to open:
+
+- **[Search Terms tab](https://ads.apple.com/app-store/help/get-started/0013-understand-dashboards-and-settings)** on a search results campaign (All Keywords dashboard) or ad group. It shows the actual queries that led to impressions, taps, and conversions, including terms [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match) matched automatically. The All Keywords view **does not** include Search Match terms — use the tab.
+- **Promote or negate from the same tab.** Add converting queries as exact keywords, or as negative keywords when the query is the wrong job ([match types](https://ads.apple.com/app-store/help/keywords/0059-understand-keyword-match-types) are how broad match exploded onto that query in the first place).
+- **[Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions)** (1–5) when you add or inspect keywords. Relative demand, not a download forecast.
+- **[Search Terms Report](https://developer.apple.com/documentation/apple-ads-platform-api/get-app-search-term-reports)** and **[Search Term Popularity](https://developer.apple.com/documentation/apple-ads-platform-api/query-app-search-term-popularity-data)** in the Platform API if you automate the pull. Low-volume terms may be suppressed for privacy.
+- **[Insights](https://ads.apple.com/app-store/help/reporting/0091-explore-and-visualize-insights)** for account-level views. Still paid performance, not organic rank.
+
+How to feed ASO without confusing the jobs:
+
+- A query with installs and a sane cost is an **organic candidate** for the scored sheet. Ad appearance is not organic rank. You already learned that split in [Introduction to ASO](#organic-listings-versus-paid-ads).
+- Search Match and broad match are **discovery instruments**. They surface tails you would not have typed. Exact match is how you confirm a single term.
+- Subtract Apple Ads from [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) **App Store search** before you claim the metadata change moved organic. The Core Principles chapter required this; it still applies when you validate a keyword.
+- Discovery campaign types, custom product page assignment, and bid strategy are the [Paid User Acquisition](#paid-user-acquisition-and-organic-aso) chapter. Here you need the search-term list and the popularity signal.
+
+Working rules:
+
+- **Run enough Search Match / broad to learn, then harvest.** A week of junk spend with no Search Terms tab review is not research.
+- **Export by country.** Popularity and query language are local.
+- **Privacy floors hide tails.** “Not in the report” is not “not searched.” Keep suggestions and suite estimates for the floor.
 
 #### Play Console acquisition reports
 
+Play is the store that will show you some of the queries that already reach your listing. That is the organic analog of Apple Ads search terms — incomplete, thresholded, and still the first report to trust.
+
+Where it lives:
+
+- **[Store listing / conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173)** in the [Play Console](https://play.google.com/console/) (**Grow users → Store presence → Store listings**). Dimensions include **search term**, country/region, language, traffic source, and store listing. Google’s own suggested analysis: review the Google Play search terms that drive the most visits.
+- **[Acquisition reporting](https://play.google.com/console/about/acquisitionreporting/)** is the product page for the same idea: break down by search terms, compare, export.
+- **Metrics (from July 2026):** listing reports emphasize unique clicks (Install / Open / Pre-register) and **CTR**, not acquisitions as the primary listing KPI. Acquisitions still live on Grow users overview, Statistics, and exports. For keyword validation, a term with visits and weak CTR is a listing or relevance problem; a term with no visits is not proven demand *for you* yet.
+- **Exports.** Search term appears on store-performance CSVs ([download monthly reports](https://support.google.com/googleplay/android-developer/answer/6135870)); below threshold it is **Other**.
+
+Read the traffic-source labels or you will mis-file category demand:
+
+- **Google Play search** in listing reports is users who searched your **app name or a closely associated brand**. That is brand-heavy.
+- **Google Play explore** includes browse *and* people who searched a **category** of apps (Google’s example: “racing game”) and people who used autocomplete. A lot of *job* query traffic may sit here, not under “search.”
+- **Ads and referrals** are paid and tagged. Keep them out of the organic keyword proof. Spend and CPI live in [Google Ads](https://ads.google.com/), not in this report ([App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en)).
+
+[Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) let you pick search keywords Play already knows bring you traffic. That picker is **validation of existing terms**, not a way to enter a new query the default listing never ranked for. Search Basics already covered the mechanic.
+
+Working rules:
+
+- **Filter country and language separately.** Then open the search-term dimension.
+- **Do not treat “Google Play search” as all typed queries.** Brand vs category is in the source labels. Use search term + explore together when you hunt jobs.
+- **“Other” is a floor, not a bucket to optimize.** Spend suite and suggestion research on the long tail Play will not name.
+- **CTR by term is conversion potential.** High visits and weak CTR: fix the hit (Visual Assets) or drop the term as a relevance miss. Do not add more of it to the description and hope.
+
 ### Seasonal and trending keywords
+
+Some queries exist all year. Some spike: tax, fitness in January, back to school, holidays, sports tournaments, OS version names, a format that suddenly owns culture. Treating a spike as your new primary without a revert plan is how you spend three months ranking for a holiday that is over.
+
+How to research time:
+
+- **Suites flag growth / trending terms.** [AppTweak](https://www.apptweak.com/) (top growth, category, and related-term views), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) all surface terms whose estimated volume moved. Use the country switch. Trending is still an estimate.
+- **[Apple Ads](https://ads.apple.com/app-store) Search Popularity and Search Terms** will move when the storefront is actually searching it. A popularity jump plus converting search terms is stronger than a suite sparkline alone.
+- **Play search terms** in [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) show *your* visits. A seasonal query you never ranked for will not appear until you do — so suites and live suggestions still matter for net-new spikes.
+- **[Google Trends](https://trends.google.com/) is web and [YouTube](https://www.youtube.com/) interest**, useful as a calendar of *language* (when people talk about “tax,” “Ramadan,” “World Cup”). It is not Play volume and not App Store volume. Same warning as [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/).
+- **Store editorial and charts** can echo a trend. They are not your keyword sheet. Do not retarget the default listing because Today tab ran a story.
+
+How to use a spike without wrecking the listing:
+
+- **Calendar it.** Date the expected rise, the ship, and the revert. Promotional text (Apple, not indexed) and Play sentences you can unwind are safer than swapping the primary name for a holiday.
+- **Keep the brand and the year-round primary.** Put the seasonal job in supporting terms, a [custom product page](https://developer.apple.com/app-store/custom-product-pages/), or a [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158) when the screenshot story is seasonal and the default story is not.
+- **Do not chase a one-week meme** into indexed fields that are slow to unwind and slow to re-rank.
+- **Measure organic, not the news cycle.** If impressions did not move in first-party search reports, the trend was not your query.
+
+Working rules:
+
+- **Seasonal is a supporting role unless the product *is* the season** (a tax app in March, a sports app during a tournament).
+- **Revert is part of the ship.** A holiday subtitle that lasts until February is leftover relevance, not a strategy.
+- **Agents can draft a calendar** ([Appeeky](https://www.appeeky.com/) seasonal skills exist). You still verify popularity in a suite or in [Apple Ads](https://ads.apple.com/app-store) before you submit.
 
 ### Keyword research tools
 
-#### First-party sources in App Store Connect and Play Console
+Tools do not replace the process. They fill the sheet faster. Use them in this order: **first-party truth, then a paid suite if the budget justifies it, then agents as drafts, then free suggestions when that is all you have.** Do not subscribe to five suites and skip the Search Terms tab.
 
-#### Paid ASO suites: AppTweak, Sensor Tower, data.ai, Appfigures, and App Radar
+#### First-party sources in [App Store Connect](https://appstoreconnect.apple.com/) and [Play Console](https://play.google.com/console/)
+
+These are free with the developer account. They will not replace a suite’s keyword explorer. They will tell you whether search is working for *you*.
+
+**[App Store Connect](https://appstoreconnect.apple.com/) / [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/)**
+
+- Impressions, product-page views, conversion, downloads, filterable by **source type**. **App Store search** is the organic-ish search funnel — and it **includes [Apple Ads](https://ads.apple.com/app-store)** that appear in search results. Subtract ads before you call a keyword ship a win.
+- No per-query organic search-term report. If you need the queries, you need [Apple Ads](https://ads.apple.com/app-store) Search Terms, a suite rank tracker, or live suggestions.
+- By device, territory, and time. Use territory when you research per country.
+
+**[Play Console](https://play.google.com/console/)**
+
+- [Conversion analysis / store listing reports](https://support.google.com/googleplay/android-developer/answer/9859173): search term, country, language, traffic source, CTR.
+- [Grow users overview](https://play.google.com/console/about/acquisitionreporting/): acquisitions by source (explore vs paid and direct vs not attributed).
+- [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) keyword picker: terms Play already associates with your traffic.
+- Statistics and CSV exports when the UI thresholds hide the tail.
+
+**Live stores (still first-party, just not a dashboard)**
+
+- Apple search hints and Play autocomplete in the target country.
+- The live SERP for difficulty and relevance.
+- Competitor product pages as public language.
+
+Working rules:
+
+- **Start every cycle in the consoles.** If search impressions did not move, the suite rank screenshot is not the story.
+- **Apple organic queries are not in App Store Connect.** Budget time (or ads spend) accordingly.
+- **Play search terms are incomplete by design.** Pair them with suggestions and, when you can, one suite.
+
+#### Paid ASO suites: [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/)
+
+A paid suite is how you expand seeds, compare countries, watch competitors, and track ranks you cannot see in [App Store Connect](https://appstoreconnect.apple.com/). You need **one** that you actually log into, not a stack of dashboards you never export. Features overlap; pricing and country coverage differ. Verify current plans on the vendor site.
+
+**[AppTweak](https://www.apptweak.com/)**
+
+- Keyword research and suggestions: related terms, category terms, growth terms, combinations, Apple Ads keyword imports ([keyword research tools](https://www.apptweak.com/en/aso-tools/keyword-research-suggestions)).
+- Dual volume: Apple Search Popularity plus AppTweak’s own estimate underneath the floor.
+- Difficulty / chance, estimated organic installs, AI relevancy, live search, metadata worksheets, auto-translate for local research.
+- Strong when you want an ASO-native sheet and ads data in the same place.
+
+**[Sensor Tower](https://sensortower.com/)**
+
+- [Keyword research and ASO](https://sensortower.com/solutions/growth-and-user-acquisition) with effectiveness / difficulty, download impact estimates, competitor tracking, localization helpers, CSV exports.
+- Broader market-intel DNA (downloads, revenue estimates) next to ASO. Useful when the question is “is this category worth it,” not only “what do we type.”
+
+**[data.ai](https://www.data.ai/)** (formerly App Annie)
+
+- [Keywords management](https://helpcenter.data.ai/community/s/article/Keywords-Management-Guide) across countries and apps, ASO keyword reports on saved lists.
+- Historically strong on market ranking and category context. Use it if the company already lives in data.ai; do not buy it only to duplicate AppTweak’s explorer.
+
+**[Appfigures](https://appfigures.com/)**
+
+- [Keyword Inspector](https://help.appfigures.com/en/article/keyword-inspector-1jy20tk/) and [keyword research](https://app.appfigures.com/resources/guides/keyword-research): live SERP up to hundreds of results, popularity and competitiveness, related terms, repeating name tokens, Apple Ads advertiser presence on a query.
+- Approachable for indies who want to see the actual results list with estimates attached.
+
+**[App Radar](https://appradar.com/)**
+
+- Keyword research, tracking, and metadata workflow aimed at ASO operators ([keyword research overview](https://appradar.com/academy/app-store-optimization-aso)). Same job: lists, scores, tracking. Pick it if the workflow fits; do not run it *and* two other explorers as the source of truth.
+
+What all of them are **not**:
+
+- Not first-party organic query reports on Apple.
+- Not a ranking formula.
+- Not interchangeable volume. Pick one scale per store.
+
+Working rules:
+
+- **Pay for one explorer plus your consoles.** Add a second suite only when you need a coverage hole (a country, a competitor estimate, a rank history).
+- **Export to your sheet.** The suite UI is not the strategy. Roles and business value live in your columns.
+- **Rank tracking is a supplement.** A rank move with no first-party impression or download move is still a curiosity, as Core Principles already said.
 
 #### Agent-assisted research without trusting invented ranks
 
+Agents are fast at expanding seeds, clustering jobs, and drafting a primary/secondary split. They are reckless at inventing Search Popularity, ranks, and “you are #3 in Germany.” The [ASO Agents and Skills](#aso-agents-and-skills) chapter is the operating model. The research rule is shorter: **draft with an agent, verify with a store, a console, or a suite.**
+
+**[Appeeky aso-skills](https://github.com/appeeky/aso-skills)** ([product](https://www.appeeky.com/skills), [docs](https://docs.appeeky.com/docs/skills))
+
+- Open [Agent Skills](https://agentskills.io/) pack for [Cursor](https://cursor.com/), [Claude Code](https://code.claude.com/), and other compatible agents.
+- Includes a `keyword-research` skill (volume × difficulty × relevance, primary/secondary/long-tail grouping), plus competitor, seasonal, Android, and Apple Ads skills.
+- Skills work best when the agent can pull **live store data** (Appeeky’s API / [MCP](https://modelcontextprotocol.io/) path). Without live data, you get a framework and guesses.
+
+**What to never let an agent invent**
+
+- Keyword ranks, Search Popularity, Play visit counts, or “estimated downloads for this term.”
+- That a competitor “ranks #1 for X” unless the agent just fetched a live SERP or a suite API.
+- Metadata that includes competitor brands, ranking boasts, or stuffing — it will still fail [App Review](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842).
+
+Working rules:
+
+- **Paste seeds and constraints** (store, country, product job, what you will not claim). Do not ask “what keywords should I use?” with no locale.
+- **Require sources.** If the output cannot point at a suggestion, a Search Terms export, a Play search-term row, or a suite export, it is a brainstorm, not a score.
+- **You still pick the primary.** Agents cluster. You own the business value column.
+- **Never submit agent copy you did not diff against the live listing** in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/).
+
 #### When free store suggestions are enough
 
+You do not need a suite on day one. You need a scored list that came from the real box.
+
+Free is enough when:
+
+- **Pre-launch or week one**, one country, no ads account yet. Open both stores, type your job, log every hint two or three characters at a time, search each hint, note who ranks, steal language from competitor names (not their brands), read your own [TestFlight](https://developer.apple.com/testflight/) / closed-test reviews for words.
+- **A single locale indie** whose problem is picking a primary job, not tracking 400 ranks. Suggestions + live SERP + (on Play, once live) search-term rows will beat an unused dashboard.
+- **Budget went to the product.** A $200/month suite that nobody exports is worse than a spreadsheet you update on Fridays.
+
+Free stops being enough when:
+
+- You cannot see **country demand** without standing in that store every time.
+- You need **competitor gap** at scale, rank history, or a second language you cannot type.
+- You are spending serious [Apple Ads](https://ads.apple.com/app-store) money and still have no organic candidate pipeline from the Search Terms tab — that is a process miss; the ads account is already paid first-party.
+- Play’s **Other** bucket is most of your search terms and you still have to guess the tail.
+
+Working rules:
+
+- **Suggestions are the first expander, not the last.** Even with a suite, type in the store. Completions are queries the store is willing to show *today*.
+- **Graduate, don’t stack.** Add [Apple Ads](https://ads.apple.com/app-store) search terms as soon as you can run a small Search Match campaign. Add one suite when you have more countries than you can hint-hunt. Add agents when the sheet is real and you want speed, not when you want invented ranks.
+- **The console remains the scoreboard.** Free or paid research that does not change what you ship, then what [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) and the [Play Console](https://play.google.com/console/) show, was entertainment.
+
 ### Summary: Keyword Research
+
+We covered what app-store keywords are — queries in the store box, with intent that is mostly install, split into brand, category, competitor, and long-tail — and how that differs from web research. We scored volume, difficulty, relevance, and conversion potential, and treated suite volume as a comparison, not a census. Research is per store and per country: never paste an Apple list onto Play, never ship one global sheet. Strategy assigns primary, secondary, and supporting roles against a business goal, then gap-analyzes competitors for jobs, not trademarks. Validation is first-party: the [Apple Ads](https://ads.apple.com/app-store) [Search Terms tab](https://ads.apple.com/app-store/help/get-started/0013-understand-dashboards-and-settings) on Apple, [Play Console](https://play.google.com/console/) [search-term conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) on Play, with seasonal terms as a calendar and a revert. Tools stack from consoles and live suggestions, through one paid suite ([AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), [App Radar](https://appradar.com/)), to [Appeeky](https://www.appeeky.com/) agents that you do not trust for invented ranks. Next, we will walk through Metadata Optimization — where this scored list actually lands.
 
 ## Metadata Optimization
 
