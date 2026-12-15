@@ -1380,7 +1380,432 @@
 * [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) convert on one default index <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Rank: velocity and conversion, ratings recency, retention / crashes / [Android vitals](https://developer.android.com/topic/performance/vitals) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Next: Keyword Research <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+## Keyword Research <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+## Keyword Research <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* The list: queries people type in the store box <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Fields and index rules already live in App Store Search Basics <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Placement is Metadata Optimization; this chapter is how you choose the words <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Web volume from [Ahrefs](https://ahrefs.com/), [SEMrush](https://www.semrush.com/), [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) is not store volume <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Per storefront, per country <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### What app-store keywords are <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### What app-store keywords are <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* A query typed (or tapped from a suggestion) in the store search box <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Not a web keyword, not a hashtag, not leftover Apple-field tokens <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Closer to Install than a web searcher reading a blog <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A scored sheet per store per country beats a dump of 2,000 terms <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### What app-store keywords are <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Live store suggestions: demand clues, not a rank report <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Competitor listings: steal language, not their brand <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Reviews and tickets: words you would not have brainstormed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Paid search terms: [Apple Ads](https://ads.apple.com/app-store), [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Suites expand seeds; treat expansions as candidates <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### How search intent differs from the web <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### How search intent differs from the web <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Store search is mostly install-now, not informational content <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No new URL for a new question: one listing, many intents <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Brand queries are winner-take-most; Play splits title vs category ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not import [Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) “how to” head terms <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Suggestions are autocomplete, not [People Also Ask](https://developers.google.com/search/docs/appearance/featured-snippets) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### How search intent differs from the web <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Search the live store before you score a term <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If the SERP is a different job, the query is not yours <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play synonyms expand a category set; they do not replace a primary phrase <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Extra intents: supporting terms or [custom product pages](https://developer.apple.com/app-store/custom-product-pages/) / [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Brand, category, competitor, and long-tail terms <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Brand, category, competitor, and long-tail terms <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Brand: your name, misspellings, old names — defense first <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Category: the job; most organic volume; honest competition <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Competitor: research their *jobs*, never paste their name ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Long-tail: constraints and features; clearer intent, often easier rank <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Generic `app` / `game` / `free` is usually junk <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Brand, category, competitor, and long-tail terms <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Label the bucket on the sheet before you score <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* One primary category job per default listing <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Bidding competitor brands in [Apple Ads](https://ads.apple.com/app-store) is UA, not organic metadata <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If you cannot win the head term this quarter, the tail is the plan <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Scoring keywords <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Scoring keywords <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* A raw list is inventory; scoring decides what earns a slot <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Four scores: volume, difficulty, relevance, conversion potential <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* None of them is a vendor “ASO score” <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Sheet columns: store, country, locale, keyword, bucket, scores, source, role, date <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Volume, difficulty, relevance, and conversion potential <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Volume, difficulty, relevance, and conversion potential <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Volume: [Apple Ads Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) is **1–5**; suites estimate; Play has no public popularity score <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Apple Ads Platform API](https://developer.apple.com/documentation/apple-ads-platform-api/query-app-search-term-popularity-data) also exposes 1–100 and per-genre rank — still relative <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Difficulty: live top 10 + suite chance scores; “low KD” owned by giants is not low for you <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Relevance: you score it; wrong job → uninstalls and one-stars <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Conversion: ads TTR/CR and [Play CTR by search term](https://support.google.com/googleplay/android-developer/answer/9859173) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Volume, difficulty, relevance, and conversion potential <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Score all four; volume without relevance is a trap <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Sort in the tool, then search the live store <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Conversion can veto volume <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Zero in a tool can mean below the floor, not “nobody searches” <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Why tool volume is a comparison, not a census <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Why tool volume is a comparison, not a census <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* No [Search Console](https://search.google.com/search-console) for the App Store; [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) has no per-query organic report <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play search terms exist and still collapse to “Other” below threshold <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Scales differ: Apple Ads 1–5 vs 1–100 vs each suite’s house number <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple volume ≠ Play volume for the same English phrase <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Ahrefs](https://ahrefs.com/) / [SEMrush](https://www.semrush.com/) / [Google Trends](https://trends.google.com/) are language hints, not a store census <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Why tool volume is a comparison, not a census <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Use one suite to rank *your* list, not to forecast downloads <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Never mix scales in one column; split Apple and Play sheets <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* When two tools disagree, open the store <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Re-score on a cadence; a one-time export is not scripture <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Research per store and per country <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Research per store and per country <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Matrix: store × country (and language) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [App Store search](https://developer.apple.com/app-store/search/) and [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) are different indexes <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A German storefront is not US English plus translation memory <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Localization is the full workflow; research still has to be local <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not reuse lists unchanged <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Never reuse an Apple list on Play unchanged <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Never reuse an Apple list on Play unchanged <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Different retrieval: Apple lexical and tight; Play full-text plus synonyms <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Different SERPs: difficulty is not portable <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* iOS and Android users in the same country do not type identically <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not paste an Apple comma list into a Play description <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Proof channels differ: [Apple Ads](https://ads.apple.com/app-store) vs [Play search terms](https://support.google.com/googleplay/android-developer/answer/9859173) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Never reuse an Apple list on Play unchanged <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Two sheets, same process: seed → expand → score → validate <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A shared seed list is fine; a shared ranking is not <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Build Play candidates as phrases you can write in sentences <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Country-by-country lists, not one global sheet <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Country-by-country lists, not one global sheet <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* One row is one country: US ≠ UK ≠ AU; ES ≠ MX; BR ≠ PT <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Suggestions, suite volume, and ads popularity are all per country <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Play conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173): country and language are different filters <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* There is no global App Store query to average <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Research the countries you will actually localize <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Building a keyword strategy <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Building a keyword strategy <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Scoring is what *could* work; strategy is what you try to win this quarter <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* One default listing: one primary job in the strongest fields <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Supporting set, then ignore <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No second app for a second intent <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Primary, secondary, and supporting terms <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Primary, secondary, and supporting terms <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Primary: one job per store per country; change rarely <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Secondary: adjacent jobs that do not fight the primary <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Supporting: tails, features, your-brand misspellings — not a junk drawer <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Ignore: competitor brands, filler, unconvertible terms, review bait <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If everything is “primary,” nothing is <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Prioritizing keywords against business goals <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Prioritizing keywords against business goals <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Volume × low difficulty is not a strategy <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Add a business-value score: defend brand, acquire a job, enter a country, launch a feature, revenue <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Put the goal at the top of the sheet <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A competitor rank is input, not a veto-proof primary <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Paid can buy a term organic cannot win yet — that is [Apple Ads](https://ads.apple.com/app-store) / [Google Ads](https://ads.google.com/), not the default name <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Keyword gap analysis against competitors <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Keyword gap analysis against competitors <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Question: which *relevant* queries do they rank for that we do not? <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Competitor set = the live SERP for your jobs, that store, that country <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Export public language; pull overlap/gap from a suite <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Keep only jobs you actually do; re-score; check policy <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Steal tails giants ignore; do not paste their brand into metadata <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Validating keywords with first-party data <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Validating keywords with first-party data <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Suites guess; the live store is a snapshot; first-party is evidence <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: no organic search terms in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: some search terms in listing reports <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Apple Ads](https://ads.apple.com/app-store) search terms are the Apple query window <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Use each report for what it actually measures <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Apple Ads search-term reports <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Apple Ads search-term reports <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Search Terms tab](https://ads.apple.com/app-store/help/get-started/0013-understand-dashboards-and-settings): actual queries, including [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* All Keywords view does **not** include Search Match — use the tab <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Promote converting terms; negate the wrong job ([match types](https://ads.apple.com/app-store/help/keywords/0059-understand-keyword-match-types)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) 1–5 is relative demand, not a download forecast <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* API: [Search Terms Report](https://developer.apple.com/documentation/apple-ads-platform-api/get-app-search-term-reports); low volume may be suppressed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Apple Ads search-term reports <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* A converting paid query is an organic *candidate*, not organic rank <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Search Match / broad discover; exact confirms <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Subtract Ads from App Store search before you claim a metadata win <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Export by country; “not in the report” is not “not searched” <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Play Console acquisition reports <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Play Console acquisition reports <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173): Grow users → Store presence → Store listings <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Dimension: **search term** (plus country, language, traffic source) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* From July 2026, listing KPIs are unique clicks and CTR; acquisitions live in overview / Statistics / exports <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Below threshold, search terms become **Other** <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Play Console acquisition reports <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* “Google Play search” is brand-heavy (name / closely associated brand) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Category queries and autocomplete often sit in **explore** <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Ads and referrals are not organic proof; spend lives in [Google Ads](https://ads.google.com/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) keyword picker validates existing terms, not new entry <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* High visits + weak CTR: listing or relevance — do not stuff more of the term <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Seasonal and trending keywords <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Seasonal and trending keywords <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Suites flag growth terms; still estimates, still per country <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Apple Ads](https://ads.apple.com/app-store) popularity + converting search terms beat a sparkline alone <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play search terms only show spikes you already receive <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Google Trends](https://trends.google.com/) is web/[YouTube](https://www.youtube.com/) language, not store volume <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Editorial and charts echo trends; they are not the keyword sheet <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Seasonal and trending keywords <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Calendar the rise, the ship, and the revert <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Keep brand + year-round primary; seasonal is usually supporting <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Prefer unwindable copy or a [custom product page](https://developer.apple.com/app-store/custom-product-pages/) / [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not chase a one-week meme into slow-to-unwind indexed fields <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If first-party search impressions did not move, it was not your query <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Keyword research tools <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Keyword research tools <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Order: first-party truth → one paid suite → agents as drafts → free suggestions <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not subscribe to five suites and skip the Search Terms tab <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Tools fill the sheet faster; they do not replace the process <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### First-party sources in App Store Connect and Play Console <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### First-party sources in App Store Connect and Play Console <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/): impressions, conversion, downloads by source type <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* App Store search includes [Apple Ads](https://ads.apple.com/app-store) — subtract before you call a win <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No Apple per-query organic report; queries live in Ads, suites, or live suggestions <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Play Console](https://play.google.com/console/): search term, CTR, country, language ([conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Live store hints and the live SERP are still first-party <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Paid ASO suites: AppTweak, Sensor Tower, data.ai, Appfigures, and App Radar <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Paid ASO suites: AppTweak, Sensor Tower, data.ai, Appfigures, and App Radar <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Pay for **one** explorer you actually export from <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [AppTweak](https://www.apptweak.com/): suggestions, dual volume, chance, ads import, worksheets <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Sensor Tower](https://sensortower.com/): ASO plus market-intel estimates <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [data.ai](https://www.data.ai/): keyword lists across countries; category context <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Appfigures](https://appfigures.com/): [Keyword Inspector](https://help.appfigures.com/en/article/keyword-inspector-1jy20tk/) live SERP + popularity / competitiveness <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [App Radar](https://appradar.com/): research, tracking, metadata workflow <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Paid ASO suites: AppTweak, Sensor Tower, data.ai, Appfigures, and App Radar <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Not Apple organic query reports, not a ranking formula <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Volume scales are not interchangeable <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Add a second suite only for a coverage hole <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Rank tracking is a supplement to first-party impressions and downloads <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Agent-assisted research without trusting invented ranks <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Agent-assisted research without trusting invented ranks <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Draft with an agent; verify with a store, console, or suite <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Appeeky aso-skills](https://github.com/appeeky/aso-skills) for [Cursor](https://cursor.com/) and [Claude Code](https://code.claude.com/) ([Agent Skills](https://agentskills.io/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Live data via Appeeky API / [MCP](https://modelcontextprotocol.io/); without it you get frameworks and guesses <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Never invent ranks, Search Popularity, or “you are #3 in Germany” <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* You still pick the primary and diff against the live listing <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### When free store suggestions are enough <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### When free store suggestions are enough <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Pre-launch / week one, one country: type, log hints, search the SERP <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A single-locale indie picking a primary job does not need 400 tracked ranks <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* An unused suite is worse than a Friday spreadsheet <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Graduate: Ads search terms, then one suite, then agents for speed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* The console remains the scoreboard <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Summary: Keyword Research <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Summary: Keyword Research <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Store queries: brand, category, competitor jobs, long-tail — not web informational SEO <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Score volume, difficulty, relevance, conversion; suite volume is a comparison <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Per store and per country; never paste Apple onto Play <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Roles + business goal + gap analysis for jobs, not trademarks <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Validate in [Apple Ads](https://ads.apple.com/app-store) Search Terms and [Play Console](https://play.google.com/console/) search terms <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Next: Metadata Optimization <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
         </textarea>
+
       </section>
     </div>
   </div>
