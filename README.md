@@ -1946,55 +1946,495 @@ We covered what app-store keywords are — queries in the store box, with intent
 
 ## Metadata Optimization
 
+The last chapter scored the list. This chapter places it.
+
+[App Store Search Basics](#app-store-search-basics) already walked the index: which fields [Apple App Store](https://www.apple.com/app-store/) search reads, which [Google Play](https://play.google.com/) search reads, the character and byte budgets, and what is not indexed. Do not relearn those limits or those index rules here. [Keyword Research](#keyword-research) already built the scored sheet with primary, secondary, and supporting roles. This chapter is how you spend that sheet: packing the characters you have, keeping Apple tokens unique, repeating on Play only in sentences a human would write, localizing the fields instead of translating them, hygiene around categories and trust copy, and shipping without a rejected version you cannot unwind.
+
+Work in [App Store Connect](https://appstoreconnect.apple.com/) and the [Google Play Console](https://play.google.com/console/). Draft in a suite metadata simulator if you pay for one — [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), [App Radar](https://appradar.com/) — then paste into the console, not the other way around. Visual assets are the next chapter. Market selection for localization is a later chapter; localizing the *metadata fields* starts here.
+
 ### Apple App Store metadata fields
+
+[App Store search](https://developer.apple.com/app-store/search/) already named the indexed set: name, subtitle, keywords, primary category (and the optional secondary). This section is the fill. Each localization in [App Store Connect](https://appstoreconnect.apple.com/) is a second spend of that set — not a translated screenshot folder. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) is the writing brief; [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) is the veto.
 
 #### App name: 30 characters that carry the most weight
 
+The name is the search hit, the product-page H1, and the home-screen label after install. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) says it plays a critical role in discovery. You already know it is indexed and tight. The craft is **what you spend it on**, and **what still reads if the store truncates it**.
+
+**Brand versus job**
+
+- If people type the brand, the name is the brand. Burning the field on a category phrase while the brand is sitting in a subtitle is how you lose your own query.
+- If the brand is unsearchable (new, invented, dictionary-collision), the name has to carry the job. [App Store Search Basics](#app-name-subtitle-and-the-hidden-keyword-field) already said you do not get a second title. The tactic is the delimiter: `Brand – Job` or `Brand: Job`, then a truncation test.
+- One primary job. Two jobs in the name is a fork, not coverage.
+
+**Truncation and leftover characters**
+
+- Search results and device labels clip. Read the first 15–20 characters out loud. `Photo Editor Pro by Acme` that becomes `Photo Editor P…` still does the job. `Acme Digital Imaging Solutions` that becomes `Acme Digital I…` does not.
+- Leftover characters are a supporting token from the scored sheet, not padding. `App`, `Free`, `The`, and ranking boasts waste the field and fail [App Review](https://developer.apple.com/app-store/review/guidelines/).
+- Emoji, emoticons, and ASCII decoration fight truncation and accessibility. They also fight review.
+
+**Localization of the name**
+
+- Each localization is its own name ([Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/), [App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/)). Rewrite it for how people search *there*. A US English job phrase transliterated into Japanese is not a Japanese name.
+- Count in that locale. A packed English line will overflow, or will not be the query, once you leave ASCII.
+- Extra English locales (U.K., Australia, Canada, and the rest of the list) are extra name fields. Use them for local job language, not for a second copy of the US string. [App Store Search Basics](#locales-additional-localizations-and-extra-character-budget) is the mechanic; this chapter is the spend.
+
+Working rules:
+
+- **Front-load the meaning that must survive truncation.** Brand first when brand is the query. Job first when the brand is not searchable.
+- **Preview in [App Store Connect](https://appstoreconnect.apple.com/) and in a live search** on that storefront. Suite previews in [AppTweak](https://www.apptweak.com/en/aso-tools/app-store-metadata-and-creatives) or [Sensor Tower](https://sensortower.com/) are drafts, not the store.
+- **Change the name rarely.** A name swap is a repositioning. It needs a version and [App Review](https://developer.apple.com/app-store/review/guidelines/). Treat it like a primary-keyword change, because it is one.
+
 #### Subtitle: 30 characters of supporting intent
+
+The subtitle sits under the name in search and on the product page. It is indexed. It is not a slogan.
+
+**What it is for**
+
+- If the name is the brand, the subtitle is the job. If the name is the job, the subtitle is the differentiator or the next-best scored term.
+- Do not clone the name. Do not burn it on “The best app for…”. Promotional text is the slogan field, and [App Store search](https://developer.apple.com/app-store/search/) already told you promotional text does not rank. The subtitle does.
+- One readable line a stranger would tap. One or two supporting terms from the sheet, written as English (or the locale’s language), not as a comma dump.
+
+**Character use**
+
+- Same truncation test as the name. The subtitle is visible in the search hit; a clipped differentiator that becomes nonsense converts nobody.
+- Leftover characters: another scored supporting job, not filler.
+- Seasonal copy here costs a version to unwind. Put holidays in promotional text unless the product *is* the season.
+
+**Localization of the subtitle**
+
+- This is often where local job language lives when the brand name stays. Do not translate a US differentiator that nobody types in that country. Research the locale ([Keyword Research](#research-per-store-and-per-country)), then write a subtitle for that box.
+- Additional English locales get their own subtitle. Spend them. Do not duplicate US English “because it is still English.”
+
+Working rules:
+
+- **Complement, do not echo.** Name + subtitle should cover two roles (brand and job, or job and differentiator), not one role twice.
+- **Write for the tap as well as the index.** Stars and the first three screenshots sit next to this line. A stuffed subtitle that ranks and does not convert is a listing problem you will mis-blame on keywords.
+- **Needs a version.** Same as the name. Do not treat it as a weekly tweak.
 
 #### Keyword field: 100 bytes, no spaces after commas, no repeats
 
+[App Store Search Basics](#app-name-subtitle-and-the-hidden-keyword-field) already covered the format: a hidden unique-token list, comma-separated, no spaces after commas, counted in **bytes** in [App Store Connect](https://appstoreconnect.apple.com/), no repeats of name, subtitle, category, or company name. This section is how you *spend* those bytes.
+
+**Pack unique tokens, not a second title**
+
+- Build a unique-token sheet: one column per indexed field. If the token is in the name, the subtitle, the [category](https://developer.apple.com/app-store/categories/), or the company name, it does not belong here. Repeats waste budget; they do not add density. [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) is explicit that the app is already searchable by app name and company name.
+- Multi-word queries: keep a **phrase** (`Real Estate`) when that is how people search. Split into `Real,Estate` only when you truly need the parts as separate tokens *and* neither part already lives in another field.
+- Skip plurals of words you already have, filler (`the`, `to`), generic `app` / `game`, special characters unless they are the brand, competitor names, celebrity names, and anything [App Review](https://developer.apple.com/app-store/review/guidelines/) already named as a rejection reason.
+
+**Byte packing**
+
+- Count in the console, not in spreadsheet `LEN()`. An umlaut, a CJK character, or an emoji can cost more than one English letter. Emoji also fail the “greater than two characters / no special characters” spirit of the field and waste bytes.
+- No spaces after commas is not a style tip. Each wasted space is a supporting term you did not add.
+- Fill leftover bytes with the next scored supporting term. Do not pad. Empty bytes you could have spent on a real tail are the usual miss; a full field of junk is the other.
+
+**Order is not the job**
+
+- Do not ritualize keyword order. Coverage of unique, relevant tokens is the job. Reordering the same list is not an experiment you can read in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/).
+
+**Localization of the keyword field**
+
+- Each localization is another 100-byte field. [Users can search using localized keywords](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/) where the App Store supports that language. That is extra budget, not a translation memory.
+- Do not copy-paste the US list into English (U.K.), German, and Japanese. Research per language, then pack. The [Localization](#localization-and-international-aso) chapter is the market workflow; the packing rule is here: **a translated list that nobody types is wasted budget.**
+
+**Tools that actually help you pack**
+
+- Harvest: [Apple Ads](https://ads.apple.com/app-store) [Search Terms](https://ads.apple.com/app-store/help/get-started/0013-understand-dashboards-and-settings) and live suggestions, as [Keyword Research](#keyword-research) already required.
+- Draft: [AppTweak](https://www.apptweak.com/) [Metadata Simulator](https://www.apptweak.com/en/aso-tools/app-store-metadata-and-creatives), [Sensor Tower](https://sensortower.com/) ASO, [Appfigures](https://appfigures.com/) [Keyword Inspector](https://help.appfigures.com/en/article/keyword-inspector-1jy20tk/), [App Radar](https://appradar.com/). Use them to see remaining bytes and missing tokens from *your* scored list. They do not submit to the store.
+- Agents: [Appeeky aso-skills](https://github.com/appeeky/aso-skills) can draft a unique-token field. You still diff against the live listing and against [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).
+
+Working rules:
+
+- **Unique tokens only.** If you needed this sentence twice, you skipped Search Basics.
+- **Phrases for phrase queries; leftovers for tails.** Do not split a phrase people actually type just to “save a space.”
+- **One change you can attribute.** Indexing is not instant. Do not thrash the field every other day.
+
 #### Promotional text that converts without being indexed
+
+[App Store search](https://developer.apple.com/app-store/search/) is blunt: promotional text [does not affect search ranking](https://developer.apple.com/app-store/search/) and should not be used to display keywords. [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) adds the operating fact: you can inform visitors of current features **without requiring an updated submission**. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) places it above the description on iOS 11+.
+
+Spend it as conversion copy you can ship on a Tuesday:
+
+- Feature launches, seasonal moments, editorial mentions you can actually verify, a reason to open the product page *now*.
+- Not a keyword dump. Not a second subtitle. Not ranking boasts.
+- Localize it. A US English promo line on the German product page is leftover English, not a campaign.
+- Pair with What’s New for the version notes. Promo text is what you change *between* versions. What’s New still needs a version and is still not an index.
+
+Working rules:
+
+- **This is the only Apple listing line you can unwind without waiting for [App Review](https://developer.apple.com/app-store/review/guidelines/).** Use that. Put holidays and tests here, not in the name.
+- **Revert is part of the ship.** A Black Friday line in February is leftover conversion copy, not a strategy.
+- **Do not hide keywords here.** If a query matters, it belongs in name, subtitle, or keywords. Search Basics already closed that door.
 
 #### Description written for humans, not Apple search
 
+The description is not on Apple’s text-relevance list. You already learned that in [App Store Search Basics](#what-apple-does-not-index-in-the-description). Write it so a human on the product page converts. [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) also notes it will be used for **web engine search results** once you release — [Google Search](https://www.google.com/) of the public product URL, not [App Store search](https://developer.apple.com/app-store/search/).
+
+**Structure that converts**
+
+- Front-load the job, the differentiator, and who it is for. Many people never scroll. The first screen is the argument.
+- Short paragraphs, line breaks, feature lines that are sentences. [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) says **plain text**; HTML is not supported. Do not paste the keyword field. Comma dumps convert no one and do not rank in the store.
+- Attributed proof only, if you use proof at all. Ranking boasts and competitor comparisons fail [App Review](https://developer.apple.com/app-store/review/guidelines/) here too.
+- What’s New is the changelog. The description is the standing argument. Do not turn the description into version notes you will forget to revert.
+
+**Localization and the web bonus**
+
+- Rewrite per locale. A translated US feature list that does not match how that storefront talks about the job is a conversion miss, and it is wasted web-SEO copy on the localized product URL.
+- Treat [Google Search](https://www.google.com/) of `apps.apple.com` as a bonus. A well-written description can rank on the web. It still does not get you into App Store results for that query.
+
+Working rules:
+
+- **Product-page conversion first.** Screenshots do the visual half; this is the prose half. The Visual Assets chapter is next.
+- **Needs a version to change.** Frequent news goes in promotional text.
+- **Keep a rollback paragraph.** Description ships with the binary’s review cycle. A bad rewrite sits until you submit again.
+
 #### In-app purchase names and in-app event copy
+
+[App Store search](https://developer.apple.com/app-store/search/) can show promoted [in-app purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/) and [In-App Events](https://developer.apple.com/app-store/in-app-events/) next to the app. They are extra discovery chrome. They do not replace name, subtitle, and keywords.
+
+**Promoted in-app purchases**
+
+- [Promoting your Apple In-App Purchases](https://developer.apple.com/app-store/promoting-in-app-purchases/): display names people understand, tied to the app, not generic `100 gems`. Auto-renewable subscriptions should include duration. You can promote up to 20 at a time. **Consumables do not appear in search.**
+- Display name is a search-visible label for the *purchase*, not a second keyword field for the app. Description of the IAP is conversion copy for that card.
+- Localize display names. A US English IAP name on a Japanese storefront is leftover English on a purchase card.
+- Review still applies. Overclaiming in an IAP name is still overclaiming.
+
+**In-App Events**
+
+- [In-App Events](https://developer.apple.com/app-store/in-app-events/) appear on the product page, in search, and in editorial. People can search for an event directly. Existing users may see the event card in search **instead of screenshots**; new users still see screenshots. That is a conversion trade, not a ranking hack.
+- Event name: the actual event, title case, not a call to action and not a keyword dump. Short description on the card; long description on the details page. Apple is explicit: no unverifiable “best” / “#1,” no extra “game event” filler, **no specific prices** (pricing varies by region).
+- Localize events you actually run in that locale. A translated event for a campaign that only exists in the US is a rejection waiting to happen.
+- Apple does not say event metadata replaces the app’s indexed fields. Use events for timely discovery and conversion. Keep the default listing’s keyword budget on the year-round job.
+
+Working rules:
+
+- **Write IAP and event copy for the card a human sees.** If a query matters for the *app*, it still belongs in name, subtitle, or keywords.
+- **Do not promote junk.** Twenty weak IAPs is noise. Consumables will not help search.
+- **Calendar events the way you calendar seasonal keywords.** Publish, measure, end. Leftover event cards are leftover relevance.
 
 ### Google Play metadata fields
 
+[App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) and [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) already named title, description, and category as metadata once intent is established. There is no hidden keyword field. [App Store Search Basics](#title-short-description-and-long-description) already walked the three text fields and the policy against stuffing. This section is how you write them so they rank *and* convert, and how you localize them without turning every language into a synonym wall.
+
+Never paste the Apple keyword field into Play copy. Comma-separated tokens with no spaces are Apple’s format. On Play they read as spam.
+
 #### Title: 30 characters, strongest text signal
+
+You already know this is the strongest Play text signal. The craft is uniqueness, truncation, and not picking a fight with [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy.
+
+**Pack the job without impersonating anyone**
+
+- Same brand-versus-job choice as the Apple name. Distinctive brand in the title when the brand is the query. Job language when the brand is unsearchable. [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723): unique, accurate, avoid common terms, do not mislead users into the wrong app.
+- Do not use another app’s title or imply a relationship you do not have ([Impersonation](https://support.google.com/googleplay/android-developer/answer/9898842) sits next to Metadata). Competitor brands are a research input, not a title token.
+- Developer name is a separate discovery factor ([App visibility and discovery](https://support.google.com/googleplay/android-developer/answer/9042516)). Do not waste the title duplicating it.
+
+**What policy burns**
+
+- Ranking boasts, “Free” / “No Ads” deal copy, ALL CAPS unless the brand is capitalized, emoji / emoticon / special-character spam ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723), [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+- Long titles get shortened. Front-load the meaning that must survive the clip, same truncation test as Apple.
+
+**Localization of the title**
+
+- Every translation of the listing is still this listing. Policy applies in every language ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)). A stuffed German title is still stuffing. A “Free” in French is still deal copy.
+- Rewrite the job for that language. Do not machine-translate a packed US title and ship the overflow.
+
+Working rules:
+
+- **Apple name and Play title do not have to be the same string.** They have to be the same job, legal on that store, and readable when clipped.
+- **You cannot A/B the title in [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285).** Icon, screenshots, feature graphic, and — in localized experiments — descriptions. Title changes go straight to the listing. Treat them as primary-keyword moves.
+- **Change it rarely.** Strongest signal plus no experiment wrapper means you measure in [Play Console](https://play.google.com/console/) [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) after a real ship, not after a weekly shuffle.
 
 #### Short description: 80 characters of value and keywords
 
+Play also calls this the promotional description. It is visible without a tap on many surfaces, including search. [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) wants a summary of the biggest benefits — in natural language, not a second title and not a keyword list.
+
+**Write one line a human would tap**
+
+- Benefit first, scored phrase inside the sentence. If the title already holds the primary, the short description is the differentiator or the next-best term — same complement rule as Apple’s subtitle.
+- Do **not** repeat this line as the first line of the full description ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)).
+- Fill the line. Leftover characters are a wasted supporting term. Padding is a wasted line.
+- Same policy as the title: no ranking claims, no deal copy, suitable for a general audience, no emoji spam.
+
+**The field you can actually test**
+
+- [Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) let **localized** experiments test descriptions (short and full) in up to five languages. Default graphics experiments do not. If you need evidence before you crown a short description, this is the Play-native test. The Visual Assets chapter covers experiment design; the metadata fact is: **short description is iterable with a control. Title is not.**
+
+**Localization**
+
+- Rewrite per language. A translated US benefit line that nobody in that country would say is a conversion miss *and* a weak keyword line.
+- [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) can carry a different short description for a country or for search keywords you already appear for. That is conversion, not a second index ([App Store Search Basics](#custom-store-listings-versus-one-default-listing)).
+
+Working rules:
+
+- **One sentence, two jobs: value and a scored phrase.** If you need a comma list, you are writing Apple keywords.
+- **Test it when traffic exists.** Guessing a short description every week is not an experiment.
+- **Keep the default listing honest.** Custom listings are extra stories for extra segments, not a place to hide stuffing.
+
 #### Long description: 4000 characters Google actually reads
+
+[Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) tells you to use SEO best practices here and to keep the most important text in the **top half** of the web listing. [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) adds that users may only read the first few sentences, and that you should not fill the field with a synonym wall. You already know the field is indexed. This is how you *use* it.
+
+**Structure**
+
+- First screen: job, differentiator, primary phrase in a sentence a stranger would say. That is the Play equivalent of “title tag plus opening paragraph,” not a density trick.
+- Then short paragraphs, blank lines, feature bullets that are sentences. A feature list is “Sync notes between your phone and tablet.” A keyword list is the car-racing anti-example in [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723).
+- Do not repeat the short description. Do not paste Apple’s comma field. Do not chase a character-count trophy. [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) treats excessive length, improper formatting, and repetition as violations. Succinct listings read better on small screens.
+- Attributed endorsements only. Anonymous testimonials, “#1,” and competitor comparisons are policy.
+- Plain text with line breaks is the listing you can defend. [Play Console](https://play.google.com/console/) Help does not publish an HTML allowlist for the full description. Check the **rendered** store listing, not only the editor.
+
+**Localization and custom listings**
+
+- Rewrite per language. Machine-translating a stuffed English description produces a stuffed translation. Policy applies to every language.
+- [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) can tell a different long-description story for a country or for a query you already rank for. They do not give you a second Play index. Optimize the default first.
+
+Working rules:
+
+- **Front-load. Then stop writing when a human would stop reading.** Empty characters at the bottom are cheaper than a policy strike on a synonym wall.
+- **Localized experiments can test this field.** Use that for a real hypothesis (a new opening, a new job sentence), not for synonym shuffle.
+- **Web top-half still matters.** Play’s own discovery page says so. Write the opening as if it will be read on `play.google.com` without a tap to expand.
 
 #### Natural language versus keyword stuffing on Play
 
+Play is closer to full-text search than Apple is. That is an argument for **sentences**, not for stuffing. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) may include **synonyms** when it builds a category set. [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) and [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) still forbid repetitive, irrelevant, or excessive word blocks.
+
+What “natural” means in practice:
+
+- Put the primary phrase in the title, again in the short description as part of the benefit line, and in readable sentences at the top of the long description. That is placement, not a 3% density target.
+- Use synonyms the way a support ticket would: later paragraphs, real features, the words users type. Do not list every synonym because “Google will understand” — and do not list them because you are afraid it will not.
+- Translations are in scope. A German comma dump is still a comma dump.
+- Agents will happily generate synonym walls. [Appeeky](https://www.appeeky.com/) and any other [Agent Skills](https://agentskills.io/) pack will draft Play copy that looks dense and reads like spam. Diff it against [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) before it reaches the [Play Console](https://play.google.com/console/).
+
+Working rules:
+
+- **If a line would embarrass you on the product page, it is not “ASO.”** It is stuffing.
+- **Synonyms are a writing tool, not a second index.** Play’s synonym matching does not make a keyword field appear.
+- **Policy is the ranking floor.** A listing Google removes does not rank.
+
 ### Writing metadata that ranks and converts
+
+The last two sections were the fields. This one is the craft that cuts across them: where the primary lands, how you count, what Apple must never repeat, and what Play still wants to hear twice.
 
 #### Primary keyword placement without wrecking the name
 
+[Keyword Research](#primary-secondary-and-supporting-terms) picked a primary. Placement is how that primary reaches the strongest visible field **without** turning the brand into a stuffed title.
+
+- **Brand-first** when the brand is the query, or when the brand is distinctive enough that the search hit should still say *you*. Job language goes to subtitle / short description and to Apple keywords / Play sentences.
+- **Job-first** when the brand is unsearchable and the scored primary is how strangers find the listing. Keep enough of the brand that the home-screen label is still yours.
+- If you cannot say the job in the name without wrecking the brand, the primary is wrong **or** the brand is the primary. Do not solve that by cramming both into a 15-character clipped mess.
+- Truncation test on both stores, in the locales you ship. The first characters are the listing.
+- Apple name and Play title can differ. The indexes differ, the SERPs differ, and the policies differ. The *job* should not.
+
+Working rules:
+
+- **One primary per store per country on the default listing.** Supporting terms do not get equal billing in the name.
+- **Never put a competitor brand in the name.** [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) both veto it. Gap analysis was for jobs.
+- **A name change is a repositioning.** Measure it like one. Do not mix it with a screenshot test and a keyword-field thrash in the same week.
+
 #### Character and byte counting in practice
+
+Limits live in [App Store Search Basics](#app-store-search-basics). Counting is how you stop lying to yourself in a spreadsheet.
+
+**Count where the store counts**
+
+- [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) show remaining characters (and, for Apple keywords, remaining **bytes**). [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) even tells you the Play fields contain a counter. Trust those counters.
+- Spreadsheet `LEN()` is characters. Apple’s keyword field is bytes ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)). A German umlaut or a CJK character can cost more than one English letter. Emoji can cost four-plus bytes and fail policy on both stores.
+- Spaces after Apple commas are bytes you set on fire. Spaces *inside* a phrase are how you keep `Real Estate` as a phrase.
+
+**Draft before you paste**
+
+- [AppTweak](https://www.apptweak.com/) [Metadata Simulator](https://www.apptweak.com/en/aso-tools/app-store-metadata-and-creatives) (title / subtitle / keywords on iOS; title / short / long on Android, remaining count, missing tokens from your list). [Sensor Tower](https://sensortower.com/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) have the same job: draft and compare, then you submit in the console.
+- Preview truncation in live search on that storefront, not only in the editor. Suite light/dark product-page previews are useful; the search hit is the snippet that has to convert.
+
+**Localization changes the math**
+
+- A packed English subtitle that overflows in German is a rewrite, not a smaller font. Count per locale.
+- Additional Apple locales are extra budgets. Spend them on local tokens; do not assume the US byte sheet still fits.
+
+Working rules:
+
+- **Console counter wins.** If the suite and the console disagree, the console ships.
+- **Fill leftover budget with a scored supporting term**, not with `app`, stems you already used, or emoji.
+- **Truncation is part of the count.** Characters you typed but nobody sees are not characters you spent well.
 
 #### What to never repeat across Apple fields
 
+Apple’s indexed set is small. Repeating a token across it does not create density. It deletes a slot.
+
+Build a unique-token map before you submit:
+
+| Token lives in | Then do not put it in |
+| --- | --- |
+| App name | Subtitle, keyword field |
+| Subtitle | Keyword field |
+| Primary or secondary [category](https://developer.apple.com/app-store/categories/) | Keyword field |
+| Company / developer name | Keyword field |
+| A plural or stem you already used | Keyword field again |
+
+[App Store search](https://developer.apple.com/app-store/search/) and [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) already told you not to duplicate name, subtitle, category, or company name. Unique tokens across those surfaces cover more queries than three fields saying the same three words. You do not need an unpublished “combinational algorithm” story. You need coverage.
+
+Also never repeat, for reasons that are policy rather than budget:
+
+- Competitor app names, trademarks, celebrity names ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)).
+- Ranking boasts, irrelevant terms, offensive copy.
+- The same seasonal dump in name, subtitle, *and* keywords. Pick one supporting home, and put the holiday in promotional text when you can.
+
+Description and promotional text are **not** where you “repeat it for Apple search.” They are not on the text-relevance list. Repeating there is conversion copy or it is noise.
+
+Working rules:
+
+- **One token, one indexed home** on Apple, unless a phrase in the name truly cannot hold a word you still need as its own query — and even then, you are paying a tax, not running a tactic.
+- **The unique-token sheet is the deliverable**, not a screenshot of a full keyword field.
+- **Agents repeat.** Diff their drafts against the live name and subtitle before they eat the 100 bytes.
+
 #### What repetition still helps on Google Play
+
+Play is the opposite budget. The listing *is* the document. Repeating the primary phrase in **title, short description, and the opening of the long description** — in sentences — is how [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) reads (SEO best practices, important text at the top) and how a human would write a page.
+
+What to repeat, and what not to:
+
+- **Do** say the job in the title, again in the short description as part of the benefit, and in the first sentences of the long description. That is placement.
+- **Do** use related language later in the long description the way a user would (features, constraints, synonyms in prose).
+- **Do not** repeat the short description as sentence one of the long description ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)).
+- **Do not** build a comma wall, a vertical word list, or a synonym block. [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) names those as violations. Google’s own anti-example is the one to memorize.
+- **Do not** try to index a missing keyword by asking reviewers to mention it. Review text helps Play understand the app; it is not a seed hack ([App Store Search Basics](#reviews-developer-name-and-semantic-matching)).
+- **Custom store listings** can repeat a *different* story for a query you already appear for. They are not a place to stuff a head term the default listing never earned.
+
+Working rules:
+
+- **Repeat the job. Do not repeat the string like a stamp.** If every paragraph starts with the same three words, you are stuffing.
+- **Title + short + opening** is the Play placement pattern. Everything below that is conversion and clarification.
+- **Translations follow the same pattern.** A localized listing still wants the job in the title and the opening — in that language.
 
 ### Categories, tags, and listing hygiene
 
+Text fields are not the whole record. Category, tags, ratings questionnaires, and privacy labels sit on the same product page. Wrong picks are a relevance miss, a review risk, or a conversion leak that looks like a keyword problem.
+
 #### Primary and secondary categories
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- [App Store search](https://developer.apple.com/app-store/search/) indexes **primary category**, and now names the optional **secondary** as indexed too. [Choosing a Category](https://developer.apple.com/app-store/categories/) is the official list. Pick the category that is the job, not the quieter shelf.
+- Games (and stickers) get subcategories in [App Store Connect](https://appstoreconnect.apple.com/) ([App and compliance information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information/)). Those are browse and relevance, not a second keyword field.
+- Wrong category is an [App Review](https://developer.apple.com/app-store/review/guidelines/) risk and a similar-apps miss. Changing it is a repositioning: browse neighbors move, charts belong to a different set, and search relevance can move with them.
+
+**[Google Play](https://play.google.com/)**
+
+- [Choose a category and tags](https://support.google.com/googleplay/android-developer/answer/9859673): one application type and category under **Grow users → Store presence → Store settings**. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) uses category once intent is established.
+- Category is **shared** across [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158). You cannot recategorize a custom listing to sneak onto another shelf. Search Basics already closed that door.
+- [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) / deceptive-behavior guidance: choose the category that represents the primary purpose. Do not improperly categorize for traffic.
+
+Working rules:
+
+- **Fit first, traffic second.** A less-competitive category you do not belong in is a review and a ranking problem.
+- **Do not debug a chart drop as a keyword-field failure.** Charts are a different surface ([App Store Search Basics](#browse-charts-similar-apps-and-search-suggestions)).
+- **Change category with the same caution as a name change.** Record old → new. Measure search and browse separately in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) and the [Play Console](https://play.google.com/console/).
 
 #### Play tags, data safety, and content ratings
 
+**Tags**
+
+- Up to **five**, in the same [Store settings](https://support.google.com/googleplay/android-developer/answer/9859673) section as category. Choose the tags that are *obviously* relevant from the listing or the first-run experience. Play’s own example: a vintage-car multiplayer racer gets racing tags, not “stunt driving” because you *could* stunt, and not adjacent genres that might attract similar players.
+- Change tags when the product changes, not every metadata cycle. Play says it can take up to **24 hours** to reflect.
+- Accessibility tags exist (screen reader-friendly, visual / hearing / motor assistance, and the rest). Use them when they are true. They are not keyword stuffing; they are a discovery filter you will regret faking.
+
+**Data safety**
+
+- [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) is a required form on **App content**. The result is a section on the store listing. Every published app needs it, including apps that collect nothing (you still declare that, and you still need a privacy policy). Incomplete or dishonest declarations are enforcement, not ASO.
+- This is conversion and trust copy the store generates from your answers. It will not rank you for “encrypted notes.” It will lose the install if it contradicts the screenshots and the description.
+
+**Content ratings**
+
+- Complete the questionnaire so the app is not **Unrated**. Unrated apps can be removed ([Prepare your app for review](https://support.google.com/googleplay/android-developer/answer/9859455) / content-ratings flow). Ratings help people self-select; they also keep you in the right neighborhood.
+- The store listing must still be suitable for a **general audience**, whatever the content rating ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)). Do not put adult copy in the description because the questionnaire said 18.
+
+Working rules:
+
+- **Tags are five honest labels, not a keyword field.** Adjacent-genre tags are how you attract the wrong install.
+- **Data safety and ratings are listing hygiene.** Ship them before you obsess over a short-description synonym.
+- **Match the forms to the copy.** A “we don’t collect data” sentence next to a Data safety section that lists account data is a conversion bug.
+
 #### Age ratings, privacy nutrition labels, and trust copy
+
+**[Apple App Store](https://www.apple.com/app-store/) age rating**
+
+- Required. Set it from the questionnaire in [App Store Connect](https://appstoreconnect.apple.com/) ([Set an app age rating](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/)). Unrated apps cannot publish on the App Store.
+- **Made for Kids** is a sticky choice: once approved, you cannot undo it, and every later version follows Kids guidelines. Do not pick it as a traffic tactic.
+- Region-specific ratings (Australia, Brazil, Korea, and the rest of Apple’s list) ride on the same questionnaire. Answer for the content you actually ship.
+
+**Privacy nutrition labels and policy URL**
+
+- [App privacy details](https://developer.apple.com/app-store/app-privacy-details/) sit on the product page. [App Store Search Basics](#retention-uninstalls-crashes-and-android-vitals) already filed them as trust and conversion, not a new index. Fill [App Privacy](https://developer.apple.com/help/app-store-connect/reference/app-information/required-localizable-and-editable-properties/) honestly: privacy policy URL (required), optional privacy choices URL, data types.
+- Play’s equivalent is Data safety plus the privacy policy on the listing. Same job: say what you collect, on the page, before the install.
+
+**Accessibility and other trust chrome**
+
+- Apple’s [accessibility nutrition labels](https://developer.apple.com/help/app-store-connect/reference/app-information/required-localizable-and-editable-properties/) (and the [accessibility features](https://developer.apple.com/app-store/promoting-apps-with-accessibility-features/) program) are declarations, not keywords. Play’s accessibility tags are the same idea. Declare what is true.
+
+Working rules:
+
+- **Do not write trust copy that the label contradicts.** If the nutrition label lists location, the description does not get to say you never touch location.
+- **Age rating is parental controls and review**, not an ASO lever. Overriding it downward is how you get rejected.
+- **Kids category is a product decision.** It is not extra keyword budget.
 
 ### Shipping metadata without shooting yourself in the foot
 
+A perfect unique-token sheet still fails if [App Review](https://developer.apple.com/app-store/review/guidelines/) rejects the version, if you cannot roll back, or if you change Apple keywords twice a week and call the noise an experiment.
+
 #### Review times, rejected metadata, and rollback plans
+
+**What needs a version on Apple**
+
+- Live apps in **Ready for Distribution** are not editable for most listing text. [Required, localizable, and editable properties](https://developer.apple.com/help/app-store-connect/reference/app-information/required-localizable-and-editable-properties/) is the official split; [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) is explicit that **promotional text** does **not** require an updated submission.
+- Name, subtitle, keywords, description, What’s New, screenshots, and previews ride with a version whose status is editable, then [App Review](https://developer.apple.com/app-store/review/). Category, age rating, and several app-information properties submit with the next version even when you can type them earlier.
+- [Overview of submitting for review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/overview-of-submitting-for-review/) is the queue. Plan the metadata ship as a version, not as a Tuesday edit. A **Metadata Rejected** status means fix the field — competitor terms, ranking boasts, irrelevant keywords, overclaim — not “submit the same binary again.”
+
+**Play is faster to edit, not policy-free**
+
+- Store listing copy can change without a new app bundle. It still has to pass [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) and the rest of the [Google Play Developer Policy Center](https://play.google.com/about/developer-content-policy/). Title and description rejects happen. [Prepare your app for review](https://support.google.com/googleplay/android-developer/answer/9859455) still wants privacy policy, Data safety, content ratings, and the other App content declarations in place.
+
+**Rollback is a sheet, not a feeling**
+
+- Log store, locale, field, old → new, date, and the version (Apple) or listing (Play) you shipped. If Apple keywords go wrong, you wait for the next editable version to unwind them. If Play long description goes wrong, you can revert the listing faster — still log it, still wait long enough to read [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173).
+- Do not ship a metadata experiment in the same version as a crashy binary if you can avoid it. Play [Android vitals](https://developer.android.com/topic/performance/vitals) and Apple one-stars will drown the listing test ([App Store Search Basics](#retention-uninstalls-crashes-and-android-vitals)).
+- Never submit agent copy you did not diff against the live listing in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/).
+
+Working rules:
+
+- **Promotional text is the Apple escape hatch.** Name, subtitle, and keywords are not.
+- **Rejected metadata is a blocked experiment**, not a ranking data point. Read the rejection, fix the field, keep the rollback row.
+- **One lever per ship** when you care about reading the result. Core Principles already required this; shipping is where people ignore it.
 
 #### How often to change Apple keywords versus Play copy
 
+Indexing and review are not the same speed on both stores. Match the cadence to the field.
+
+**Apple**
+
+- **Keywords:** slow loop. Indexing is not instant; competitive queries take longer. Change when you have a scored reason and a rollback. Measure in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) **App Store search** after subtracting [Apple Ads](https://ads.apple.com/app-store). Suite ranks in [AppTweak](https://www.apptweak.com/) or [Sensor Tower](https://sensortower.com/) are a supplement. Weeks of clean data beat a twice-weekly shuffle you cannot attribute.
+- **Name and subtitle:** rarer than keywords. Repositioning, not a tweak. Same version cost as keywords, bigger conversion blast radius.
+- **Promotional text:** as often as you have real news. This is the field that matches a weekly working loop without burning [App Review](https://developer.apple.com/app-store/review/guidelines/).
+- **Description:** when the product argument changes. It needs a version. Do not use it as a seasonal keyword dump.
+
+**Play**
+
+- **Title:** careful, not weekly. Strongest signal, no experiment wrapper. Measure in [Play Console](https://play.google.com/console/) [search-term conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173).
+- **Short description:** the iterable text field. [Localized store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) can test it. Ship a hypothesis, reach significance, then promote the winner to the default listing.
+- **Long description:** when the job, the policy, or the opening argument needs it — not a daily synonym shuffle. Localized experiments can test it; still one hypothesis at a time.
+- **Tags and category:** when the product changes. Tags can take up to 24 hours to show ([Choose a category and tags](https://support.google.com/googleplay/android-developer/answer/9859673)).
+
+**Seasonal and agents**
+
+- Calendar + revert, as [Keyword Research](#seasonal-and-trending-keywords) already required. Promotional text (Apple) and Play sentences you can unwind beat swapping the Apple name for a holiday.
+- Agents can draft a weekly diff. You still pick **one** field per store to ship, and you still verify in the console.
+
+Working rules:
+
+- **Apple keywords: less often than you want. Play short description: as often as you can test.** That is the whole cadence.
+- **Do not change Apple keywords and Play title in the same week and call both a win.** Two stores, two reports, two rollbacks.
+- **The working loop is still research, ship, measure, repeat.** Metadata Optimization is the ship step for text. Next, we will walk through Visual Assets and Conversion Rate Optimization — the search-hit chrome that decides whether the packed name gets the tap.
+
 ### Summary: Metadata Optimization
+
+We covered how to spend the fields [App Store Search Basics](#app-store-search-basics) already indexed, using the scored list from [Keyword Research](#keyword-research): packing Apple name, subtitle, and unique-token keywords (plus promotional text, a human description, and IAP / event copy), and writing Play title, short description, and long description as natural language instead of a comma dump. We placed the primary without wrecking the name, counted characters and bytes in the consoles and in suite simulators, kept Apple tokens unique, and repeated the job on Play only in sentences. Categories, [Play tags](https://support.google.com/googleplay/android-developer/answer/9859673), Data safety, ratings, and privacy labels are listing hygiene, not extra keyword fields. Ship with a rollback: Apple name / subtitle / keywords need a version and [App Review](https://developer.apple.com/app-store/review/guidelines/); promotional text does not; Play copy iterates faster and still has to pass [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy. Next, we will walk through Visual Assets and Conversion Rate Optimization.
 
 ## Visual Assets and Conversion Rate Optimization
 
