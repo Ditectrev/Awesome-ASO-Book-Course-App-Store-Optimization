@@ -2438,47 +2438,356 @@ We covered how to spend the fields [App Store Search Basics](#app-store-search-b
 
 ## Visual Assets and Conversion Rate Optimization
 
+The last chapter packed the text. This chapter wins the tap.
+
+[App Store Search Basics](#app-store-search-basics) already named conversion of the impression as a ranking input, and it already told you the search hit is icon, name, subtitle or short description, stars, and up to three screenshots. [Metadata Optimization](#metadata-optimization) already filled those text fields. Do not relearn title, subtitle, short description, long description, or keyword-field limits here. Visual assets are the chrome on that same hit: the icon at chart size, the first three frames, the preview that may replace those frames, and the [Google Play](https://play.google.com/) [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151) that sits behind the video. Rank without a tap wastes the impression you just bought with metadata.
+
+Work in [App Store Connect](https://appstoreconnect.apple.com/) and the [Google Play Console](https://play.google.com/console/). [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) and [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723) are the writing briefs; [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy are the veto. In-console tests ([Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) on Apple, [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) on Play) are how you stop guessing. Pretests in [SplitMetrics Optimize](https://splitmetrics.com/optimize/) or [StoreMaven](https://www.storemaven.com/) are how you kill a loser before you burn a review cycle. Ratings sit next to this chrome in the search hit; that chapter is next.
+
 ### The product page as a conversion funnel
+
+A store listing is not a brochure. It is a funnel with three named steps, and the first step happens *before* anyone opens the page. The search result, the chart row, and the similar-apps card are the ad you do not pay for. The product page is the landing page. The Get / Install button is the conversion. Diagnose which step leaked before you swap a screenshot — the same split [Introduction to ASO](#discovery-versus-conversion) already used: high impressions and weak conversion is a listing problem; strong conversion and no impressions is a relevance or rank problem.
 
 #### Impressions, product-page views, and conversion rate
 
+Read first-party funnels. Suite ranks in [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), or [App Radar](https://appradar.com/) do not tell you whether the icon converted.
+
+**[Apple App Store](https://www.apple.com/app-store/) — [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) [Acquisition](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/)**
+
+- **Unique impressions:** unique devices that saw the app on the store that day / week / month. Search hits, browse, and other surfaces all count as impressions.
+- **Unique product page views:** unique devices that opened the product page. An [Apple Ads](https://ads.apple.com/app-store) tap or a web referrer often lands *here*, skipping the search-hit chrome.
+- **Total downloads:** first-time downloads plus redownloads. [iCloud](https://www.icloud.com/) restores and auto-downloads onto linked devices are **not** counted.
+- **Conversion rate:** how often **unique impressions** become **total downloads**. That is Apple’s published ratio. It is *not* product-page views → downloads. A search hit that nobody taps still hurts this number, which is why the first three screenshots live on the impression, not only on the page.
+- Filter by **source type**. **App Store search** includes views and downloads from [Apple Ads](https://ads.apple.com/app-store) in search results. Subtract Ads before you call a screenshot swap an organic win. Browse, app referrer, and web referrer are different jobs.
+
+**[Google Play](https://play.google.com/) — [Play Console](https://play.google.com/console/) [store listing / conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173)**
+
+- Visitors to the store listing, then unique users who installed (or opened, or pre-registered). Keep ads and referrals apart from organic store traffic. Spend and CPI live in [Google Ads](https://ads.google.com/), not in the listing report.
+- Search and home can show graphic assets *before* the listing. A weak first screenshot still leaks people who never become a “store listing visitor.”
+- [Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) pick a **target metric**: unique user install clicks, unique user open clicks, or unique user pre-registration clicks. That is the experiment’s conversion definition. It is not a vanity “ASO score.”
+
+Working rules:
+
+- **Name the leak.** Impression → page view is search-hit chrome (icon, first frames, subtitle or short description, stars). Page view → download is the product page (remaining screenshots, preview, description, ratings). Apple’s conversion rate mixes both; still debug them separately.
+- **Do not mix paid and organic in the same CRO sentence.** Ads that land on a weak page make CPI look like a media problem. Organic search that shows a stale first screenshot is a listing problem.
+- **Conversion is a ranking input.** [App Store search](https://developer.apple.com/app-store/search/) names user behavior next to text relevance. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) names how users respond. A prettier icon that converts the wrong people still writes uninstalls; the [Technical Quality](#technical-quality-and-store-compliance) chapter is that half.
+
 #### Why the first three screenshots do most of the work
+
+Most people never open the product page. The ones who do often never scroll. The store designed the search hit around that fact.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- [App Store search](https://developer.apple.com/app-store/search/) shows your rating and **up to three screenshots or an app preview**, depending on platform and orientation.
+- [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) is blunt: the **first one to three images appear in search when no preview is available**, so they have to carry the essence. Frames four through ten exist for people who already tapped.
+- An [app preview](https://developer.apple.com/app-store/app-previews/) that autoplays in search **replaces** those screenshot slots. That is a conversion trade, not a free extra. Test it. Apple’s own [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) overview exists because a preview can win *or* lose.
+
+**[Google Play](https://play.google.com/)**
+
+- [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151): screenshots may show in search and on the homepage, not only on the listing. When a preview video is present on the listing, screenshots follow it. On home and search, the first frames and the [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151) are the chrome.
+- Play’s own experiment guidance: test screenshots and the icon first, because they are visible in search results and category lists. The long description is a later, smaller-audience test ([Metadata Optimization](#short-description-80-characters-of-value-and-keywords) already covered that the short description is the iterable *text* field).
+
+Working rules:
+
+- **Spend the first three frames as if they were the only ad you will ever run.** Job, differentiator, proof. Feature six does not get a vote on the search hit.
+- **A preview in slot one is a hypothesis.** It is not a best practice you ship because competitors have one. Measure it.
+- **Do not debug a conversion drop as a keyword-field failure** if the first screenshot still shows last year’s UI. Creative fatigue is a listing update, same as [The importance of regular listing updates](#the-importance-of-regular-listing-updates) already required.
 
 ### App icon
 
+The icon is the smallest asset and the one that travels farthest: search hit, charts, similar apps, home screen after install, [Apple Ads](https://ads.apple.com/app-store) and [Google Ads](https://ads.google.com/) units, and every other place the store renders a row. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) calls it one of the first elements people see. Play groups **title, icon, and developer name** as how people find and learn about the app ([Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)). You cannot A/B the Apple name or the Play title in the experiment consoles; you *can* test the icon. Treat it like a primary-keyword change that happens to be a picture.
+
 #### Recognizable at small sizes
+
+If it only works at 1024 px in [Figma](https://www.figma.com/), it does not work.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- [Human Interface Guidelines — App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons): simple, recognizable, primary content centered so masking does not clip it. Provide **unmasked squares**; the system applies the rounded rect. Fine details, thin lines, and tiny type disappear at search-hit size and on the home screen.
+- Prefer a layered [Icon Composer](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer) file so light, dark, and tinted appearances stay under your control. A flat PNG is still accepted; the system will try to segment it. [Apple Design Resources](https://developer.apple.com/design/resources/) ships the production templates.
+- Alternate icons you want to test in [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) must live **in the published binary**. A PPO treatment cannot show an icon the app does not contain. [Guideline 2.3.8](https://developer.apple.com/app-store/review/guidelines/) wants small, large, Watch, and alternate icons to stay recognizably the same family, so you do not confuse people who already installed.
+
+**[Google Play](https://play.google.com/)**
+
+- Store icon is **not** the launcher icon. [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151): 32-bit PNG with alpha, **512 × 512**, max 1024 KB, matching [Google Play icon design specifications](https://developer.android.com/distribute/google-play/resources/icon-design-specifications).
+- Upload a **full square**. Play applies a ~30% corner radius and a drop shadow. Pre-rounding, pre-shadowing, and transparency around the artwork are how you get a muddy squircle.
+- No badges, “#1,” price, category labels, or other misleading chrome ([Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy). Those fail at small size *and* they fail review.
+
+Working rules:
+
+- **Preview at search-hit size on a phone, in light and dark store UI**, not only in the design file. If you cannot say the job or the brand at that size, simplify.
+- **One focal object.** Two mascots, a wordmark, and a badge is four icons in one slot.
+- **The store listing icon and the home-screen icon should still be the same product.** A PPO winner that looks nothing like the launcher is a conversion trick you will pay for in one-stars.
 
 #### Category fit versus brand uniqueness
 
+The icon has two jobs that fight: look like the category enough that a stranger understands the row, and look like *you* enough that a returning searcher can find the row again.
+
+- **Category fit** is silhouette and color, not a copied competitor. A photo editor that looks like a banking app loses the tap. A photo editor that looks like the category leader’s icon loses the review ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Play [Impersonation](https://support.google.com/googleplay/android-developer/answer/9898842) / [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+- **Brand uniqueness** is the shape you can recognize in a grid of twenty near-identical category icons. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) says be distinctive. Play’s [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) wants unique, recognizable artwork — the same 2021 icon guidance [History](#google-play-search-quality-and-vitals-changes) already dated.
+- **Do not write the name on the icon** unless the letter *is* the mark. At 32 px the word is noise, and Play’s listing icon is shown next to the title anyway.
+- Seasonal icons convert for a week and confuse the brand for a month. Test them in [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) or a Play [default graphics experiment](https://support.google.com/googleplay/android-developer/answer/12053285), then revert. An icon change is a home-screen change for everyone who already installed (Apple PPO is explicit: the treatment icon installs onto the device).
+
+Working rules:
+
+- **Fit first, uniqueness second, decoration never.** A unique mess is still a mess at small size.
+- **Never put ranking boasts, “Free,” or another app’s mark on the icon.** That is policy, not a CRO tactic.
+- **Change the icon with the same caution as a name change.** It is the strongest *visual* signal, it is on every impression, and on Apple a PPO icon test requires a binary that already contains the variants.
+
 ### Screenshots
+
+Screenshots are the story. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/): up to **10** on the [App Store](https://www.apple.com/app-store/) and [Mac App Store](https://developer.apple.com/macos/distribution/), captured from the UI, first frames carrying the essence. [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151): up to **8** per device type on Play, **minimum two** across device types to publish. [Guideline 2.3.3](https://developer.apple.com/app-store/review/guidelines/) wants the app **in use**, not title art, a login wall, or a splash screen. Overlays are allowed. Fake UI is not. The later [Technical Quality](#screenshots-that-do-not-match-the-app) chapter is the rejection half; this section is the conversion half.
 
 #### Story order, captions, and benefit-led frames
 
+Order is the argument. Captions are the subtitles. The UI in the frame is the proof.
+
+**Story order**
+
+1. **Frame one: the job.** What a stranger came to the store to do. If the search query was the job, this frame has to confirm it in under a second.
+2. **Frames two and three: the differentiator and the proof.** The reason it is you, and one concrete outcome. These three are the search hit when no preview is playing.
+3. **Frames four onward: the rest of the product page.** Secondary features, platforms, social proof you can actually verify, dark mode, tablet, and the “also” list. People who scroll asked for this. People on the search hit did not.
+
+Do not lead with onboarding, a paywall, empty states, or a settings screen. [Guideline 2.3.2](https://developer.apple.com/app-store/review/guidelines/) still wants IAP and subscriptions disclosed if those frames show paid content — a caption, not a surprise.
+
+**Captions (text on the frame)**
+
+- Benefit-led, short, readable at search-hit size. “Edit a portrait in one tap” beats “Filters & Adjustments dashboard.”
+- Play’s [preview-asset guidance](https://support.google.com/googleplay/android-developer/answer/9866151): taglines only if they are needed, and they should not take up **more than 20%** of the image. No ranking boasts, awards theater, prices, or “Download now.” Same spirit as [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy.
+- Apple [Guideline 2.3.7](https://developer.apple.com/app-store/review/guidelines/): screenshots and previews should not include prices or copy that does not belong on that asset type. [Guideline 2.3.8](https://developer.apple.com/app-store/review/guidelines/): keep them appropriate for a 4+ audience even if the app’s rating is higher.
+- One idea per frame. A caption that needs two sentences is a second screenshot.
+
+**Benefit-led frames, not decoration**
+
+- Show the actual UI. Stylized marketing around the UI is fine; a billboard with no app is not ([Guideline 2.3.3](https://developer.apple.com/app-store/review/guidelines/)). Play allows stylized screenshots that break UI across images, and still wants **UI in the first three**.
+- Status bar: Play wants a clean bar (full battery / Wi-Fi, no notifications, no carrier). Apple will reject misleading device chrome. Crop the lie before you crop the caption.
+- [Figma](https://www.figma.com/) templates and suite screenshot builders in [AppTweak](https://www.apptweak.com/en/aso-tools/app-store-metadata-and-creatives), [Sensor Tower](https://sensortower.com/), or [App Radar](https://appradar.com/) are drafts. Export at the required pixels, then look at the live search hit.
+
+Working rules:
+
+- **Three-frame story, then extras.** If frame one needs a paragraph of caption, the UI is not doing the job.
+- **Captions are for humans first.** The ranking-surface debate is a later subsection. A synonym wall across ten frames is ugly, may fail policy, and converts nobody.
+- **Match the query you already rank for.** A custom product page (later chapter) can tell a second story for an assigned Apple query. The default listing’s first three frames still have to convert the default query.
+
 #### Device sizes, localization, and dark mode
+
+One English iPhone screenshot set is not a listing. It is a draft.
+
+**Device sizes**
+
+- Apple [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/): at least one screenshot. Required display sizes are **iPhone with Dynamic Island (medium display)**, and **13-inch iPad** if the app supports iPad. JPEG / JPG / PNG, no alpha. [App Store Connect](https://appstoreconnect.apple.com/) **scales down** from the highest required size when the UI is consistent; upload per-size sets when it is not. [Upload app previews and screenshots](https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots) is the console flow.
+- Play [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151): phones **2–8** screenshots (PNG or JPEG, each side 320–3840 px). Add foldable, tablet, [Chromebook](https://www.google.com/chromebook/), [Wear OS](https://wearos.google.com/), TV, Automotive, and [Android XR](https://developer.android.com/xr) sets when you actually ship those form factors. Large-screen recommendation formats want 1080p 16:9 / 9:16 frames. [Wear OS](https://wearos.google.com/) shots are the watch UI only — no device frames, no extra marketing text.
+- Do not stretch. Do not upload landscape as portrait. Play will not save you; Apple will not scale a lie into a different orientation.
+
+**Localization**
+
+- Localize **captions and UI**, not only the metadata fields. [Creating Your Product Page](https://developer.apple.com/app-store/product-page/) tells you to localize previews and screenshots for each market. Play’s preview-asset page is explicit: in-game UI can stay, **taglines must be localized**. A German storefront with English overlay type is leftover English, same as a translated-memory subtitle.
+- Additional Apple localizations are extra screenshot slots, not a copy-paste folder. [Localization and International ASO](#localization-and-international-aso) is the market-selection chapter; the asset rule is here: **if the caption is in the wrong language, the first three frames fail the tap.**
+- [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) can carry different graphics per country or per search keyword you already appear for. That is conversion for a segment, not a second Play index ([App Store Search Basics](#custom-store-listings-versus-one-default-listing)).
+
+**Dark Mode**
+
+- [Creating Your Product Page](https://developer.apple.com/app-store/product-page/): if the app supports Dark Mode, include **at least one** screenshot that shows it. Put it after the first three unless dark UI *is* the job.
+- Preview the search hit in both store appearances. A caption that is readable on a white artboard and disappears on the dark App Store is not a caption.
+
+Working rules:
+
+- **Required sizes first, then extras.** An iPhone set that scales is a ship. A missing required iPad set is a blocked version.
+- **Rewrite captions per locale.** Machine-translating overlay type produces overflow and nonsense at small size.
+- **Dark Mode is a conversion screenshot, not a tenth feature dump.** One honest frame beats a theme park of appearances.
 
 #### Caption text as a ranking surface
 
+[History and Evolution of ASO](#indexed-screenshot-captions) already filed the debate: Apple’s public text-relevance list is still **name, subtitle, keywords, and category**. Screenshot captions are **not** on that list. Play’s discovery pages talk about graphic assets and descriptions; they do not document OCR of screenshot type as a ranking field. Suites ([Appfigures](https://appfigures.com/resources/guides/app-store-algorithm-update-2025), [AppTweak](https://www.apptweak.com/en/aso-blog/app-store-ranking-factors)) have argued Apple extracts overlay text. There is still **no official confirmation**. This chapter does not promote caption stuffing as a substitute for the keyword field.
+
+What *is* documented, and what you should actually do:
+
+- Captions are **visible in the search hit** whenever the first three screenshots show ([App Store search](https://developer.apple.com/app-store/search/), [Creating Your Product Page](https://developer.apple.com/app-store/product-page/)). Visible copy converts whether or not it is indexed. That job is not a hypothesis.
+- If a query you care about appears **only** on a screenshot, put it in a field the store actually names: Apple name / subtitle / keywords, Play title / descriptions ([App Store Search Basics](#app-store-search-basics), [Metadata Optimization](#metadata-optimization)). Overlay type is not a hidden 100-byte field.
+- Play [alt text](https://support.google.com/googleplay/android-developer/answer/9866151) (up to 140 characters per graphic) is an accessibility field for screen readers. Write a description of the image. Do not dump keywords into alt text and call it ASO.
+- Track caption changes like metadata: locale, frame, old → new, date, then conversion and ranks in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) and the [Play Console](https://play.google.com/console/). A suite rank move with no first-party conversion move is still a tracking curiosity.
+
+Working rules:
+
+- **Write captions for the tap.** Benefit, locale, readable at small size.
+- **Do not treat ten frames as a synonym wall.** History already closed that door; conversion is why it stays closed.
+- **Index the query in the indexed fields.** Design the caption so a human who already searched that query recognizes the result.
+
 ### Preview video and Google Play feature graphic
+
+Video is optional on both stores and still not free. It can occupy the first slot of the search hit (Apple) or sit on top of the screenshot row (Play). The [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151) is **required** to publish a Play listing. Together they are the motion-and-cover layer of the funnel, not a [YouTube](https://www.youtube.com/) channel.
+
+**[App previews](https://developer.apple.com/app-store/app-previews/) (Apple)**
+
+- Up to **three** previews per localization, each up to **30 seconds**, captured on device. They autoplay **muted** on the product page and can autoplay in search. [App preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-preview-specifications/) are device-specific, same family as screenshots. Capture with [QuickTime Player](https://support.apple.com/quicktime), edit in [iMovie](https://www.apple.com/imovie/) or [Final Cut Pro](https://www.apple.com/final-cut-pro/).
+- First seconds have to work without sound. Put the job on screen immediately. Use on-video copy the way you use screenshot captions: short, legible, no prices, no “new for spring” that will age, disclose IAP / subscription / login when those features appear.
+- Stay inside the app. No over-the-shoulder fingers, no cutscene-only trailers, no unlicensed music. [Guideline 2.3.3](https://developer.apple.com/app-store/review/guidelines/) / preview rules are the same honesty bar as screenshots.
+- Pick a **poster frame** for people who turned autoplay off. Changing an approved poster frame needs a new preview submission.
+- A preview in search **replaces** the first screenshot slots. Apple’s [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) page documents a preview treatment that **lost** to screenshots. Ship a preview only when a test says it wins.
+
+**Play preview video + feature graphic**
+
+- One preview video per listing: a [YouTube](https://www.youtube.com/) **video URL** (not a playlist, not a channel, no timecode). Public or unlisted, embeddable, **ads off**, not age-restricted. [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151): it can autoplay muted for up to **30 seconds** on home and search; the rest plays on tap. Show the actual in-app experience in the **first 10 seconds**. Aim for most of the runtime to be the product, not a logo sting.
+- Localize video (UI, captions, audio) the way you localize screenshot taglines. Captions on the video also help people who cannot hear it — autoplay is muted anyway.
+- **Feature graphic is required:** JPEG or 24-bit PNG, **no alpha**, **1024 × 500**. It is the cover of the preview (play button over the graphic) and the wide still on large-format Play surfaces and ads. Keep the focal point **in the center**; Play documents cutoff zones at the edges. Do not duplicate the icon as a giant logo. Avoid pure white / dark gray that disappear on the Play background. No ranking boasts, prices, or “Free.” Include [alt text](https://support.google.com/googleplay/android-developer/answer/9866151).
+- Games in particular: some Play home formats will not show you without a preview video. That is eligibility, not a ranking hack.
+
+Working rules:
+
+- **Test video. Do not assume it converts.** Mute the first five seconds and watch them on a phone. If the job is not obvious, the preview is a trailer for someone who already installed.
+- **Feature graphic is a billboard with a crop.** Design for the center, localize the type, revert seasonal art.
+- **Do not burn the first Apple search slot on a preview you have not tested.** Screenshots you can read in a still often beat a muted video of a loading screen.
 
 ### Product Page Optimization on Apple
 
+[Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) (iOS 15 / iPadOS 15+) is Apple’s in-store test for **icon, screenshots, and app previews**. It is not a metadata test. You cannot PPO the name, subtitle, keyword field, or description. Those still need a version, as [Metadata Optimization](#shipping-metadata-without-shooting-yourself-in-the-foot) already covered. You also cannot PPO a [custom product page](https://developer.apple.com/app-store/custom-product-pages/), [Apple Watch](https://developer.apple.com/watchos/), or [iMessage](https://developer.apple.com/imessage/) product page ([overview](https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/)). One test at a time. The default product page is the only page in the experiment.
+
 #### Treatments, traffic, and how long to run a test
+
+Configure the test in [App Store Connect](https://appstoreconnect.apple.com/) ([Create a test](https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/create-a-test/)):
+
+- **Reference name** (up to 64 characters). Name the hypothesis, not “Test 4.” You will read this string in [App Analytics](https://developer.apple.com/app-store-connect/analytics/).
+- **Treatments:** up to **three** against the original. Each treatment starts as a copy of the live icon / screenshots / previews until you replace an asset. Change **one lever** per treatment unless you are intentionally testing a whole new story and do not care which piece moved.
+- **Traffic proportion:** the percentage of people randomly shown a treatment instead of the original. The remainder stays on the default page. Treatments split that percentage **equally**. Example from Apple: 40% traffic and two treatments → 20% each, 60% on original. A person who sees a treatment **keeps seeing it** for the rest of the test (and an alternate icon in that treatment installs onto their device).
+- **Localizations:** all languages the app supports, or a subset. Fewer locales can reach confidence faster; excluded locales are simply not in the test.
+- **Estimate duration (optional):** pick a target conversion lift. Apple uses your existing impressions and new downloads to estimate days and impressions to **≥90% confidence**, capped at the real limit: tests run **90 days** or until you stop them. If the estimate is longer than 90 days, cut treatments or raise traffic. The estimate does not change the test; it tells you the test is underpowered.
+- **Review:** new treatment metadata needs [App Review](https://developer.apple.com/app-store/review/guidelines/). Tests **without** a new icon can submit independent of a binary. Tests **with** an alternate icon need that icon **in the published app binary** before you start.
+- **You cannot edit a test after it starts.** [Run a test](https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/run-a-test/): it runs 90 days or until you stop it. Results appear in Analytics after **five first-time downloads** associated with the test.
+
+[Make the most of product page optimization](https://developer.apple.com/videos/play/tech-talks/110349/) (Apple Tech Talk): test one asset at a time, run **at least a week** and in **seven-day increments** so weekend traffic is in the sample, and make the treatments actually different. Subtle crops take forever to reach confidence.
+
+Working rules:
+
+- **One hypothesis, one asset, named in the reference field.** Icon *or* first-three screenshots *or* preview-versus-stills — not all three.
+- **Respect the 90-day cap.** If the estimator says you cannot reach 90% confidence, do not start and “see.” Pretest instead (later section) or raise traffic / drop treatments.
+- **Do not ship a new version that changes the assets under test** while PPO is running. Apple’s own overview says that can contaminate the result.
 
 #### Reading results without false winners
 
+Watch the test in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/). You get impressions, conversion rate, percent improvement, and **confidence** per treatment against a baseline (default: the original page). You can change the baseline to compare treatments to each other. Applying a winning treatment **ends the test** and makes that treatment the default page for everyone.
+
+How to avoid crowning noise:
+
+- **Wait for Apple’s 90% confidence** (or be explicit that you are accepting less, which the Tech Talk allows). Stopping on day three because one treatment is “up 12%” is how you ship a loser. The UI will tell you it still needs more data.
+- **Conversion rate here is still impression → download**, same Acquisition definition. A treatment that wins browse and loses search is not “the winner” until you look at source type. Subtract [Apple Ads](https://ads.apple.com/app-store) from search before you rewrite the organic story.
+- **Locales are not interchangeable.** A culturally specific screenshot can win in one localization and lose in another. That is a localization result, not a global icon result. Apply with care; you can still ship different screenshot sets per locale on the default page.
+- **A confident loss is a result.** Apple’s PPO marketing page is open about a preview treatment that lost. Keep the original. Log it. Do not rerun the same preview with a new poster frame and call it a new hypothesis unless the footage actually changed.
+- **Apply, then measure retention.** Apple’s PPO docs themselves tell you to look past the download. A treatment that converts tourists who uninstall is a ranking problem you will mis-blame on keywords. [Technical Quality](#technical-quality-and-store-compliance) and [Ratings](#ratings-reviews-and-reputation) catch that lag.
+
+Working rules:
+
+- **No apply before confidence.** The button is always available. That does not make it ready.
+- **One test, one story in the changelog.** If you also shipped a subtitle change in the same week, you do not have a PPO result. You have a mess.
+- **Rollback is applying the old assets in a new test or a new version.** Keep the old icon in the binary until you are sure. You cannot PPO your way back to an icon you deleted.
+
 ### Store Listing Experiments on Google Play
+
+[Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) are Play’s in-console A/B tests for listing graphics and, in localized experiments, descriptions. You run them from **Grow users → Store presence → Store listings** in the [Play Console](https://play.google.com/console/), on the **default listing** or on a [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158). Global experiments were **renamed default graphics experiments**; the behavior did not change. Play estimates time-to-significance up front. Default advanced settings are the fastest reasonable setup; tightening confidence or shrinking minimum detectable effect makes the test longer on purpose.
 
 #### Default listing versus experiment variants
 
+Two experiment types, and you pick **one family at a time**:
+
+- **Default graphics:** one of these **or** up to **five localized** experiments. Default graphics tests the icon, [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151), and screenshots in the listing’s **default language**. If the listing exists in only one language, everyone can be in the test. If you uploaded a **localized graphic** in French, users who view the listing in French are **excluded from the default-graphics experiment** — even if you are only testing the icon. Play’s own example. Localized screenshots in your biggest markets are how a “global” test quietly dies of starvation.
+- **Localized (text and graphics):** icon, feature graphic, screenshots, and **short / full descriptions**, in up to **five languages**. Variants show only to people viewing the listing in those languages. This is the only Play-native way to A/B the short description ([Metadata Optimization](#short-description-80-characters-of-value-and-keywords) already flagged that). Title is still not in the list.
+
+Variants sit **against the current listing**, not against each other as the only comparison. Advanced settings:
+
+- Up to **two** variants plus control.
+- Audience percentage split equally across variants; the rest stay on the current listing.
+- **Minimum detectable effect** and **confidence level**. Smaller effects and higher confidence need more traffic. Play will call a **draw** if the difference is under the MDE.
+- **Target metric:** unique user install clicks, unique user open clicks, or unique user pre-registration clicks.
+
+Experiments **stop automatically after six months**. No winner is applied. Traffic reverts to the current listing. You can still read the data. Set [Play Console](https://play.google.com/console/) email notifications if you want the “complete” mail instead of discovering a six-month revert in January.
+
+Working rules:
+
+- **If you localized screenshots, run a localized experiment in those languages.** A default-graphics test that excludes your best markets is not a test of those markets.
+- **Variants are deltas off the live listing.** Keep control honest. Do not “optimize” the control in the same week.
+- **Six months is a ceiling, not a goal.** A week of weekday-plus-weekend traffic is the floor Play’s own best-practice copy uses.
+
 #### What Play will and will not let you test
+
+**Will let you test**
+
+- Default graphics: **icon, feature graphic, screenshots** (Play’s experiment help). Play’s [store listing experiments](https://play.google.com/console/about/storelistingexperiments/) marketing page also pushes **video** as a high-impact asset — check the asset step in the console for whether a preview-video variant is offered on your listing. Do not assume a help-article silence means a console control exists, and do not assume marketing copy means it does.
+- Localized experiments: those graphics **plus short and full description**, up to five languages.
+- Custom store listings: the same experiment wrapper on a targeted listing, not a second index.
+
+**Will not let you test (in this product)**
+
+- **Title.** Strongest text signal, no experiment wrapper. A title change goes straight to the listing. [Metadata Optimization](#title-30-characters-strongest-text-signal) already required you to treat that as a primary-keyword move.
+- Developer name, category, tags, Data safety, content rating, package name. Hygiene, not CRO sliders.
+- A way to stuff keywords into a variant and hide it from policy. [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) and [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) apply to experiment copy. A stuffed short-description variant can still strike the app.
+
+**How to test so the result is readable**
+
+- One asset at a time, Play’s own recommendation. “Make the listing nicer” is not a hypothesis. “Lead with the outcome screenshot instead of the dashboard” is.
+- Run **at least seven days** even if the calculator says you have enough traffic on Tuesday.
+- Apply a winner to the listing, then start the next hypothesis. Do not stack a new experiment on a listing you have not actually promoted the winner to.
+- “More data needed” means wait. “Draw” means keep the current listing unless you have a non-conversion reason (brand, legal) to switch. Multiple variants beating control means *you* pick; Play will not merge them.
+
+Working rules:
+
+- **Title stays out. Graphics and (localized) descriptions stay in.** That is the whole allowlist.
+- **Target unique installs or opens, not a suite rank.** Ranks can move because conversion moved. They are not the experiment metric.
+- **Policy is in force on variants.** A winning screenshot that overclaims is a rejected listing, not a CRO win.
 
 ### Creative testing tools
 
+In-console tests measure real store traffic against the live listing. Third-party pretests measure **paid or recruited traffic** against a **replica page**. Suites show you what competitors shipped. Agents draft frames. Only the first of those is the store’s conversion rate. Use the others to decide *what* to put into PPO or a Play experiment, not as a substitute for them.
+
 #### SplitMetrics, StoreMaven, and in-console experiments
+
+**In-console (source of truth for organic CRO)**
+
+- Apple: [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) in [App Store Connect](https://appstoreconnect.apple.com/), read in [App Analytics](https://developer.apple.com/app-store-connect/analytics/).
+- Play: [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) in the [Play Console](https://play.google.com/console/).
+- These tests hit people who were already in the store, on the real search hit, with real stars next to the icon. That is the population ranking cares about.
+
+**Third-party store replicas (pretests)**
+
+- **[SplitMetrics Optimize](https://splitmetrics.com/optimize/)** — replica [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/) pages. A/B icons, screenshots, video, and other listing chrome on traffic you buy or recruit, before (or instead of, temporarily) exposing the live listing. Funnel proxies: click-to-install, bounce, scroll depth, video play. It is not [App Store Connect](https://appstoreconnect.apple.com/) conversion rate.
+- **[StoreMaven](https://www.storemaven.com/)** — the same job: mocked store pages, paid traffic, creative isolation, so you can kill a first-screenshot concept without waiting for organic volume or a review cycle.
+- Both are tools. They do not submit to [App Review](https://developer.apple.com/app-store/review/guidelines/). A pretest winner still has to pass the real console, the real policy, and a real in-store test when you have the traffic.
+
+**Competitive intel, not experiments**
+
+- [AppTweak](https://www.apptweak.com/en/aso-tools/app-store-metadata-and-creatives), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) show competitor screenshot timelines, icon history, and sometimes estimated conversion. Use them to steal *hypotheses* (they led with the outcome; you lead with the chrome). Do not copy a competitor icon. Do not treat an estimated conversion rate as [Play Console](https://play.google.com/console/) conversion analysis.
+
+**Agents**
+
+- [Appeeky aso-skills](https://github.com/appeeky/aso-skills) and any other [Agent Skills](https://agentskills.io/) pack can draft caption copy and a frame order. They cannot see your live search hit. Diff the draft against the listing in the console, against [Guideline 2.3.3](https://developer.apple.com/app-store/review/guidelines/), and against Play’s 20% tagline cap, then pretest or PPO. Never let an agent invent a rank or a conversion lift.
+
+Working rules:
+
+- **In-console tests bind organic CRO.** Pretests bind the backlog of ideas you are willing to burn review on.
+- **Link the tool, run the test, read the first-party report.** A slide from a suite that says “+25% CR” is marketing until [Acquisition](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) or [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) agrees.
+- **One population per claim.** Paid traffic on a replica page is not App Store search. Recruited testers are not chart browsers.
 
 #### When a third-party pretest beats waiting for store traffic
 
+Wait for the store when the store can actually finish the test. Pretest when it cannot — or when a loss in the store is too expensive to use as your first signal.
+
+Pretest first when:
+
+- **The PPO duration estimator is over 90 days**, or Play’s calculator says “more data needed” for months. Underpowered in-console tests do not get more true because you are patient. They get noisier.
+- **The app is new, a pre-order, or a thin locale.** Five first-time PPO downloads will not arrive this quarter. [SplitMetrics Optimize](https://splitmetrics.com/optimize/) and [StoreMaven](https://www.storemaven.com/) exist for this gap.
+- **The seasonal window is shorter than a trustworthy store test.** A Black Friday icon that needs seven days of weekend-inclusive Play traffic *and* [App Review](https://developer.apple.com/app-store/review/guidelines/) will miss the week. Pretest the concept; ship the winner as promotional art you can revert (Play feature graphic / screenshots; Apple screenshots still need a version — promotional text remains the Apple escape hatch for *copy*, not for frames).
+- **You have many losers to kill.** Three icon directions times two caption styles is six ideas. PPO allows three treatments. Play allows two variants. Pretest the field, then put the survivor into the console.
+- **An icon change is binary-expensive on Apple.** Alternate icons must be in the published app. A pretest that kills the icon saves an [Xcode](https://developer.apple.com/xcode/) ship.
+
+Still run the in-console test afterward when traffic exists. Paid testers on a replica do not see your live stars, your live privacy labels, or your live similar-apps neighbors. They also do not write the ranking signal. A pretest is a filter. [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) and [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) are the measurement that matches the funnel in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) and the [Play Console](https://play.google.com/console/).
+
+Working rules:
+
+- **Pretest to decide what not to ship.** In-console tests to decide what stays shipped.
+- **Do not skip the store test because the pretest was large.** Different population, different page, different stars.
+- **If both are underpowered, ship the clearer story and measure in first-party conversion for a fixed window.** That is a ship-and-measure loop ([Core Principles](#the-working-loop-research-ship-measure-repeat)), not an experiment you pretend reached 90% confidence.
+
 ### Summary: Visual Assets and Conversion Rate Optimization
+
+We treated the listing as a funnel: unique impressions, product-page views, and conversion rate in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) and [Play Console conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173), with Apple’s conversion rate defined as impressions → downloads, so the first three screenshots (or a preview that replaces them) do most of the work on the search hit. We designed the icon to read at small size without impersonating the category leader, ordered screenshots as a benefit-led story with localized captions, and treated overlay type as a conversion surface — not as a substitute for the fields [App Store Search Basics](#app-store-search-basics) actually indexes. App previews and the Play [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151) are tested motion-and-cover, not automatic upgrades. [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) tests up to three Apple treatments for 90 days at 90% confidence; [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) test Play graphics (and localized descriptions), not the title. [SplitMetrics Optimize](https://splitmetrics.com/optimize/) and [StoreMaven](https://www.storemaven.com/) pretest when store traffic cannot finish the job; they do not replace the consoles. Next, we will walk through Ratings, Reviews, and Reputation — the stars that sit next to this chrome in the same search hit.
 
 ## Ratings, Reviews, and Reputation
 
