@@ -2576,6 +2576,185 @@
 * Captions convert; they do not replace indexed fields <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * PPO and Play experiments in-console; SplitMetrics / StoreMaven when traffic cannot finish <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Next: Ratings, Reviews, and Reputation <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+## Ratings, Reviews, and Reputation <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+## Ratings, Reviews, and Reputation <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Stars sit next to the search-hit chrome the last chapter designed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Search Basics already named recency versus a lifetime average <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not relearn title, subtitle, descriptions, or the keyword field <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Work in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Earn, prompt, reply, defend — without getting banned <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### How ratings actually move rank <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### How ratings actually move rank <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Two jobs, in this order: convert the search hit, then feed the behavioral bucket <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [App Store search](https://developer.apple.com/app-store/search/): downloads, ratings and reviews, and more <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play [Get discovered](https://support.google.com/googleplay/android-developer/answer/4448378): ratings, reviews, downloads, and other factors <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No published weights; run conversion first, then recency, volume, and replies <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Conversion first, rank second <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Conversion first, rank second <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Summary rating shows on the product page **and in search** ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* People tap a 4.6 with volume over a 5.0 with three ratings <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Rank is the lag of those taps plus the ratings themselves <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A screenshot win next to a rating crash is not a listing win <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not [reset Apple’s overview rating](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/reset-an-app-overview-rating/) as a cosmetic trick; reviews are not reset <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Recency, volume, and response rate <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Recency, volume, and response rate <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Apple: summary rating **per territory**; reset is all regions, not undoable after release <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* LLM [review summaries](https://developer.apple.com/app-store/ratings-and-reviews/) are conversion copy you do not write <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: new ratings generally held **~24 hours** before they move the public number <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Reply: reviewer can update a star; later readers see the thread <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Optimize recent quality, not a lifetime average you cannot defend <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Prompting for reviews without getting banned <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Prompting for reviews without getting banned <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Guideline 3.2.2(x)](https://developer.apple.com/app-store/review/guidelines/): do not force a rate or review to unlock the app <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Guideline 5.6.1](https://developer.apple.com/app-store/review/guidelines/): use the provided API; custom review prompts are disallowed <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play [User Ratings, Reviews, and Installs](https://support.google.com/googleplay/android-developer/answer/9898684): no incentives, no fake ratings, no “5 stars for a discount” <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* The legal prompt is the system card <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### In-app review APIs on iOS and Android <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### In-app review APIs on iOS and Android <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Apple: [RequestReviewAction](https://developer.apple.com/documentation/storekit/requestreviewaction) / [AppStore.requestReview(in:)](https://developer.apple.com/documentation/storekit/appstore); [SKStoreReviewController](https://developer.apple.com/documentation/storekit/skstorereviewcontroller) is deprecated <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: at most three prompts per 365 days; the system may show nothing <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: [In-App Reviews API](https://developer.android.com/guide/playcore/in-app-review); quota can hide the card for ~a month <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not call either API from a button; do not wrap or gate the card <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [TestFlight](https://developer.apple.com/testflight/) never shows the Apple prompt <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### When to ask, and when to stay quiet <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### When to ask, and when to stay quiet <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Ask after a completed job, not at launch, not on a paywall, not after a crash <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Put support in the app *before* the star card ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not pre-filter “only if you love us” — both stores watch for it <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Stay quiet after a known-bad release and during a review-bomb window <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* One honest moment, then stop; three Apple chances a year are a budget <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Responding to reviews <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Responding to reviews <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Queues: [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Suites cluster themes; they do not submit the reply <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Volume APIs: [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi), Play [Reply to Reviews](https://developers.google.com/android-publisher/reply-to-reviews) (350 characters) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play discourages automated stubs you will “personalize later” <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Public replies that convert later readers <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Public replies that convert later readers <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Write for the next stranger on the product page, not only the reviewer <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: reviewer is notified and can update; replies can take 24 hours to show <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Prioritize lowest stars and current-version bugs; no PII, marketing, or spam <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: one public reply; first reply sends push + email; do not ask for a higher star <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Billing / download issues on Apple go to [Apple Support](https://support.apple.com/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Play review text as an indexed signal <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Play review text as an indexed signal <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Play [analyzes reviews](https://support.google.com/googleplay/android-developer/answer/9958766) to understand the app and to rank <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* That is not a second long description you get to write <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Fake reviews to seed keywords are [policy](https://support.google.com/googleplay/android-developer/answer/9898684), not ASO <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple’s public index is still name, subtitle, keywords, category — not review text <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not stuff replies with synonyms on either store <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Review bombing, fake reviews, and appeals <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Review bombing, fake reviews, and appeals <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Play can pause all new ratings during a suspicious-activity investigation <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: [Report a Concern](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/view-ratings-and-reviews/); the reviewer is not notified <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: flag against the [Comment posting policy](https://play.google/comment-posting-policy/); a rejected report cannot be retried <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not buy a recovery or organize a counter-bomb ([Guideline 3.2](https://developer.apple.com/app-store/review/guidelines/) / Play [9898684](https://support.google.com/googleplay/android-developer/answer/9898684)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Report spam, reply to users, ship the bugfix — three different buttons <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Brand search, developer name, and off-store mentions <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Brand search, developer name, and off-store mentions <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Apple is already searchable by **company name**; [set it once](https://developer.apple.com/help/app-store-connect/create-an-app-record/set-your-developer-name/), you cannot edit later <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play names [developer name](https://support.google.com/googleplay/android-developer/answer/9042516) as a search factor; changing it is a portfolio decision <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Off-store mentions teach the string people type into the store — they are not backlinks <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* One brand string on the listing, the developer line, and the site <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Competitor names still do not belong in Apple keywords or misleading Play copy <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Summary: Ratings, Reviews, and Reputation <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Summary: Ratings, Reviews, and Reputation <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Conversion chrome first; recent quality and volume beat a lifetime average <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Prompt only with the system APIs, after a completed job, never with incentives <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Reply for the next reader; Play also reads review text to understand the app <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Report bombs and fakes; do not buy a recovery <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Next: Technical Quality and Store Compliance <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
         </textarea>
 
 

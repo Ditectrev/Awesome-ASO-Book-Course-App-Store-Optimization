@@ -2791,29 +2791,182 @@ We treated the listing as a funnel: unique impressions, product-page views, and 
 
 ## Ratings, Reviews, and Reputation
 
+The last chapter won the tap. This chapter is the stars that sit next to that chrome.
+
+[App Store Search Basics](#ratings-recency-versus-star-average) already named ratings as a ranking input and told you a lifetime 4.8 does not convert like a recent 4.6 with volume. [Visual Assets](#visual-assets-and-conversion-rate-optimization) already put those stars in the search hit. Do not relearn title, subtitle, short description, long description, or the keyword field here. This chapter is how you *earn*, prompt, reply, and defend ratings without getting banned. Work in [App Store Connect](https://appstoreconnect.apple.com/) ([Ratings and reviews overview](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/ratings-and-reviews-overview/)) and the [Play Console](https://play.google.com/console/) ([View and analyze ratings and reviews](https://support.google.com/googleplay/android-developer/answer/138230)). The writing briefs are [Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/) and Play’s [User Ratings, Reviews, and Installs](https://support.google.com/googleplay/android-developer/answer/9898684) policy. Technical quality (crashes, ANRs, vitals) is the next chapter; one-stars from a crashing build are this chapter’s symptom.
+
 ### How ratings actually move rank
+
+Ratings do two jobs, in this order: they convert the search hit, then they feed the behavioral bucket both stores already named. [App Store search](https://developer.apple.com/app-store/search/) lists downloads, ratings and reviews, and more. [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) lists ratings, reviews, downloads, and other factors. Neither store publishes a weight. You still run the loop as conversion first, then recency, volume, and replies — not as a lifetime vanity average you screenshot for a pitch deck.
 
 #### Conversion first, rank second
 
+Stars live **in the search hit**. [Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/) is explicit: the summary rating shows on the product page **and in search results**. Play’s listing shows the same chrome next to the icon and title. A stranger who has never opened your page still sees the number. That is why a metadata or screenshot win that coincides with a rating crash is not a metadata win — [Search Basics](#ratings-recency-versus-star-average) already said so.
+
+Rank is the lagging effect. People tap a 4.6 with thousands of recent ratings over a 5.0 with three. Those taps become downloads. Those downloads, plus the ratings themselves, are the behavioral sentence both stores publish. You do not “rank for stars” by buying a 4.9. You convert the impression, then the stores have more evidence you belong in the set.
+
+Working rules:
+
+- **Treat the star next to the icon as conversion chrome**, same job as the first three screenshots.
+- **Do not debug a conversion drop as a keyword-field failure** if the rating just fell. The hit changed.
+- **Do not reset Apple’s overview rating as a cosmetic trick.** [Reset an app overview rating](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/reset-an-app-overview-rating/) exists; Apple tells you to use it sparingly. Few ratings after a reset discourage downloads, and **written reviews are not reset**. Play does not offer an equivalent reset ([View and analyze](https://support.google.com/googleplay/android-developer/answer/138230): ratings include different versions of the same package).
+
 #### Recency, volume, and response rate
+
+A lifetime average you cannot defend is not the number on the hit.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- Individual ratings inform a **summary rating per territory** ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)). The country of a rating is where the customer first purchased ([Ratings and reviews overview](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/ratings-and-reviews-overview/)).
+- Reset is per new version, all regions at once, not undoable after release ([Reset an app overview rating](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/reset-an-app-overview-rating/)). A “recently reset” message stays until enough people have rated the new version.
+- **Review summaries** (LLM, [iOS](https://www.apple.com/ios/) 18.4+) compile recent review themes into a paragraph on the product page. They are conversion copy you do not write. Report a bad summary the same way you report a bad review.
+- Number and quality of ratings and reviews sit in the [App Store search](https://developer.apple.com/app-store/search/) ranking sentence.
+
+**[Google Play](https://play.google.com/)**
+
+- Ratings, reviews, and engagement are named ranking and understanding signals ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766), [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)).
+- New ratings are generally **held ~24 hours** before they go public and before they move the published rating ([View and analyze](https://support.google.com/googleplay/android-developer/answer/138230)). You can still see and reply. If Play detects suspicious activity in that window, it can pause *all* new ratings while it investigates.
+- Volume still matters. A 5.0 from three ratings converts worse than a 4.4 from thousands. Recent quality moves what people see more than a five-year average.
+
+**Response rate** is the lever you control after the star is written. Apple: addressing feedback on the product page can improve the rating; the reviewer is notified and can update ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)). Play: [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378) tells you to encourage feedback, respond, and ship updates. Replies later in this chapter.
+
+Working rules:
+
+- **Optimize for recent quality, not a lifetime average.** Fix the one-star themes, then prompt with the in-app APIs.
+- **Read ratings per storefront / language**, not as one global 4.7. Apple is per territory; Play reviews filter by language, device, and version.
+- **Reply is a ranking-adjacent habit on Play and a conversion habit on both.** Silence is a choice you will see on the product page.
 
 ### Prompting for reviews without getting banned
 
+Both stores want ratings. Both stores will punish you for manufacturing them. [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) **3.2.2(x)** forbids forcing a rate, review, or other store action to unlock the app. **5.6.1** requires the provided API and **disallows custom review prompts**. Play’s [User Ratings, Reviews, and Installs](https://support.google.com/googleplay/android-developer/answer/9898684) policy forbids incentivized, fraudulent, or forced ratings — including “rate 5 stars for a discount.” The legal prompt is the system card. Everything else is a policy incident.
+
 #### In-app review APIs on iOS and Android
+
+**[Apple App Store](https://www.apple.com/app-store/) — [Requesting App Store reviews](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews)**
+
+- Call [RequestReviewAction](https://developer.apple.com/documentation/storekit/requestreviewaction) ([SwiftUI](https://developer.apple.com/xcode/swiftui/)) or [AppStore.requestReview(in:)](https://developer.apple.com/documentation/storekit/appstore). [SKStoreReviewController](https://developer.apple.com/documentation/storekit/skstorereviewcontroller) is the older name still on Apple’s [ratings page](https://developer.apple.com/app-store/ratings-and-reviews/); it is deprecated. Use the current [StoreKit](https://developer.apple.com/storekit/) API.
+- The system displays the prompt **at most three times per 365-day period**. If the person already reviewed on this device, a later prompt waits for a **new version** and **more than 365 days**. People can disable prompts on the device. **You do not control whether the card appears.**
+- Because the API may show nothing, **do not call it from a button**. [Human Interface Guidelines — Ratings and reviews](https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews) and the StoreKit page agree: not at launch, not as the result of a user action. A Settings “Rate us” row that opens the product page is a link, not a fake system card.
+- [TestFlight](https://developer.apple.com/testflight/) builds do not show the prompt. Development builds always do. Do not tune timing from a debug session.
+
+**[Google Play](https://play.google.com/) — [In-App Reviews API](https://developer.android.com/guide/playcore/in-app-review)**
+
+- Prompt without leaving the app. [Android](https://www.android.com/) 5.0+ with [Google Play](https://play.google.com/) installed; [Play Core](https://developer.android.com/guide/playcore) 1.8.0+.
+- **Quota:** calling `launchReviewFlow` more than once in a short window (Play’s example: less than a month) often shows **no dialog**. The quota value is an implementation detail Play can change. Do not put the API on a button; if you need a button, deep-link the Play listing instead.
+- Do not wrap the card: no overlay, no resized chrome, no “Do you like the app?” / “Would you rate 5 stars?” gate **before** the system UI.
+- Surface the card as-is, on the topmost layer, and let Play dismiss it.
+
+Working rules:
+
+- **System card or store listing. Never a custom stars sheet.** Guideline 5.6.1 and Play’s in-app-review design rules are the same idea.
+- **Your code requests; the store decides.** A silent API call is success, not a bug.
+- **No incentives, no gating, no bought reviews.** [Guideline 3.2](https://developer.apple.com/app-store/review/guidelines/) and Play [9898684](https://support.google.com/googleplay/android-developer/answer/9898684) are expulsion-class, not a slap on the wrist.
 
 #### When to ask, and when to stay quiet
 
+Ask when the person just finished the job they came for. Stay quiet when the next star would be a one.
+
+**Ask after** a completed action, level, or task ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/), [HIG](https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews), Play [when to request](https://developer.android.com/guide/playcore/in-app-review)). Wait a few seconds on the “done” screen so you are not interrupting the next tap. Prefer people who have seen enough of the app to write a useful review.
+
+**Stay quiet** at launch (even a returning launch), during onboarding, on a paywall, after a crash or failed payment, and immediately after a release you already know is buggy. Stay quiet if you already prompted this version, if Play quota is likely spent, or if the person is in a support flow — give them [support contact](https://developer.apple.com/app-store/ratings-and-reviews/) instead of a star card. Stay quiet during a review-bomb window; more prompts add fuel.
+
+Put support where unhappy people can find it **before** they hit the store: in-app, on the product page, in the Play listing contact email. Apple is explicit: easy support is how you intercept a one-star. A custom “How are we doing?” *pre-filter* that only sends happy people to the API is the pattern both stores are watching for. Do not build it.
+
+Working rules:
+
+- **One honest moment after success, then stop.** Three Apple chances per year are a budget, not a nag.
+- **Crashes and billing get support, not a prompt.** The [Technical Quality](#technical-quality-and-store-compliance) chapter is the fix; this chapter is the silence.
+- **If the last release wrote one-stars, fix it before you ask again.** Prompting through a known defect trains a worse average.
+
 ### Responding to reviews
+
+A review is public copy on your listing. Your reply is too. Work the queues in [App Store Connect](https://appstoreconnect.apple.com/) ([Respond to reviews](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/respond-to-reviews/) — Account Holder, Admin, or Customer Support) and the [Play Console](https://play.google.com/console/) ([View and analyze](https://support.google.com/googleplay/android-developer/answer/138230) — “Reply to reviews” permission). Suites ([AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), [App Radar](https://appradar.com/)) can cluster themes and alert; they do not submit the reply. APIs exist when the volume is a queue: [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) and Play’s [Reply to Reviews API](https://developers.google.com/android-publisher/reply-to-reviews) (350 characters, production reviews with text only). Play discourages automated stubs you “will personalize later.”
 
 #### Public replies that convert later readers
 
+The reviewer might update a star. The *next* stranger will read the thread either way.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- Reply to any review, any age. The reviewer is notified and can update. You can edit; only the latest response shows. Responses can take **up to 24 hours** to appear ([Respond to reviews](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/respond-to-reviews/)).
+- Concise, specific, no personal information, no marketing, no spam ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/), [Guideline 5.6.1](https://developer.apple.com/app-store/review/guidelines/)). Personalize; do not paste a template onto every 2-star.
+- If you cannot answer everyone, prioritize the **lowest stars** and **current-version bugs**. After a fix ships, put it in What’s New and reply to the reviews that named it.
+- Download or billing issues: send them to [Apple Support](https://support.apple.com/), not to a workaround in your reply.
+
+**[Google Play](https://play.google.com/)**
+
+- One public reply per review; editable. The user gets a **push and an email** on the first reply ([View and analyze](https://support.google.com/googleplay/android-developer/answer/138230)). Suggested replies exist for recent English reviews — edit them before you publish.
+- Keep [Comment posting policy](https://play.google/comment-posting-policy/) in mind on the way out, too: no coupons, emails, or store links in a reply that reads like an ad. Play’s [9898684](https://support.google.com/googleplay/android-developer/answer/9898684) best practices: address the issue, do **not** ask for a higher rating, point to support or an FAQ.
+- Reply in the review’s language when you can. Play translates the listing side; a native reply still converts better.
+
+Working rules:
+
+- **Write for the next reader.** “We shipped 2.4 with the crash fix” beats “Thanks!!”
+- **Never ask for a star in the reply.** That is the same incentive pattern the policies already ban at prompt time.
+- **No PII, no marketing dump, no argument.** Report abuse instead of performing it in public.
+
 #### Play review text as an indexed signal
+
+[App Store Search Basics](#reviews-developer-name-and-semantic-matching) already said it: Play **analyzes user feedback** (ratings, reviews, engagement) to understand the app and to rank ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Review text is not a second long description you get to write. It is language real users already used for the job. A listing that converts the wrong people teaches Play the wrong job. Fake reviews to seed keywords are [policy](https://support.google.com/googleplay/android-developer/answer/9898684), not ASO.
+
+Apple’s public text-relevance list is still **name, subtitle, keywords, and category** ([App Store search](https://developer.apple.com/app-store/search/)). Review text is not on that list. Apple reviews convert the product page (and feed LLM [review summaries](https://developer.apple.com/app-store/ratings-and-reviews/)); they are not a hidden keyword field. Do not stuff replies with synonyms on either store.
+
+Working rules:
+
+- **Earn review language by converting the right query.** Then reply in that language.
+- **Do not treat a reply as Play SEO.** 350 characters of keyword soup is spam, and Play can suspend the privilege to reply.
+- **Apple: reviews convert. Play: reviews convert *and* help the index understand you.** Same habit, different extra job.
 
 ### Review bombing, fake reviews, and appeals
 
+A one-star from a real bug is a product problem. A hundred one-stars in an hour, copy-pasted, from accounts that did not use the app, is an integrity problem. Do not answer the second kind with a bought five-star campaign. That is how you join the bomb.
+
+**What the stores already do**
+
+- **Play** holds new ratings ~24 hours and can **pause** all new ratings during an investigation ([View and analyze](https://support.google.com/googleplay/android-developer/answer/138230)). Status indicators tell you if the app is paused and whether a given review is public yet.
+- **Apple** monitors ratings and reviews and investigates concerns ([Ratings, reviews, and responses](https://developer.apple.com/app-store/ratings-and-reviews/)). Developers cannot delete a review. Apple decides whether it violates terms.
+
+**How you report — not how you argue**
+
+- **Apple:** [Report a Concern](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/view-ratings-and-reviews/) on the review (or on a review summary). Offensive material, spam, or terms violations. The reviewer is **not** notified. A harsh but honest review is not a report.
+- **Play:** flag in the [Play Console](https://play.google.com/console/) ([Report inappropriate reviews](https://support.google.com/googleplay/android-developer/answer/7318385)) against the [Comment posting policy](https://play.google/comment-posting-policy/) (fake, off-topic, spam, advertising, conflict of interest). A specialist reviews in a few business days. A rejected report cannot be resubmitted. There is a **daily report cap**.
+
+**What you must not do**
+
+- Buy, incentivize, or filter ratings ([Guideline 3.2](https://developer.apple.com/app-store/review/guidelines/), Play [9898684](https://support.google.com/googleplay/android-developer/answer/9898684)). Third-party “rating services” are that sentence in a sales deck. Apple may expel you from the [Apple Developer Program](https://developer.apple.com/programs/); Play may remove the app or the account.
+- Organize a counter-bomb or a mass-report campaign. That is also manipulation ([Guideline 5.6.3](https://developer.apple.com/app-store/review/guidelines/)).
+- Reply to spam with more spam. Report it. If the review is a real complaint, fix it and reply.
+
+There is no public “appeal the average” button. You report policy-breaking rows, you wait out a Play pause, you ship the fix that the honest one-stars named, and you prompt again only after the product is true. Suites can show you the spike; first-party consoles are where you report and reply.
+
+Working rules:
+
+- **Report spam. Reply to users. Ship the bugfix.** Three different buttons.
+- **Do not buy a recovery.** Fake 5-stars on top of a bomb is two policy events.
+- **Keep a log** (date, storefront, report ids, pause banners). You will need it if Apple or Play asks what happened.
+
 ### Brand search, developer name, and off-store mentions
 
+Reputation is not only stars. It is whether someone who types your name — or your company name — finds *you*, and whether the rest of the internet taught them that name.
+
+**Developer / company name**
+
+- **Apple:** the app is already searchable by **app name and company name**, so you do not put those tokens in the keyword field ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)). You [set the developer name](https://developer.apple.com/help/app-store-connect/create-an-app-record/set-your-developer-name/) once, on the first app, as a trade name if you enrolled as an organization. **You cannot edit it later.** Pick the brand people will type.
+- **Play:** [App visibility and discovery issues](https://support.google.com/googleplay/android-developer/answer/9042516) names **developer names** next to titles and descriptions as a search factor. [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) groups title, icon, and developer name as how people find the app. You can change the public [developer name](https://support.google.com/googleplay/android-developer/answer/13634081) in Account details; it covers **every app on the account** and goes live after review. Do not put “Free,” emoji spam, or ranking boasts in it ([Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+
+**Brand search** is the query for that name. Play tries to return a specific title when intent is narrow ([App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766)). Apple is lexical: if the name is in the query, you should be in the set. Protect the brand in the **name** field ([App Store Search Basics](#app-store-search-basics)); this chapter is the company line under it. Do not spend the developer name on a category phrase.
+
+**Off-store mentions** (site, [YouTube](https://www.youtube.com/), press, social, podcasts, support macros) are how people learn the string they will type into the store. They are not backlinks. Stores do not crawl your blog into the index. They *do* see the brand query, the developer card, and the stars next to it. Inconsistent names (legal entity in the store, product name on the site, an old bundle id in ads) split that query. Competitor names still do not belong in Apple keywords or as misleading Play copy ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+
+Working rules:
+
+- **One brand string** on the listing, the developer line, and the site people already know.
+- **Apple: set the company name once.** Play: change it as a portfolio decision, not a weekly ASO test.
+- **Off-store work creates brand demand.** It does not replace ratings, replies, or the indexed fields you already filled.
+
 ### Summary: Ratings, Reviews, and Reputation
+
+We treated stars as conversion chrome in the search hit first, and as a ranking input second: recent quality and volume beat a lifetime average, Apple’s overview rating is per territory and expensive to reset, and Play holds new ratings ~24 hours. We prompt only with [RequestReviewAction](https://developer.apple.com/documentation/storekit/requestreviewaction) / [AppStore.requestReview(in:)](https://developer.apple.com/documentation/storekit/appstore) and the Play [In-App Reviews API](https://developer.android.com/guide/playcore/in-app-review) — after a completed job, never with a custom sheet, a 5-star gate, or an incentive. We reply in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) for the next reader, without asking for a higher star; Play also reads review text to understand the app. We report bombs and fakes, we do not buy a recovery, and we keep the developer name as the brand people type. Next, we will walk through Technical Quality and Store Compliance — the crashes, vitals, and guideline rejections that write the one-stars this chapter had to answer.
 
 ## Technical Quality and Store Compliance
 
