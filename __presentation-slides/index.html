@@ -2755,6 +2755,150 @@
 * Reply for the next reader; Play also reads review text to understand the app <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Report bombs and fakes; do not buy a recovery <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Next: Technical Quality and Store Compliance <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+## Technical Quality and Store Compliance <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+## Technical Quality and Store Compliance <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Last chapter answered the one-stars; this chapter is the build that wrote them <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Search Basics already named crashes, ANRs, and vitals as ranking inputs <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not relearn title, subtitle, descriptions, or the keyword field <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Work in the [Play Console](https://play.google.com/console/) and [App Store Connect](https://appstoreconnect.apple.com/) / [Xcode](https://developer.apple.com/xcode/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Why crashes and ANRs suppress Play rank <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Why crashes and ANRs suppress Play rank <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Core [Android vitals](https://developer.android.com/google/play/vitals) **affect visibility** on [Google Play](https://play.google.com/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Exceed a threshold: less discovery, listing warning, steer-away on bad devices <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Last **28 days**; Play may act sooner on a spike <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Treat a vitals breach as a rank freeze — do not debug it as a keyword-field failure <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Android Vitals, stability, and battery <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Android Vitals, stability, and battery <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* User-perceived crash **1.09%** / ANR **0.47%** overall (8% per phone) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Battery: excessive partial wake locks **5%**; [Wear OS](https://wearos.google.com/) watch-face drain is a core vital too <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Memory / DEX join visibility enforcement from 15 February 2027 — monitor now <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Trust Play’s DAU denominator for rank; [Crashlytics](https://firebase.google.com/docs/crashlytics) is for the stack <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Apple performance, uninstalls, and session quality <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Apple performance, uninstalls, and session quality <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* No published Apple crash threshold; one-stars and deletions are the sentence <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/): sessions, deletions, crashes by version <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Diagnose in [Xcode](https://developer.apple.com/xcode/) Organizer and [MetricKit](https://developer.apple.com/documentation/metrickit) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not run a metadata test on a crashing binary <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Privacy, data safety, and permission copy <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Privacy, data safety, and permission copy <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Forms are listing hygiene already filled in Metadata; this is the **runtime string** <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: purpose strings + [App Tracking Transparency](https://developer.apple.com/documentation/apptrackingtransparency) must match the nutrition label <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: permissions only for features **promoted on the listing** ([16558241](https://support.google.com/googleplay/android-developer/answer/16558241)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Restricted Play permissions can freeze Store Presence edits — that is an ASO outage <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Guideline rejections that block ASO work <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Guideline rejections that block ASO work <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* A rejected version is a blocked experiment, not a ranking data point <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple [Guideline 2.3](https://developer.apple.com/app-store/review/guidelines/) Accurate Metadata <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) policy <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Writing briefs stay in Metadata and Visual Assets; this section is the veto <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Metadata that overclaims <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Metadata that overclaims <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Claim only what the current version does ([2.3.1](https://developer.apple.com/app-store/review/guidelines/)) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No ranking or price chrome in name, subtitle, icon, or developer name <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play bans “#1”, “Best of Play”, “Free”, “No Ads” in that chrome <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* A rejection is not an A/B result — you never shipped <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Screenshots that do not match the app <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Screenshots that do not match the app <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Apple [2.3.3](https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots/): majority of frames show the app **in use** <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play: captured in-app experience, small taglines, no ranking boasts on the PNG <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Ship this version’s UI, including each localization’s set <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* If review cannot reproduce the screen, the set is misleading <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Hidden or spammy keyword tactics <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Hidden or spammy keyword tactics <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [2.3.7](https://developer.apple.com/app-store/review/guidelines/): no trademarks, celebrity names, competitor apps, or irrelevant packing <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple may **modify** inappropriate keywords without asking you <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Play forbids repetitive word blocks in the description <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Stuffing that used to “work” now rejects the version and pauses ASO <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Release cadence as a trust signal <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Release cadence as a trust signal <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Abandoned vs crashing-weekly — neither is a ranking cheat you can game <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Fix, [phase](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/) / [stage](https://support.google.com/googleplay/android-developer/answer/6346149), then edit the listing <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Halt the rollout when vitals or deletions jump <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Put the crash fix in What’s New so the reply has a version number <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Summary: Technical Quality and Store Compliance <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Summary: Technical Quality and Store Compliance <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Play vitals are a rank freeze; Crashlytics is the stack, not the denominator <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple: deletions and crashes in Analytics; Organizer / MetricKit to fix <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Privacy strings, Data safety, and screenshots must match <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Guideline 2.3 / Play Metadata rejections pause every listing test <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Next: Localization and International ASO <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
         </textarea>
 
 

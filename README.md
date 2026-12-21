@@ -2970,25 +2970,113 @@ We treated stars as conversion chrome in the search hit first, and as a ranking 
 
 ## Technical Quality and Store Compliance
 
+The last chapter answered the one-stars. This chapter is the build that wrote them.
+
+[App Store Search Basics](#retention-uninstalls-crashes-and-android-vitals) already named crashes, Application Not Responding (ANR) events, retention, and [Android vitals](https://developer.android.com/google/play/vitals) as ranking inputs. [Metadata Optimization](#play-tags-data-safety-and-content-ratings) already filled [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) and [privacy nutrition labels](https://developer.apple.com/app-store/app-privacy-details/) as listing hygiene. Do not relearn title, subtitle, short description, long description, or the keyword field here. This chapter is how you keep Play from hiding you, how you read Apple’s crash and deletion reports, how permission copy stays honest, and how [App Review](https://developer.apple.com/app-store/review/guidelines/) / Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) rejections pause every ASO test you had in flight. Work in the [Play Console](https://play.google.com/console/) ([vitals](https://support.google.com/googleplay/android-developer/answer/9844486)) and [App Store Connect](https://appstoreconnect.apple.com/) plus [Xcode](https://developer.apple.com/xcode/) ([Organizer crashes](https://developer.apple.com/documentation/xcode/diagnosing-issues-using-crash-reports-and-device-logs)).
+
 ### Why crashes and ANRs suppress Play rank
+
+Play is explicit: core vitals **affect visibility**. Exceed a bad-behavior threshold and [Google Play](https://play.google.com/) may reduce discovery, show a warning on the listing, and steer people on a bad device toward a stabler app ([Android vitals](https://developer.android.com/google/play/vitals), [technical quality requirements](https://support.google.com/googleplay/android-developer/answer/17492799)). Play generally uses the last **28 days** and may act sooner on a spike ([Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486)).
+
+That is rank, not only a badge. [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766) names **quality of the app experience** as an organizing factor; broader queries use it more. A crash or ANR also writes the one-stars [Ratings](#ratings-reviews-and-reputation) already treated as conversion chrome. A metadata or screenshot win that ships on a crashing build is not a metadata win — Search Basics already said so. You do not “ASO” your way past a 1.09% user-perceived crash rate. You fix the cluster, then you read the listing experiment.
+
+Working rules:
+
+- **Treat a vitals breach as a rank freeze.** Pause Play title and graphic tests until the 28-day window is clean.
+- **Fix the cluster that hits the most users**, then the per-device outliers. Play says both combinations exist; overall first.
+- **Do not debug a Play drop as a keyword-field failure** if crash or ANR just went red. The store hid you.
 
 ### Android Vitals, stability, and battery
 
+The dashboard is [Play Console vitals](https://support.google.com/googleplay/android-developer/answer/9844486). The contract is [Android vitals](https://developer.android.com/google/play/vitals). User-perceived crash rate and user-perceived ANR rate are the stability core vitals. Current overall bad-behavior thresholds: **1.09%** crash and **0.47%** ANR (8% per phone model). Battery core vitals: excessive partial wake locks **5%** overall, plus excessive battery usage on [Wear OS](https://wearos.google.com/) watch faces. Memory usage, bitmap memory, and DEX optimization join visibility enforcement from **15 February 2027** — monitor them now; do not wait for the date. Opt-in devices only; Play can warn you about emerging crash/ANR issues after **7 days**, which leaves most of the 28-day window to ship a fix.
+
+[Firebase Crashlytics](https://firebase.google.com/docs/crashlytics) and [Android Studio](https://developer.android.com/studio) [App Quality Insights](https://developer.android.com/studio/debug/app-quality-insights) are how you get the stack. They are not how Play decides visibility. Vitals count issues **per daily active user**; [Crashlytics](https://firebase.google.com/docs/crashlytics) often counts **per session**. A user who crashed once in three sessions is 100% to Play and 33% to Crashlytics. Trust the Play denominator for rank; use Crashlytics for the line of code. Set email alerts in the console. If a device family cannot be fixed, tighten targeting rather than living above the threshold.
+
+Working rules:
+
+- **Stay under Play’s DAU rates, not under a [Crashlytics](https://firebase.google.com/docs/crashlytics) percentage you like.** Different math, different job.
+- **Watch battery and wake locks in the same weekly pass as crashes.** A listing warning for drain is still a visibility hit.
+- **Ship the stability fix before the next Play metadata change.** One lever you can attribute.
+
 ### Apple performance, uninstalls, and session quality
+
+[App Store search](https://developer.apple.com/app-store/search/) does not publish a crash threshold. It does not need to. A crashing or hanging release writes one-stars, deletions, and a worse conversion rate — all already in the ranking sentence. There is no Play-style vitals badge on the product page.
+
+Read the field in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/): sessions (at least two seconds), active devices, **deletions**, and **crashes**, filterable by version, device, and region. Opt-in diagnostics only, so treat the series as directional. Diagnose in [Xcode](https://developer.apple.com/xcode/) Organizer ([crash reports](https://developer.apple.com/documentation/xcode/diagnosing-issues-using-crash-reports-and-device-logs)) and [MetricKit](https://developer.apple.com/documentation/metrickit) (daily metrics, immediate crash and hang diagnostics). Hangs, slow launches, and memory jetsam are session quality: people delete the app and they do not tap the next search hit. Stay quiet on the review prompt until the version is stable ([Ratings](#when-to-ask-and-when-to-stay-quiet)).
+
+Working rules:
+
+- **Watch deletions and crashes on the same version you just shipped.** A metadata experiment on that binary is unreadable.
+- **[Xcode](https://developer.apple.com/xcode/) Organizer is the queue; [Analytics](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/) is the scoreboard.** Fix the top crash, then look at deletion rate.
+- **No published Apple vitals threshold does not mean quality is optional.** One-stars and uninstalls are the threshold.
 
 ### Privacy, data safety, and permission copy
 
+The forms are listing copy you already filled: Play [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) and Apple [App Privacy](https://developer.apple.com/app-store/app-privacy-details/) ([Metadata](#age-ratings-privacy-nutrition-labels-and-trust-copy)). This section is the **runtime string** people see before they rate you, and the policy that rejects a listing whose screenshots promise a job the permission set does not support.
+
+**[Apple App Store](https://www.apple.com/app-store/)** — Purpose strings belong in the system prompt ([Requesting permission](https://developer.apple.com/design/human-interface-guidelines/requesting-permission)). [App Tracking Transparency](https://developer.apple.com/documentation/apptrackingtransparency) requires a tracking-usage description if you track; the nutrition label must disclose that tracking too ([User Privacy and Data Use](https://developer.apple.com/support/user-privacy-and-data-use/)). A “we never collect location” subtitle next to a location purpose string is a conversion bug and a [2.3 Accurate Metadata](https://developer.apple.com/app-store/review/guidelines/) risk.
+
+**[Google Play](https://play.google.com/)** — Request only permissions needed for features **promoted on the listing**, in context, with a rationale ([Permissions and APIs that Access Sensitive Information](https://support.google.com/googleplay/android-developer/answer/16558241), [User Data](https://support.google.com/googleplay/android-developer/answer/10144311)). Honor a deny. A permission that is not in the screenshots is how you fail review and how you teach Play the wrong job. Restricted permissions can freeze **Store Presence** edits until you declare them ([Declare permissions](https://support.google.com/googleplay/android-developer/answer/9214102)) — that freeze is an ASO outage.
+
+Working rules:
+
+- **Match three surfaces:** nutrition label / Data safety, purpose string, and the first three screenshots.
+- **Ask in context, not at launch.** A permission wall before value is a one-star and a policy problem.
+- **Do not treat a privacy form as a keyword field.** It is trust chrome. Incomplete or cute answers are enforcement.
+
 ### Guideline rejections that block ASO work
+
+A rejected version is not a ranking data point. It is a blocked experiment: Apple keywords stay on the previous binary, Play listing edits can sit behind a policy hold, and every product-page or store-listing test waits. Read [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) **2.3** and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) before you ship copy. The writing briefs stay in [Metadata Optimization](#metadata-optimization) and [Visual Assets](#visual-assets-and-conversion-rate-optimization). This section is the veto.
 
 #### Metadata that overclaims
 
+[Guideline 2.3](https://developer.apple.com/app-store/review/guidelines/) requires name, description, privacy information, screenshots, and previews to **reflect the core experience**. **2.3.1** forbids promoting features or a price the app does not offer. **2.3.7** forbids packing names and subtitles with unverifiable product claims, ranking boasts, or other apps. Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) and [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723) ban store-performance chrome in title, icon, and developer name (“#1”, “Best of Play”, “Free”, “No Ads”), plus unattributed testimonials in the description.
+
+Do not re-write the name here. If the binary cannot do the job the subtitle promises, you will get **Metadata Rejected**, not a rank lift. Log the rejection, fix the claim, keep the rollback row ([Shipping metadata](#review-times-rejected-metadata-and-rollback-plans)).
+
+Working rules:
+
+- **Claim only what the current version does.** Upcoming features belong in a later What’s New, not in this subtitle.
+- **No ranking or price chrome in the name or icon.** Both stores say so in plain language.
+- **A rejection is not an A/B result.** You never shipped.
+
 #### Screenshots that do not match the app
+
+[Guideline 2.3.3](https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots/) wants the **majority** of frames to show the app in use — not title art, a login wall, or a splash. Overlays are allowed; they must not replace the UI. Play’s [preview assets](https://support.google.com/googleplay/android-developer/answer/9866151) require captured in-app experience, no ranking or price boasts on the frame, and taglines that stay small. Visual Assets already designed the benefit-led story. This is the honesty check: if review cannot reproduce the screen, the set is misleading ([Metadata](https://support.google.com/googleplay/android-developer/answer/9898842), [Impersonation](https://support.google.com/googleplay/android-developer/answer/9888374)).
+
+Working rules:
+
+- **Ship screenshots of this version’s UI.** A redesign without new frames is a 2.3.3 waiting to happen.
+- **Majority in-use per device size**, including each localization’s set.
+- **Do not put “#1” or “Download now” on a frame.** That is metadata policy on a PNG.
 
 #### Hidden or spammy keyword tactics
 
+[Guideline 2.3.7](https://developer.apple.com/app-store/review/guidelines/) is the keyword veto: no trademarked terms, celebrity names, competing app names, pricing, or irrelevant packing “just to game the system.” Apple may **modify inappropriate keywords** without asking you. Play forbids repetitive or unrelated word blocks in the description ([Metadata](https://support.google.com/googleplay/android-developer/answer/9898842), [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723)). Hidden text, synonym walls, and competitor brands are policy incidents, not a second index.
+
+The legal fill is still the unique-token keyword field and the natural-language Play description from [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). This chapter’s job is: stuffing that used to “work” now rejects the version and pauses the rest of ASO.
+
+Working rules:
+
+- **Irrelevant tokens are a rejection, not extra coverage.** Remove them; do not hide them in a screenshot overlay.
+- **Competitor names stay out of Apple keywords and Play copy.** Gap analysis was for jobs.
+- **If Apple rewrote your keyword field, read the new tokens before you test rank.** You are not ranking the sheet you submitted.
+
 ### Release cadence as a trust signal
 
+A listing that has not shipped in a year looks abandoned. A listing that ships a crashing build every week looks worse. Neither store publishes “update recency” as a search weight you can game. Cadence is still ASO: it is how you clear vitals, answer one-stars, and keep What’s New honest.
+
+Ship the **stability fix first**, then the metadata change, on separate versions when you need to read the result. Use [staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149) on Play (percentage does not auto-increase; halt if vitals spike) and [phased release](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/) on Apple (7-day curve, pause up to 30 days). Anyone can still tap Update on the product page during a phase — it is a blast-radius tool, not a cloak. Put the crash fix in What’s New so the [Ratings](#responding-to-reviews) reply has a version number. Empty What’s New on a six-month gap is conversion copy you wasted.
+
+Working rules:
+
+- **Fix, phase, then edit the listing.** Do not bundle a keyword test with an unproven binary.
+- **Halt the rollout when vitals or deletions jump.** Resume only after the cluster is gone.
+- **A quiet, stable cadence beats a noisy, crashing one.** Trust is the signal; the calendar is not a ranking cheat.
+
 ### Summary: Technical Quality and Store Compliance
+
+We treated crashes and ANRs as a Play rank freeze: core [Android vitals](https://developer.android.com/google/play/vitals) affect visibility, with 1.09% user-perceived crash and 0.47% ANR overall thresholds on a 28-day window, plus battery and (from 2027) memory/DEX. We used the [Play Console](https://play.google.com/console/) denominator for rank and [Firebase Crashlytics](https://firebase.google.com/docs/crashlytics) / [App Quality Insights](https://developer.android.com/studio/debug/app-quality-insights) for the stack. On Apple we read deletions and crashes in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/) and diagnosed in [Xcode](https://developer.apple.com/xcode/) and [MetricKit](https://developer.apple.com/documentation/metrickit) — no published threshold, still one-stars and uninstalls. Privacy copy, Data safety, and purpose strings must match the screenshots; [Guideline 2.3](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) reject overclaims, mismatched frames, and spammy keywords, which pauses every listing test. Cadence is a trust signal: phase the crash fix, then change metadata. Next, we will walk through Localization and International ASO — extra Apple keyword budget and Play country listings that are useless if this chapter’s version cannot ship.
 
 ## Localization and International ASO
 
