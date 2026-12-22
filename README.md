@@ -3080,27 +3080,113 @@ We treated crashes and ANRs as a Play rank freeze: core [Android vitals](https:/
 
 ## Localization and International ASO
 
+The last chapter kept the binary shippable. This chapter is which storefronts you bother to rewrite.
+
+[App Store Search Basics](#locales-additional-localizations-and-extra-character-budget) already named additional Apple localizations as extra indexed fields, and [Custom store listings versus one default listing](#custom-store-listings-versus-one-default-listing) already said Play country listings are conversion pages, not a second index. [Keyword Research](#country-by-country-lists-not-one-global-sheet) already forbade one global sheet. [Visual Assets](#device-sizes-localization-and-dark-mode) already said a caption in the wrong language fails the tap. Do not relearn title, subtitle, short description, long description, or the keyword field here. Field budgets stay in [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). This chapter is market selection, extra Apple keyword budget, Play country listings, rewrite versus translate, and keeping locales from drifting after every metadata change. Work in [App Store Connect](https://appstoreconnect.apple.com/) ([Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/)) and the [Play Console](https://play.google.com/console/) ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778), [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158)).
+
 ### Why ASO is local even when the app is global
+
+The app can be one binary. Search is not. A query, a competitor set, and a conversion cue are local to a storefront and a language setting. English metadata on a Japanese storefront is leftover English, same as a German screenshot with English overlay type.
+
+Apple shows a localization from the device language setting, then the next most relevant localization, then the primary language ([Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/)). Play shows a translation when the user's language matches one you added; otherwise people can open an automated translation of the default listing, with a banner that says so ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)). Rank does not travel: a US #3 is not a DE #3. Filter [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) by **Territory** and [Play Console conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) by **country** and **language** before you call the listing "global."
+
+Working rules:
+
+- **Treat each storefront × language as its own SERP.** There is no global App Store query.
+- **Language and country are different axes.** A Spanish speaker in the United States is not Mexico.
+- **Do not debug a foreign-storefront drop as a US keyword-field failure.** You shipped English.
 
 ### Choosing markets worth localizing
 
+A 40-locale folder you never research is theatre. Pick markets you will actually ship: demand you can see, competition you can still enter, and a willingness to pay that funds the screenshot set. [Keyword Research](#research-per-store-and-per-country) already said the sheet is per country; this section is the cut.
+
 #### Demand, competition, and willingness to pay
+
+Demand is first-party plus a suite, never a translated US volume cell. Read impressions, conversion (Play: clicks / CTR on [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173)), and revenue by territory in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/reference/filters-and-dimensions/) and the [Play Console](https://play.google.com/console/). Score the same jobs in [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) **with the country switch on**. [Apple Ads](https://ads.apple.com/app-store) [Search Term Popularity](https://developer.apple.com/documentation/apple-ads-platform-api/query-app-search-term-popularity-data) is scoped by country or region. Play will sometimes recommend languages from install mix, growth versus category, and conversion ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)) — treat that as a hint, not a ship order.
+
+Competition is the local SERP, not the US competitor list. Willingness to pay is sales and proceeds by territory, not download rank. A high-volume storefront that does not pay does not earn a full creative localization before a smaller storefront that does.
+
+Working rules:
+
+- **Localize where you have demand, a winnable SERP, and revenue — in that order.** Downloads alone are not the cut.
+- **Do not average countries into global volume.** Keyword Research already closed that door.
+- **A suite column is not a market.** If you will not rewrite keywords and screenshots, do not add the locale.
 
 #### Storefronts, languages, and device mix
 
+[App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) is the Apple map: default language plus additional supported languages per country or region. US English is not UK English is not Australian English. Spanish (Mexico) is not Spanish (Spain). Portuguese (Brazil) is not Portuguese (Portugal). Switzerland's default is German, with English (U.K.), French, and Italian as additional supported languages. Play's language list lives on [Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778) (`es-419`, `pt-BR`, `zh-CN` / `zh-TW` / `zh-HK`, `en-GB`…).
+
+Device mix is the same cut. Filter Analytics by **Device** and Play statistics / [Android vitals](https://developer.android.com/google/play/vitals) by device family. Do not spend an iPad screenshot set on a storefront that is phones, and do not skip Play phone frames in an Android-heavy market. Binary languages in [Xcode](https://developer.apple.com/xcode/) are not [App Store Connect](https://appstoreconnect.apple.com/) localizations — Apple says so on the localize page.
+
+Working rules:
+
+- **Read the official language-per-country table before you add a locale.** Guessing which English you get is how UK keywords miss the US storefront.
+- **Match the device mix you actually ship.** Extra form-factor frames are Visual Assets; shipping them empty is not localization.
+- **Do not confuse in-app strings with listing localizations.** Both matter; only the listing is this chapter's index.
+
 ### Apple additional localizations as extra keyword budget
+
+Search Basics already stated the mechanic: each localization is its own name, subtitle, keywords, description, promotional text, screenshots, and previews, and **users can search using localized keywords in all countries or regions where the App Store supports that language**. This section is how you spend that budget. Do not re-count the 30 / 30 / 100-byte fields; [Metadata Optimization](#apple-app-store-metadata-fields) still owns the fill.
+
+Add locales from [App Store Connect](https://appstoreconnect.apple.com/) while the app status is **editable** ([Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/)). New languages copy screenshots from the primary language; **description and keywords start empty** — fill them from that language's research, not from a translation memory of the English field. Spend additional locales on the queries people type in that language. Do not paste the same English token list into English (U.K.), English (Australia), and English (Canada) and call it coverage. Do not treat English (U.K.) as a secret dump into United States search unless [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) shows impressions there. Plan from the [localizations table](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/); verify in first-party reports.
+
+[Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) are localizable too. Assigned keywords are per localization. That is extra creative for a query, not a third keyword field on the default listing — Paid User Acquisition is that system.
+
+Working rules:
+
+- **One localization = one extra indexed set for that language.** Empty keywords are wasted budget.
+- **Research per locale, then paste.** A translated English field is not extra coverage.
+- **Keep a rollback per locale.** Some fields still need a version and [App Review](https://developer.apple.com/app-store/review/guidelines/).
 
 ### Google Play custom store listings by country
 
+You still have **one default store listing**. That default is the Play search document. [Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) (up to **50**) change what a *segment* sees. Search Basics already covered keyword targeting, ads, and user state. This section is the **country** axis.
+
+You can target several countries on one listing; **a country can sit on only one custom listing at a time**. Name, icon, descriptions, and graphics customize; category, privacy policy, and contact stay shared. Custom listings have **no automated translations** — pick a default language and add the languages spoken in those countries, or people see that default. Play is explicit: translations are the language axis; custom listings are how you vary the page by country ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)). A country listing in leftover English is not localized. Group assets in the console if several country pages share an icon and should stay in sync.
+
+Working rules:
+
+- **Translate the default listing first.** A country page does not give you a second Play index.
+- **Use country listings for conversion cues the default cannot say to everyone** (local creatives, local feature emphasis).
+- **Kill listings that do not convert.** Fifty pages is a maintenance budget.
+
 ### Translating versus rewriting metadata
+
+A translation memory preserves English syntax and English jobs. Store search needs the words people type. Character and byte budgets still apply — count in [Metadata Optimization](#character-and-byte-counting-in-practice); a German compound or a CJK glyph can blow the same slot that English fit. Play's paid human translations and free machine translations in the [Play Console](https://play.google.com/console/) are a draft, not a keyword sheet ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)). Automated listing translations that Play shows when you added nothing still carry a "translated automatically" banner. That is not a localized listing.
 
 #### Keyword research per language, not per translation memory
 
+[Country-by-country lists](#country-by-country-lists-not-one-global-sheet) already forbade shipping DE from a US sheet. The extra rule here: **do not translate the keyword list**. Stand in that language's storefront (or the suite's country + language switch) and type. Seed from local suggestions, [Apple Ads](https://ads.apple.com/app-store) search terms for that country, and Play [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) filtered by language. False friends and different job language ("football" / "soccer", "CV" / "resume") are why a perfect translation ranks for nothing. Then place the local primary in the fields that chapter already taught — do not re-open the 30-character lecture.
+
+Working rules:
+
+- **Research in the language, then write.** TM is a first draft of prose, not of the index.
+- **Keep a source column per locale.** Hint, suite, ads, Play search term — so you can see a translated US list.
+- **Brand strings can stay; job strings cannot.** If nobody types the English job, it does not belong in that locale's strongest fields.
+
 #### Screenshots and cultural conversion cues
+
+Visual Assets already wrote the asset rule: localize captions and UI; wrong-language overlay type fails the tap. Technical Quality already vetoed frames review cannot reproduce. This section is **which story the storefront believes**. Same language can still need different creatives per country — Play's own custom-listing help is the pattern (local faces, local feature emphasis), not a second index. RTL storefronts need RTL frames if the app is RTL-ready. Payment, sport, and celebrity cues that convert in one country can look foreign in another. If you add Play text translations without localized graphics, **the default-language screenshots still show** ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)).
+
+Working rules:
+
+- **Rewrite the first three frames per market you claim to have localized.** Copied English art is leftover English.
+- **Match culture and UI direction, not only the alphabet.**
+- **Do not stuff captions as a substitute for the locale's indexed fields.** Visual Assets already closed that door.
 
 ### Keeping locales in sync after every metadata change
 
+An English primary swap that never reaches German is two listings. Log locale, field, old → new, date, and whether it needs a version. Ship the research-backed rewrite in every live localization in the same release when the primary job changed; do not leave empty keywords on a newly added Apple language. Play group assets update every listing in the group — use that so country pages do not drift on the shared icon. APIs exist when the folder is a queue: [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) and the Play [Android Publisher API](https://developers.google.com/android-publisher). You can manage Apple languages only while the app is editable. After you ship, wait for the store to propagate (Apple: up to 24 hours on some metadata) and read Territory / country × language reports before you call it done.
+
+Working rules:
+
+- **A metadata change is a localization pass, not an English-only commit.**
+- **Empty or TM-only locales are drift.** Fill or delete the language.
+- **Read first-party reports per country after the ship.** Suite rank without impressions is still a tracking curiosity.
+
 ### Summary: Localization and International ASO
+
+We treated store search as local even when the binary is global: storefront × language is the SERP, and rank does not travel. We cut markets by demand, local competition, and willingness to pay, then by official storefront languages and device mix — not by a 40-column suite export. Additional Apple localizations are extra indexed sets for languages the App Store supports; spend them from research, not a copied English field, and verify in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/). Play [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) vary conversion by country on top of one default index; they are not automated translations. Rewrite metadata from per-language keyword research; localize the first three frames, not only the alphabet. Keep every live locale in the same change log after each metadata ship. Next, we will walk through Other App Stores — Amazon, Samsung, Huawei, Microsoft, and the Mac App Store — where this chapter's rewrite still has to be done again, shallower.
 
 ## Other App Stores
 
