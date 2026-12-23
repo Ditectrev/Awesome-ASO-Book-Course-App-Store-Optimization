@@ -3292,27 +3292,127 @@ We treated Amazon, Galaxy Store, AppGallery, Microsoft Store, and the Mac App St
 
 ## Paid User Acquisition and Organic ASO
 
+The last chapter treated other catalogs as extra SERPs. This chapter is how paid traffic and the organic listing are one system on the stores you actually ship.
+
+[Organic listings versus paid ads](#organic-listings-versus-paid-ads) already named the units and the reporting split. [ASO versus user acquisition](#aso-versus-user-acquisition) already said they share keywords and a product page, not a formula. [Apple Ads search-term reports](#apple-ads-search-term-reports) already opened the Search Terms tab. [Custom product pages in organic search](#custom-product-pages-in-organic-search) already said 70 pages and assigned keywords. Do not relearn title, subtitle, short description, long description, or the keyword field here. Field budgets stay in [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). This chapter is Discovery versus exact, how paid queries feed organic fields, App campaigns versus Play organic, custom pages that earn their keep, velocity without junk, and creative that matches the ad and the listing. Work in [Apple Ads](https://ads.apple.com/app-store) ([campaign structure](https://ads.apple.com/app-store/best-practices/campaign-structure)), [App Store Connect](https://appstoreconnect.apple.com/) ([custom product pages](https://developer.apple.com/app-store/custom-product-pages/)), [Google Ads](https://ads.google.com/) ([App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en)), and the [Play Console](https://play.google.com/console/) ([custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158)).
+
 ### Why ASO and paid UA are one system
+
+Queries are shared. Reports are not. The person types the same job; you either rank for it or you rent the slot. [Introduction](#apple-ads-and-google-app-campaigns-in-the-mix) already listed the three jobs for ads in this book: buy time on queries you do not yet rank for, harvest search terms, and test creatives you may later promote to the default page. This section is the coupling.
+
+Organic conversion prices paid traffic — a weak product page makes CPI look like a media problem. Paid search terms are organic candidates — ad appearance is not organic rank. [Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) and [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) keep a paid story off the default search hit. Subtract ads from [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) **App Store search** and keep Play ads/referrals out of organic listing reports before you claim ASO worked ([Measuring organic lift](#measuring-organic-lift-without-mixing-paid-vanity-metrics)). When spend pauses, the listing is what remains. When the listing does not convert, spend is wasted even while it runs.
+
+Working rules:
+
+- **One research sheet, two destinations:** organic fields and paid campaigns.
+- **Fix the listing before you scale spend.** Conversion is the coupling.
+- **Do not use unsplit search as the ASO scoreboard.** Ads reporting first, then filtered organic.
 
 ### Apple Ads as a keyword research instrument
 
+[Keyword Research](#apple-ads-search-term-reports) already told you which tab to open. This section is the campaign shape that fills that tab with queries you can harvest.
+
+Apple's own [campaign structure](https://ads.apple.com/app-store/best-practices/campaign-structure): Brand, Category, and Competitor (exact match, [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match) off) plus Discovery (broad match and Search Match) to mine terms for the first three. Discovery is the research instrument. Exact is how you confirm a single term. Search Match uses listing metadata, similar apps, and other search data — which is why a stuffed or vague listing pollutes the query log. Do not re-fill the name, subtitle, or keyword field here; [Metadata Optimization](#apple-app-store-metadata-fields) still owns that spend.
+
 #### Search Match, Discovery, and exact terms
+
+[Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match) is on by default for Manage Bids search-results campaigns and required on the automatic ad group in Maximize Conversions. You set a bid; Apple picks the queries. Disable it on brand, category, and competitor ad groups so those exact keywords are not mixed with a discovery log.
+
+In Discovery, Apple wants two ad groups: **broad match** (the same keywords as the core campaigns, Search Match off) and **Search Match** (no keywords, Search Match on). Add every core keyword as an **exact match negative** on Discovery so you mine related searches, not the terms you already bid on.
+
+[Match types](https://ads.apple.com/app-store/help/keywords/0059-understand-keyword-match-types): broad expands (related products, translations); exact is tighter but still includes misspellings, rearrangements, and close variants. Match type cannot be edited after add — pause and re-add. Promote converting Discovery terms into the matching core campaign as exact keywords, then add them as exact negatives back on Discovery.
+
+Working rules:
+
+- **Search Match is a log, not a strategy.** Harvest weekly; do not leave it on brand.
+- **Discovery mines; exact confirms.** One country (or language group) per campaign if budgets differ.
+- **Negatives keep the jobs apart.** Core keywords as exact negatives on Discovery; junk queries as negatives everywhere.
 
 #### Search-term reports that feed the keyword field
 
+The [Search Terms tab](https://ads.apple.com/app-store/help/get-started/0013-understand-dashboards-and-settings) shows the query the person typed, not the keyword you bid. All Keywords does **not** include Search Match — use the tab. Low-volume rows sit under a privacy floor (Apple: **10 impressions per day** per ad group, rolled into low-volume terms in [reporting definitions](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions)). API pull: [Search Terms Report](https://developer.apple.com/documentation/apple-ads-platform-api/get-app-search-term-reports).
+
+Feed the organic sheet, not the ad dashboard. A query that converts at a cost you accept is a candidate for the scored keyword list. Place it in the fields [App Store Search Basics](#app-store-search-basics) already taught — do not re-count 30 / 30 / 100 bytes here. Ad appearance is still not organic rank. Subtract Ads from **App Store search** before you call the metadata ship a win. [Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) (1–5) is relative demand when you add the term, not a download forecast. Export by country — query language is local ([Keyword Research](#country-by-country-lists-not-one-global-sheet)).
+
+Working rules:
+
+- **Harvest from the Search Terms tab, then paste into the organic sheet.** The tab is evidence; the field is the ship.
+- **Do not treat a converting ad query as a rank.** Prove it in filtered Analytics after the metadata change.
+- **Privacy floors hide tails.** "Not in the report" is not "not searched."
+
 ### Google App campaigns and Play organic
+
+[App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) are not [Apple Ads](https://ads.apple.com/app-store) with a different logo. You do not pick a keyword list. You supply text, assets, bid, languages, and locations; Google tests combinations across [Google Search](https://www.google.com/), [Google Play](https://play.google.com/) (search, similar apps, home), [YouTube](https://www.youtube.com/), Discover, and the [Display Network](https://ads.google.com/home/campaigns/display-ads/). Types: ACi (installs), ACe (engagement of people who already installed), ACPre (pre-registration). Action and value bid strategies sit on top of ACi.
+
+There is no Apple-style Search Terms tab on App campaigns. Organic query proof for Play still lives in [Play Console conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) ([Keyword Research](#play-console-acquisition-reports)). Spend, CPI, and ad-attributed installs live in [Google Ads](https://ads.google.com/). Play listing reports attribute Google Ads visits to ads and referrals and do **not** report Google Ads impressions.
+
+[Custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) can target **Ads traffic** (paste an Ad Group ID) so the paid click sees creatives that match the ad. Ads-targeted listings currently display on [AdMob](https://admob.google.com/) and **exclude Google Play search ads** — do not expect that page's impressions to match campaign totals. Search-keyword targeting on a custom listing is still conversion for queries Play already knows bring you traffic, not a second index ([Search Basics](#custom-store-listings-versus-one-default-listing)). Do not change conversion settings, top assets, or geo in the first ~100 conversions — Google says that resets learning. Do not rewrite the Play title or descriptions here; [Metadata Optimization](#google-play-metadata-fields) still owns that fill.
+
+Working rules:
+
+- **Read Play organic in the [Play Console](https://play.google.com/console/); read paid in [Google Ads](https://ads.google.com/).** Never one chart.
+- **Attach a custom listing to the ad group when the default story is wrong.** It is conversion, not extra Play rank.
+- **ACi volume is not organic lift.** Filter traffic source before you rewrite the default listing.
 
 ### Custom product pages for paid and organic traffic
 
+[History](#custom-product-pages-in-organic-search) already named the 70-page cap and assigned keywords. This section is how paid and organic share a page without wrecking the default listing.
+
+A [custom product page](https://developer.apple.com/app-store/custom-product-pages/) varies screenshots, promotional text, and/or previews; unique URL; optional deep link ([iOS 18](https://www.apple.com/ios/) / [iPadOS 18](https://www.apple.com/ipados/) or later). [Apple Ads](https://ads.apple.com/app-store) [ad variations](https://ads.apple.com/app-store/help/ads/0077-create-ad-variations) are those pages: the ad creative matches the landing page. Each ad group can have **one active** custom ad; the default ad uses the default product page. You cannot run [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) on a custom page ([Visual Assets](#product-page-optimization-on-apple)). Play's analog remains [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) (50): conversion by country, ads, or existing search terms — not assigned-keyword organic rank.
+
 #### Assigning keywords and creatives per page
+
+In [App Store Connect](https://appstoreconnect.apple.com/) ([configure multiple versions](https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions/)), assign keywords from the **latest approved version**. The custom page then appears in organic search for those terms **instead of** the default page. Each keyword combination must be unique to one page and must match that page's intent. Assigned keywords are **per localization** ([Localization](#apple-additional-localizations-as-extra-keyword-budget)). You pick from tokens the version already indexed — this is not a second 100-byte field.
+
+Creatives: the first three frames still do the search-hit work ([Visual Assets](#why-the-first-three-screenshots-do-most-of-the-work)). The page exists when the screenshot story for one job is the wrong story for generic search — not as a second name. In Ads, pick the matching page as the ad variation so tap and landing agree.
+
+Working rules:
+
+- **One unique keyword set per page, matching the frames.** Duplicate assignments fight.
+- **Paid and organic can share the page.** Do not force that story onto every generic query.
+- **Do not treat assigned keywords as extra metadata budget.** The default name, subtitle, and keyword field still apply to the app.
 
 #### Limits, maintenance, and when a page is wasting budget
 
+Caps: **70** custom product pages (Apple), **50** custom store listings (Play). Metadata still goes through [App Review](https://developer.apple.com/app-store/review/guidelines/), independent of a binary. The [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) can upload them; you still review the live page. Analytics for a custom page appear after **five first-time downloads**. Disable a link and visitors fall back to the default page; delete is permanent.
+
+A page wastes budget when impressions or conversion in [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) lag the default and stay there; when the assigned query no longer matches the frames (season ended, feature now on the default page); when the Ads ad group still points at a disabled or country-incompatible page (the variation goes **on hold** — [troubleshooting](https://ads.apple.com/app-store/help/ads/0079-ad-variations-troubleshooting)); or when you already created 70 custom ads in an ad group and cannot add another. Kill or unassign. Empty pages are a maintenance tax, same as empty locales.
+
+Working rules:
+
+- **Measure each page against the default.** Retention and proceeds are in Analytics too; rank-tracker-only is still a curiosity.
+- **Unassign keywords before you delete a page that Ads still uses.**
+- **If you will not maintain the frames, do not create the page.**
+
 ### Download velocity without buying junk traffic
+
+[When paid installs move organic rank](#when-paid-installs-move-organic-rank) and [Download velocity](#download-velocity-and-conversion-rate) already said it: neither store publishes "paid downloads do not count," and junk velocity can hurt. This section is how you buy installs that do not poison the behavioral bucket.
+
+What not to buy: incentivized downloads, offer walls, and fake taps. [Apple Ads policies](https://ads.apple.com/policies) **3.9** forbids ad content that incentivizes downloads or fakes taps, reviews, or downloads. [Google Ads invalid traffic](https://support.google.com/google-ads/answer/11182074) filters bots, accidental clicks, and paid-to-click activity — you still ate the uninstall and the one-star on the listing. Cheap CPI from people who never open the app writes deletions, crashes, and ratings the stores *do* admit to using ([Technical Quality](#technical-quality-and-store-compliance), [Ratings](#ratings-reviews-and-reputation)).
+
+What to buy instead: queries that match the job, landing on a page that converts, with a bid you can defend on **retained** users. Watch deletions and crashes on the version that received the burst. Pause spend if the 28-day Play vitals window goes red. Attribution overlap with [AppsFlyer](https://www.appsflyer.com/), [Adjust](https://www.adjust.com/), and [Branch](https://www.branch.io/) is the [Analytics](#attribution-mmp-overlap-and-organic-truth) chapter — here: store-reported organic is the listing scoreboard; MMP paid is the mix scoreboard. Do not average them.
+
+Working rules:
+
+- **Pay for the query and the listing, not for a chart spike.** Rank movement is a bonus you verify after paid is removed.
+- **Junk CPI is a quality incident.** Uninstalls and one-stars are the receipt.
+- **Do not scale a campaign that converts and then churns.** Velocity without retention is the failure mode both stores already named.
 
 ### Creative that works in ads and on the product page
 
+The ad and the listing are one journey. [Apple Ads ad variations](https://ads.apple.com/app-store/help/ads/0077-create-ad-variations) exist so the screenshot in the unit matches the custom page on tap. [Play custom listings](https://support.google.com/googleplay/android-developer/answer/9867158) for Ads traffic exist so the [Google Ads](https://ads.google.com/) asset is not a bait-and-switch on the default page. [Visual Assets](#creative-testing-tools) already named [SplitMetrics](https://splitmetrics.com/), [StoreMaven](https://storemaven.com/), [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/), and Play [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) — pretest off-store when you lack traffic; promote a winner onto the default page only when generic search should see that story.
+
+First three frames still do the search-hit work. An ad that promises a feature the default screenshots bury will convert the tap and lose the install — or convert the wrong people. Do not rewrite the default listing for a single paid audience; that is what the extra page is for. Icon and [feature graphic](https://support.google.com/googleplay/android-developer/answer/9866151) travel into ad units: keep them honest ([Guideline 2.3](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)).
+
+Working rules:
+
+- **Match the unit to the landing page.** Mismatch is a conversion leak you will blame on CPI.
+- **Promote a paid creative to the default listing only when organic search should see it.**
+- **Test one lever.** Visual Assets already forbade mixing icon, screenshots, and copy in the same unread experiment.
+
 ### Summary: Paid User Acquisition and Organic ASO
+
+We treated paid UA and organic ASO as one system: shared queries, separate reports, conversion as the coupling. [Apple Ads](https://ads.apple.com/app-store) Discovery ([Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match) plus broad) mines the Search Terms tab; exact match in Brand / Category / Competitor confirms a term; converting queries feed the organic fields [App Store Search Basics](#app-store-search-basics) already taught — ad appearance is not rank. [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) are automated (ACi / ACe / ACPre) with no Apple-style search-term harvest; Play organic stays in the [Play Console](https://play.google.com/console/), spend in [Google Ads](https://ads.google.com/), and ads-targeted [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) are conversion pages, not a second index. [Custom product pages](https://developer.apple.com/app-store/custom-product-pages/) (70) take unique assigned keywords and matching frames for paid and organic; kill pages that lag the default. Buy velocity on the job, not junk CPI — [Apple Ads](https://ads.apple.com/policies) **3.9** and Play quality signals are the veto. Match ad creative to the landing page; promote to the default listing only when search should see it. Next, we will walk through ASO Agents and Skills — how to run this loop with agent skills without inventing ranks or search terms.
 
 ## ASO Agents and Skills
 
