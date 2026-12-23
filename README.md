@@ -3190,21 +3190,105 @@ We treated store search as local even when the binary is global: storefront × l
 
 ## Other App Stores
 
+The last chapter rewrote Apple and Play per storefront. This chapter is the catalogs that are not those two.
+
+[Where other stores fit](#where-other-stores-fit) already named them. [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization) already taught how [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/) index a listing. Do not relearn title, subtitle, short description, long description, or the keyword field here. Field craft stays in those chapters. This one is when another catalog is actually a market, which console you open, and what you rewrite instead of paste. Work in each vendor's first-party console. Suites such as [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/) cover these catalogs unevenly — they are not a substitute for the dashboard that ships the listing.
+
 ### When Apple and Play are not the whole market
+
+Apple and Play remain the default workflow. Ship a third catalog when the *device* or the *market* actually lives there, not because a suite has a column.
+
+That cut is the same one [Localization](#choosing-markets-worth-localizing) already used: demand you can see, a winnable SERP, and a willingness to pay. Apply it to the store, not only the country. Fire tablets and Fire TV search [Amazon Appstore](https://developer.amazon.com/apps-and-games). Galaxy devices search [Samsung Galaxy Store](https://developer.samsung.com/galaxy-store) next to Play. Huawei phones without [Google Mobile Services](https://www.android.com/gms/) search [HUAWEI AppGallery](https://developer.huawei.com/consumer/en/appgallery/). Windows desktops search [Microsoft Store](https://developer.microsoft.com/microsoft-store/). Macs search the [Mac App Store](https://developer.apple.com/macos/distribution/) even when the iOS listing is already live. Rank does not travel between catalogs any more than it travels between storefronts.
+
+Read installs and conversion in that store's console before you call the extra listing "coverage." An empty Galaxy or AppGallery page is leftover Play copy, not a second market.
+
+Working rules:
+
+- **Add a store because users are on that device or that catalog, not because import is one click.**
+- **Treat each catalog as its own SERP.** A Play #3 is not a Galaxy #3.
+- **Measure in the vendor dashboard first.** Suite rank without that store's impressions is still a tracking curiosity.
 
 ### Amazon Appstore
 
+Work in the [Amazon Developer Console](https://developer.amazon.com/apps-and-games/console/apps/list.html) ([App submission](https://developer.amazon.com/docs/app-submission/submitting-apps-to-amazon-appstore)). The listing brief is [Add Store Listing Information](https://developer.amazon.com/docs/app-submission/add-store-listing-information.html); Amazon's own ASO walk-through is [ASO 101](https://developer.amazon.com/apps-and-games/blogs/2024/06/app-store-optimization). The veto is [Listing and Promotion Policy](https://developer.amazon.com/docs/policy-center/listing-promo.html).
+
+The **display title** is what customers see. It can differ from the internal app title. [ASO 101](https://developer.amazon.com/apps-and-games/blogs/2024/06/app-store-optimization) also indexes **developer name** — same instinct as Play, not a second Apple keyword field. Short description is **2,000 bytes** (about 1,200 English characters); [Fire TV](https://developer.amazon.com/apps-and-games/fire-tv) shows the first **200** characters, then an ellipsis. Long description is **4,000** characters on the Appstore website and Fire tablets, and it does **not** appear on Fire TV. **Product feature bullets** (three to five, one per line) show on the retail web page. **Keywords** are optional, comma-separated, and used for text *and* [Alexa](https://developer.amazon.com/alexa) voice search on Fire devices. Plain text only; HTML fails testing. Localize listings per language; the [App Submission API](https://developer.amazon.com/apps-and-games/blogs/2025/02/using-the-amazon-app-submission-api) can ship those rows. Fire tablet assets and Fire TV assets are different sizes — do not paste a phone screenshot set into TV.
+
+Policy: metadata must be accurate and unique, with no IAP prices, ASINs, ALL CAPS, emojis, or repetitive words. Screenshots must be this app.
+
+Working rules:
+
+- **Fill keywords and feature bullets; front-load the Fire TV short description.** Optional is not optional if you want search.
+- **Do not paste a Play listing.** Voice queries, feature bullets, and TV chrome are not Play fields.
+- **Read Fire tablet and Fire TV as two listings that share a binary.** Missing TV assets get a default crop.
+
 ### Samsung Galaxy Store
+
+Work in [Seller Portal](https://seller.samsungapps.com/) ([Register Your App](https://developer.samsung.com/galaxy-store/launch.html), [Seller Portal User Guide](https://seller.samsungapps.com/guidemain.as)). The veto is the [App Distribution Guide](https://developer.samsung.com/galaxy-store/distribution-guide.html) **1.3 Metadata**.
+
+You can [import from Play](https://developer.samsung.com/galaxy-store/launch.html) (Easy App Registration) or pull Play [supply](https://docs.fastlane.tools/actions/supply/) metadata through the [Galaxy Store fastlane plugin](https://developer.samsung.com/galaxy-store/galaxy-store-developer-api/fastlane-plugin/overview.html). That is a draft, not the listing. Galaxy search reads **this** title, short description, description, and optional search keywords. [Distribution Guide 1.3.5](https://developer.samsung.com/galaxy-store/distribution-guide.html) forbids irrelevant, misleading, or fraudulent keywords. Two or more countries require **English as the default language** (1.3.2). Discovery is search *plus* merchandising and a Discover tab — [App Promotion](https://developer.samsung.com/galaxy-store/launch.html) is editorial, not a keyword cheat.
+
+Samsung's own notice asks for structured, complete-sentence descriptions (not a keyword list) and for the [Galaxy Store Review API](https://developer.samsung.com/galaxy-store/increase-the-number-of-customer-reviews-for-your-app.html). Screenshots should show Galaxy devices you actually support (phones, foldables, tablets). The [Galaxy Store Developer API](https://developer.samsung.com/galaxy-store/galaxy-store-developer-api.html) updates metadata after the first manual publish.
+
+Working rules:
+
+- **Import from Play, then rewrite for Galaxy search.** The paste is a start.
+- **No stuffed or competitor keywords.** 1.3.5 is the veto; complete sentences are the fill.
+- **Prompt with the Galaxy Review API**, not a Play-only flow, if this catalog is a real market.
 
 ### Huawei AppGallery
 
+On Huawei devices without [Google Play](https://play.google.com/), [HUAWEI AppGallery](https://developer.huawei.com/consumer/en/appgallery/) is the store, not a sidecar. Work in [AppGallery Connect](https://developer.huawei.com/consumer/en/agconnect/) ([Releasing an App (APK)](https://developer.huawei.com/consumer/en/doc/app/agc-help-releaseapkrpk-0000001106463276)). The veto is [App Information](https://developer.huawei.com/consumer/en/doc/app/50104-01) in the AppGallery Review Guidelines.
+
+There is no Apple-style hidden keyword field. You fill **app name**, **brief introduction** (up to **80** characters; Huawei suggests **25** for display), **full introduction** (up to **8,000** characters), and optional **new features**. Name limits in review: **15** characters when the default language is Chinese, **30** in other languages (**1.1**). **1.2** forbids a generic category word as the name and stuffing two or more keywords into it. **1.4** forbids special characters including `*`, `&`, hyphens, and brackets. **1.5** forbids pricing and promotion chrome. **1.13** requires the selected language to be localized. **1.14** forbids hot-search keywords, buzzwords, and ranking boasts. Category and tags are browse, not a second index.
+
+Do not paste a Play long description into the full introduction and call it AppGallery ASO. Huawei's name rules are tighter than Play's title, and the review queue is not Play.
+
+Working rules:
+
+- **Ship AppGallery because the device has no Play, or because this catalog is the market** — not as a mirrored APK.
+- **Spend the name on a unique brand + one job.** Guideline 1.2 rejects a keyword pile.
+- **Localize every language you ticked.** Empty or English leftover on a Chinese storefront is leftover English.
+
 ### Microsoft Store
+
+Work in [Partner Center](https://partner.microsoft.com/dashboard) ([Store listing info](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info), [Write a great app description](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/write-great-app-description)). The veto is [Microsoft Store Policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) **10.1**.
+
+The product name must be **unique** and must **not** contain marketing or descriptive keyword stuffing (**10.1.1**). Description is up to **10,000** characters of plain text; a **short description** (keep under **270** characters for the views that clip; field limit 1,000) sits at the top of the listing — if you skip it, the first paragraph of the long description is reused, which is repetitive chrome. Hidden **keywords** (formerly search terms): up to **seven** terms, **40** characters each, **21** words across all of them ([Additional information](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information)). They are not shown to customers. **10.1.3** requires them to be relevant, with no pricing terms and no other products' titles unless you publish those too. Partner Center can suggest [AI-generated keywords](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information) from your name and description — pick from the list; do not paste seven invented phrases. Queries and competitors are desktop-shaped (Windows, Xbox Game Hub for games). Screenshots must show the Windows UI.
+
+Working rules:
+
+- **Reserve a unique name; put the job in description and the seven terms.** Policy 10.1.1 is why you do not "Brand – keyword keyword keyword."
+- **Treat AI keyword suggestions as a draft.** Same rule as agent output: you submit what you can defend.
+- **Do not paste Apple's 100-byte field or Play's description here.** Seven terms and 10,000 characters are a different budget.
 
 ### Mac App Store
 
+The [Mac App Store](https://developer.apple.com/macos/distribution/) is the same Apple search family as iOS. [App Store search](https://developer.apple.com/app-store/search/) still ranks on name, subtitle, keywords, and primary category plus user behavior. [Discovery on the App Store and Mac App Store](https://developer.apple.com/app-store/discoverability/) is the same document. Do not re-count the 30 / 30 / 100-byte fields; [App Store Search Basics](#how-apple-app-store-search-indexes-your-listing) and [Metadata Optimization](#apple-app-store-metadata-fields) still own the fill.
+
+What changes is **where the fields live** and **which queries exist**. In [App Store Connect](https://appstoreconnect.apple.com/), **name and subtitle are App Information** — shared across every platform on the app record, localized per language. **Keywords, description, promotional text, and screenshots are platform version information** ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)). A macOS version gets its own keyword list and its own [product page](https://developer.apple.com/app-store/product-page/) frames (up to 10 screenshots, captured from the Mac UI). If iOS and Mac share one record, the name and subtitle must work in *both* search results; the Mac keyword field can hold Mac jobs (`menu bar`, `shortcut`, file types) that do not belong on iPhone. Type those queries in the Mac App Store, not only on iPhone. Primary category in Connect should match the category in [Xcode](https://developer.apple.com/xcode/).
+
+Working rules:
+
+- **Shared name/subtitle; separate Mac keywords and Mac screenshots.** One record is not one listing.
+- **Research in the Mac App Store.** An iPhone sheet is not a Mac sheet — [Keyword Research](#never-reuse-an-apple-list-on-play-unchanged) already forbade that instinct across stores.
+- **Do not spend Mac keywords on iPhone tokens you already indexed on the iOS version.** The 100 bytes are a second spend.
+
 ### What to reuse from Apple and Play, and what to rewrite
 
+Reuse the *practice*, not the *paste*. Positioning, the first-three-frames story from [Visual Assets](#visual-assets-and-conversion-rate-optimization), per-language research from [Localization](#localization-and-international-aso), ratings hygiene from [Ratings](#ratings-reviews-and-reputation), and the research → ship → measure loop from [Core Principles](#the-working-loop-research-ship-measure-repeat) all transfer. IAP, billing, and review prompts do not — each store has its own SDK and its own in-app review API.
+
+Rewrite what that store actually indexes, in that store's language, with that store's assets. Type queries in *that* search bar. Do not dump Apple's keyword field into Amazon or Microsoft. Do not dump Play's long description into AppGallery's full introduction without Huawei's name rules. Do not ship Fire TV or Galaxy foldable frames that are phone screenshots. Keep a change log per catalog the same way Localization kept one per locale.
+
+Working rules:
+
+- **Reuse the brief; rewrite the index.** Fields, byte budgets, and device chrome are per vendor.
+- **One scored sheet per store**, then per country — Keyword Research already said never reuse an Apple list on Play unchanged.
+- **If you will not rewrite and measure, do not add the catalog.** An imported listing is theatre.
+
 ### Summary: Other App Stores
+
+We treated Amazon, Galaxy Store, AppGallery, Microsoft Store, and the Mac App Store as real catalogs only when the device mix or the market lives there — not as one-click mirrors of Apple and Play. [Amazon Appstore](https://developer.amazon.com/docs/app-submission/add-store-listing-information.html) adds display title, feature bullets, optional keywords (text and voice), and separate Fire tablet / Fire TV assets. [Galaxy Store](https://developer.samsung.com/galaxy-store) is [Seller Portal](https://seller.samsungapps.com/): import from Play is a draft; search keywords and complete-sentence descriptions are the fill; merchandising is extra. [AppGallery Connect](https://developer.huawei.com/consumer/en/agconnect/) is the store on Huawei devices without Play: name, brief, and 8,000-character introduction, with review rules that reject a stuffed name. [Microsoft Store](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) wants a unique title and at most seven hidden keywords. The [Mac App Store](https://developer.apple.com/macos/distribution/) shares Apple's name and subtitle and spends a **separate** keyword field and Mac screenshots. Reuse the ASO loop; rewrite the index. Next, we will walk through Paid User Acquisition and Organic ASO — how ads and the listing are one system on the stores you actually ship.
 
 ## Paid User Acquisition and Organic ASO
 
