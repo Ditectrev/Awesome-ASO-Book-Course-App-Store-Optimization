@@ -3416,27 +3416,141 @@ We treated paid UA and organic ASO as one system: shared queries, separate repor
 
 ## ASO Agents and Skills
 
+Paid UA closed the loop: harvest queries, fill the fields earlier chapters taught, measure after ads are subtracted. This chapter is how you run that loop with an agent without letting it invent the store. [Agent-assisted research](#agent-assisted-research-without-trusting-invented-ranks) already said **draft with an agent, verify with a store, a console, or a suite.** Do not relearn title, subtitle, short description, long description, or the keyword field. Field budgets stay in [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). Agents are a tool pack, not the book's spine. Work in [Cursor](https://cursor.com/), [Claude Code](https://code.claude.com/), or any [Agent Skills](https://agentskills.io/)-compatible coding agent, with [Appeeky aso-skills](https://github.com/appeeky/aso-skills) ([product](https://www.appeeky.com/skills), [docs](https://docs.appeeky.com/docs/skills)) and live data through [Appeeky MCP](https://docs.appeeky.com/docs/mcp) ([Model Context Protocol](https://modelcontextprotocol.io/)). Shipping still happens in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/) — or in [Appeeky Spec](https://spec.appeeky.com/) files you merge yourself.
+
 ### What an ASO agent is for
+
+An ASO agent is a coding agent with ASO skills loaded. It expands seeds, clusters jobs, scores a listing against a rubric, drafts metadata variants with character counts, and diffs a proposed file against the live listing. It is not a rank tracker you trust, a Search Popularity oracle, or a submit button.
+
+You still pick the primary keyword, the claim you will stand behind in [App Review](https://developer.apple.com/app-store/review/guidelines/), and the one lever you ship this week. The agent is fast at the draft. You own the ship.
+
+Working rules:
+
+- **Draft, cluster, check — then you decide.** An agent proposal is a pull request against the listing, not a live change.
+- **Paste store, country, product job, and what you will not claim.** "Optimize my ASO" with no locale is a brainstorm.
+- **Do not skip the consoles.** Live copy still lives in [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/).
 
 #### Skills, MCP, and live store data
 
+[Agent Skills](https://agentskills.io/) are folders with a `SKILL.md`: a rubric, a workflow, an output template. The agent reads the skill when the task matches. Without live data, that is still a framework.
+
+[MCP](https://modelcontextprotocol.io/) is how the agent fetches the store instead of guessing. [Appeeky MCP](https://docs.appeeky.com/docs/mcp) exposes App Store and Play research tools (apps, keywords, ranks, reviews, competitors) and write tools that can change a listing, ads, or connected accounts. Skills in [aso-skills](https://github.com/appeeky/aso-skills) call those tools. Connect the server in the agent's MCP config ([endpoint](https://mcp.appeeky.com)); without it, treat every number as invented.
+
+Write tools run with your account unless you require approval ([governance](https://docs.appeeky.com/docs/mcp)). Do not connect a client you will not watch.
+
+Working rules:
+
+- **Skills are the playbook; MCP is the live index.** One without the other is a blog post in a chat.
+- **Require a source on every metric.** Suggestion row, Search Terms export, suite API, or MCP fetch — or it is a guess.
+- **Treat write tools as production.** Confirm each change; turn on approval if the client offers it.
+
 #### What to never let an agent invent
+
+[Keyword Research](#agent-assisted-research-without-trusting-invented-ranks) already named the ban list. This section is the operating rule, not a research recap.
+
+Never accept: keyword ranks, [Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions), Play visit counts, estimated downloads, or "you are #3 in Germany" unless the agent just fetched a live SERP, a suite, or MCP. Never accept competitor brand tokens, ranking boasts, or stuffing in metadata — [App Review](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) still fail that copy. Never accept a claim that Apple indexes the description; [Search Basics](#what-apple-does-not-index-in-the-description) already closed that.
+
+Working rules:
+
+- **No source, no number.** Invented ranks do not go in the sheet.
+- **No competitor brands in your fields.** The agent will try; review will not.
+- **You still pick the primary.** Agents cluster; business value is yours.
 
 ### Running ASO work in Cursor, Claude Code, and other coding agents
 
+Install the pack where the agent looks for skills. [Cursor](https://cursor.com/): `npx skills add appeeky/aso-skills -a cursor`, or copy into `.cursor/skills/` (project) or `~/.cursor/skills/` (global), or add the GitHub repo as a remote rule. [Claude Code](https://code.claude.com/): `/plugin marketplace add appeeky/aso-skills` then `/plugin install aso-skills@aso-skills`, or `npx skills add appeeky/aso-skills`, or copy into `.claude/skills/`. Any [Agent Skills](https://agentskills.io/) client — [Windsurf](https://windsurf.com/), [Codex](https://openai.com/codex/), others — can take `.agents/skills/` or `.codex/skills/`.
+
+Then connect [Appeeky MCP](https://docs.appeeky.com/docs/mcp) so the same agent can fetch. Then ask with a store, country, and app id — not "what keywords should I use?"
+
+Do not run ASO in a throwaway chat and paste into the console a week later. The live listing moves. Keep the skill pack in the app repo so the next session starts from the same playbook.
+
+Working rules:
+
+- **Skills in the repo, MCP in the client, listing in the console (or Spec files).** Three places, one loop.
+- **Name the store and country in every prompt.** Cross-store paste is still a defect.
+- **Prefer one agent, one pack.** Two skill libraries arguing about volume is not research.
+
 ### Agent Skills packs
+
+A pack is a library of specialist `SKILL.md` files plus a router. [Appeeky aso-skills](https://github.com/appeeky/aso-skills) is the pack this book uses. Other packs exist. The test is the same: live data, named sources, you still ship.
 
 #### Appeeky aso-skills: audit, keywords, metadata, and Android ASO
 
+Four skills cover the weekly listing job.
+
+**[`aso-audit`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/aso-audit)** — scores the live listing, flags gaps, returns a prioritized fix list. Start here when you do not know which lever to pull.
+
+**[`keyword-research`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/keyword-research)** — volume × difficulty × relevance, primary / secondary / long-tail. Same job [Keyword Research](#keyword-research) already taught; the skill is the agent-shaped checklist. Verify scores against a store, a console, or a suite.
+
+**[`metadata-optimization`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/metadata-optimization)** — drafts name, subtitle, keyword field, and description with variants and counts. It does not replace [Metadata Optimization](#metadata-optimization). Paste into the fields [Search Basics](#app-store-search-basics) already mapped. Do not re-count those budgets here.
+
+**[`android-aso`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/android-aso)** — Play-specific fill: indexed description strategy, experiments, rating recovery. Play still indexes the description; Apple still does not. Run this against the [Play Console](https://play.google.com/console/), not as a copy of the Apple draft.
+
+Working rules:
+
+- **Audit → research → metadata (Apple) or android-aso (Play).** Do not start by rewriting the name.
+- **Diff every draft against the live listing** before it reaches review.
+- **Character counts are a check, not a strategy.** The earlier chapters still own the fill.
+
 #### Routers, specialist skills, and when to call which
+
+**[`aso-router`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/aso-router)** is the entry point. Ambiguous "help me with ASO" goes to the router; `/keyword-research` skips it. The router loads at most three specialists and should not answer the ASO question itself.
+
+Call a specialist when you already know the job: [`competitor-analysis`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/competitor-analysis) / [`competitor-tracking`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/competitor-tracking), [`seasonal-aso`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/seasonal-aso), [`screenshot-optimization`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/screenshot-optimization), [`apple-search-ads`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/apple-search-ads), [`custom-product-pages`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/custom-product-pages), [`review-management`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/review-management). First-time use: [`app-marketing-context`](https://github.com/appeeky/aso-skills/tree/main/plugin/skills/app-marketing-context) so later skills share app, audience, competitors, and goals.
+
+Do not load the whole pack into one prompt. Paid UA skills do not rewrite organic fields; screenshot skills do not invent keyword ranks.
+
+Working rules:
+
+- **Router for ambiguous; specialist for a named job.**
+- **Context doc first if the repo has none.**
+- **One to three skills, then stop.** A kitchen-sink audit is how invented ranks sneak in.
 
 #### Appeeky Spec as a repo-native growth loop
 
+[Appeeky Spec](https://spec.appeeky.com/) ([docs](https://docs.appeeky.com/docs/spec), [coding agents](https://docs.appeeky.com/docs/spec-agents)) puts the listing in the repo as YAML. The coding agent edits files; `check` and `coverage` run; you merge; Spec `push`es to [App Store Connect](https://appstoreconnect.apple.com/) and the [Play Console](https://play.google.com/console/); `verify` measures day 7 and day 14 into the playbook. Install with `npx skills add appeeky/skills` and `npx @appeeky/spec init`.
+
+Commands you will actually use: `doctor`, `coverage`, `suggest`, `check`, `diff`, `push`, `verify`, `status`, `revert`. The agent uses `--json`. It uses `--yes` only if you said so. The merge is the approval — nothing reaches the stores until a person merges. Apple still needs a new version for name, subtitle, keywords, and description; Play listing copy can go live in minutes. `diff` marks what is blocked.
+
+Connect [MCP](https://docs.appeeky.com/docs/mcp) as well so the agent can look up popularity and ranks while it writes. Coverage without an Appeeky key still works; it is not weighted by popularity. Specialist Spec skills ([`appeeky-spec`](https://docs.appeeky.com/docs/spec-agents), targets, localize, review, visibility, experiments) are the growth-loop pack, not a second copy of aso-skills.
+
+Working rules:
+
+- **Files in git are the listing.** Chat drafts are not.
+- **Merge is the gate.** Never let the agent `push --yes` unattended.
+- **Measure on day 7 and 14, then keep or revert.** Rank-only is still a curiosity.
+
 ### A weekly agent-assisted ASO routine
+
+One country (or language group), one store, one lever.
+
+Pull the live listing — Spec `coverage` / `doctor`, or MCP plus the consoles. Harvest queries from [Apple Ads Search Terms](#search-term-reports-that-feed-the-keyword-field) and [Play conversion analysis](#play-console-acquisition-reports); do not ask the agent to invent the query log. Route with `aso-router` or `aso-audit`, then one specialist (`keyword-research`, `metadata-optimization`, or `android-aso`). Diff and `check`. Read [App Review](https://developer.apple.com/app-store/review/guidelines/) / Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) on the delta, not on the whole page. Ship one change. Next week: Spec `verify` or the consoles with ads subtracted ([Paid UA](#why-aso-and-paid-ua-are-one-system)).
+
+Seasonal and competitor skills are add-ons when the calendar or a rival moved — not every week.
+
+Working rules:
+
+- **One lever per week.** Mixing name, screenshots, and keywords is still an unread experiment.
+- **First-party harvest before the agent draft.**
+- **If you will not measure it, do not ship it.**
 
 ### Reviewing agent output before you ship to the store
 
+Open the live listing next to the draft. Agent copy that does not match what is in [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/) is a defect — [Common Challenges](#agent-output-that-does-not-match-the-live-listing) is that debug. Spec `diff` is the same check as files.
+
+Reject: invented ranks and volumes; competitor brands; stuffed names; Apple description written as if it ranks; Play stuffing that fails [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723); screenshots that do not match the app ([Guideline 2.3](https://developer.apple.com/app-store/review/guidelines/)). Character and byte counts stay the [Metadata Optimization](#character-and-byte-counting-in-practice) chapter's job — run them, do not relearn them.
+
+If MCP write tools are connected, require approval. If Spec is connected, merge the PR; do not paste into the console around the files.
+
+Working rules:
+
+- **Diff against the live listing, then against policy.** Either miss is a rejection or a silent wrong ship.
+- **No number without a fetch.**
+- **You click Submit — or you merge.** The agent does not.
+
 ### Summary: ASO Agents and Skills
+
+We treated agents as a draft-and-check layer on the ASO loop the rest of the book already taught — not as a new index. [Agent Skills](https://agentskills.io/) are the playbook; [MCP](https://modelcontextprotocol.io/) ([Appeeky MCP](https://docs.appeeky.com/docs/mcp)) is live store data; without a source, ranks and volumes are invented. Run the work in [Cursor](https://cursor.com/), [Claude Code](https://code.claude.com/), or any compatible coding agent with [Appeeky aso-skills](https://github.com/appeeky/aso-skills): `aso-audit`, `keyword-research`, `metadata-optimization`, and `android-aso` for the listing job; `aso-router` to pick a specialist; [Appeeky Spec](https://spec.appeeky.com/) when the listing lives as files you merge, `push`, and `verify` on day 7 and 14. Weekly: harvest first-party queries, one lever, diff against the live listing and [App Review](https://developer.apple.com/app-store/review/guidelines/) / Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842). Next, we will walk through ASO Analytics and Performance Tracking — the numbers that tell you whether the ship worked.
 
 ## ASO Analytics and Performance Tracking
 
