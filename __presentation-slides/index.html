@@ -3331,6 +3331,163 @@
 * App campaigns are automated; Play organic stays in console, custom listings are conversion <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Custom pages earn unique keywords and matching frames; kill junk CPI and stale pages <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
 * Next: ASO Agents and Skills <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+## ASO Agents and Skills <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+## ASO Agents and Skills <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Paid UA closed the loop; this is how you run it with an agent without inventing the store <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Draft with an agent; verify with a store, a console, or a suite <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not relearn title, subtitle, descriptions, or the keyword field <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Work in [Cursor](https://cursor.com/), [Claude Code](https://code.claude.com/), [Appeeky aso-skills](https://github.com/appeeky/aso-skills), and [Appeeky MCP](https://docs.appeeky.com/docs/mcp) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### What an ASO agent is for <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### What an ASO agent is for <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Coding agent with ASO skills: expand, cluster, score, draft, diff <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Not a rank tracker, a Search Popularity oracle, or a submit button <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* You pick the primary, the claim, and the one lever this week <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Proposal is a pull request against the listing, not a live change <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Skills, MCP, and live store data <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Skills, MCP, and live store data <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Agent Skills](https://agentskills.io/): a `SKILL.md` rubric — without live data, still a framework <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [MCP](https://modelcontextprotocol.io/) / [Appeeky MCP](https://docs.appeeky.com/docs/mcp): fetch apps, keywords, ranks, reviews <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Write tools can change a listing — require approval; watch the client <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No source (console, suite, MCP fetch) → treat the number as invented <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### What to never let an agent invent <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### What to never let an agent invent <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Ranks, [Search Popularity](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions), visits, estimated downloads, "#3 in Germany" without a fetch <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Competitor brands, ranking boasts, stuffing — [App Review](https://developer.apple.com/app-store/review/guidelines/) / Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) still fail it <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* That Apple indexes the description — Search Basics already closed that <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* No source, no number; you still pick the primary <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Running ASO work in Cursor, Claude Code, and other coding agents <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Running ASO work in Cursor, Claude Code, and other coding agents <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Cursor](https://cursor.com/): skills CLI or `.cursor/skills/` <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Claude Code](https://code.claude.com/): plugin marketplace or `.claude/skills/` <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Any [Agent Skills](https://agentskills.io/) client ([Windsurf](https://windsurf.com/), [Codex](https://openai.com/codex/)): `.agents/skills/` <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Connect [MCP](https://docs.appeeky.com/docs/mcp); name store and country; pack stays in the repo <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Agent Skills packs <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Agent Skills packs <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* A pack is specialist `SKILL.md` files plus a router <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* This book uses [Appeeky aso-skills](https://github.com/appeeky/aso-skills) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Other packs exist; the test is live data, named sources, you still ship <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Do not load the whole library into one prompt <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Appeeky aso-skills: audit, keywords, metadata, and Android ASO <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Appeeky aso-skills: audit, keywords, metadata, and Android ASO <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* `aso-audit` — score the live listing, prioritized fix list; start here <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* `keyword-research` — volume × difficulty × relevance; verify against a store or suite <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* `metadata-optimization` — drafts into fields Search Basics already mapped; do not re-count budgets <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* `android-aso` — Play-only; not a copy of the Apple draft <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Routers, specialist skills, and when to call which <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Routers, specialist skills, and when to call which <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* `aso-router` for ambiguous asks; skip it when you invoke a named skill <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Specialists: competitor, seasonal, screenshots, Apple Ads, custom pages, reviews <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* First-time: `app-marketing-context` so later skills share app, audience, goals <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* One to three skills, then stop <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+#### Appeeky Spec as a repo-native growth loop <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+#### Appeeky Spec as a repo-native growth loop <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* [Appeeky Spec](https://spec.appeeky.com/): listing as YAML in the repo; agent edits files <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* `check` / `coverage` → you merge → `push` to the stores → `verify` day 7 and 14 <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Merge is the gate; never auto-confirm a store push <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Apple still needs a version for most fields; Play copy can go live in minutes <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### A weekly agent-assisted ASO routine <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### A weekly agent-assisted ASO routine <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* One country, one store, one lever <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Harvest first-party queries (Ads Search Terms / Play conversion analysis); do not invent the log <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Route → one specialist → diff / `check` → ship <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Next week: Spec `verify` or consoles with ads subtracted <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Reviewing agent output before you ship to the store <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Reviewing agent output before you ship to the store <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Diff against the live listing in [App Store Connect](https://appstoreconnect.apple.com/) / the [Play Console](https://play.google.com/console/) <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Reject invented numbers, competitor brands, stuffing, Apple-description-as-index <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [App Review](https://developer.apple.com/app-store/review/guidelines/) / Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) on the delta <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* You click Submit — or you merge; the agent does not <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+
+---
+
+### Summary: ASO Agents and Skills <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+---
+
+### Summary: ASO Agents and Skills <!-- .slide: data-transition="zoom" data-transition-speed="slow" -->
+
+* Skills = playbook; MCP = live index; no source, no number <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* [Cursor](https://cursor.com/) / [Claude Code](https://code.claude.com/) + [aso-skills](https://github.com/appeeky/aso-skills): audit, keywords, metadata, android-aso <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Router picks a specialist; [Spec](https://spec.appeeky.com/) is files you merge, push, and verify <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Weekly: harvest, one lever, diff, then ship <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
+* Next: ASO Analytics and Performance Tracking <!-- .element: class="fragment custom blur highlight-current-blue fade-up" -->
         </textarea>
 
 
