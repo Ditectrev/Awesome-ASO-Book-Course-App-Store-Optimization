@@ -3554,27 +3554,180 @@ We treated agents as a draft-and-check layer on the ASO loop the rest of the boo
 
 ## ASO Analytics and Performance Tracking
 
+Agents closed the loop with `verify` on day 7 and 14, or the consoles with ads subtracted. This chapter is the scoreboard those numbers live on. [Discovery versus conversion](#discovery-versus-conversion) already named the funnel. [Measuring organic lift](#measuring-organic-lift-without-mixing-paid-vanity-metrics) already said subtract ads. [Impressions, product-page views, and conversion rate](#impressions-product-page-views-and-conversion-rate) already diagnosed leaks. Do not relearn title, subtitle, short description, long description, or the keyword field. Field budgets stay in [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). This chapter is which metrics you keep, which [App Store Connect](https://appstoreconnect.apple.com/) and [Play Console](https://play.google.com/console/) reports you actually open, how not to drown in ranks, why a mobile measurement partner (MMP) will never match the store, and the weekly dashboard that makes the ship readable. Work in [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/), the [Play Console](https://play.google.com/console/) ([store listing / conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173)), [Apple Ads](https://ads.apple.com/app-store) reporting, [Google Ads](https://ads.google.com/), one rank suite, and — if you buy traffic — [AppsFlyer](https://www.appsflyer.com/), [Adjust](https://www.adjust.com/), or [Branch](https://www.branch.io/).
+
 ### The numbers that matter
+
+A weekly ASO pass is four layers, not a vendor "ASO score." Funnel (impressions → views → conversion → installs) tells you whether the listing is being found and tapped. Rank tells you whether a query is still in the set — it is a means. Retention and proceeds tell you whether the people who installed were the job. Quality (crashes, deletions, [Android vitals](https://developer.android.com/google/play/vitals)) is the veto [Technical Quality](#technical-quality-and-store-compliance) already taught: a crashing build makes the other three unreadable.
+
+Do not flatten those layers into one chart. Do not use unsplit "search" as the ASO scoreboard. [Core Principles](#measuring-organic-lift-without-mixing-paid-vanity-metrics) already closed that door.
+
+Working rules:
+
+- **Name the layer before you debug.** Rank, funnel, retention, and quality are different tickets.
+- **First-party consoles beat a suite screenshot.** If impressions did not move, the rank GIF is not the story.
+- **One change, then a filtered chart.** Date the ship.
 
 #### Impressions, views, conversion rate, and installs
 
+Visual Assets already walked the leak. This is the operating definition you read every week.
+
+**[Apple App Store](https://www.apple.com/app-store/) — [metric definitions](https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions/)**
+
+- **Impressions (Unique Devices):** unique devices that viewed the app on Today, Games, Apps, and Search for more than one second. Includes unique product page views. Available after **five** first-time downloads or pre-orders.
+- **Product Page Views (Unique Devices):** unique devices that opened the product page (including [StoreKit](https://developer.apple.com/documentation/storekit/) loads). Ads and web referrers often land *here*.
+- **Total Downloads:** first-time downloads plus redownloads. Not [iCloud](https://www.icloud.com/) restores or auto-downloads onto linked devices.
+- **Conversion Rate:** total downloads and pre-orders ÷ unique device impressions. That is Apple's published ratio. It is *not* page views → downloads. A vendor "CVR" that uses page views as the denominator is a different number — do not compare them.
+
+**[Google Play](https://play.google.com/) — [store listing reports](https://support.google.com/googleplay/android-developer/answer/9859173)**
+
+- From **June 2026**, listing reports lead with unique **Install / Open / Pre-register clicks** and click-through rate (**CTR** — visitors who clicked). CTR **replaces** the legacy listing "Conversion Rate." Completed acquisitions live on [Grow users](https://play.google.com/console/about/acquisitionreporting/) and [Statistics](https://support.google.com/googleplay/android-developer/answer/139628).
+- **Store-listing visitors** are unique per day per dimension. **Store listing acquisitions** (Statistics / exports) are users who visited and installed, with the app on no other device.
+- Filter **traffic source**. [Google Play search](https://support.google.com/googleplay/android-developer/answer/9859173) is brand-heavy (app name or closely associated brand). **Explore** includes browse *and* category queries. Ads and referrals are paid.
+
+Working rules:
+
+- **Use Apple's conversion rate as impressions → downloads.** Debug impression → page and page → download separately, as Visual Assets already required.
+- **On Play, read CTR for the listing and acquisitions on Grow users.** Do not mix the two into one "conversion" sentence.
+- **Subtract paid.** **App Store search** includes [Apple Ads](https://ads.apple.com/app-store). Play ads stay in ads and referrals / [Google Ads](https://ads.google.com/).
+
 #### Keyword ranks versus business outcomes
+
+A rank in [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), or [App Radar](https://appradar.com/) is a position on a scraped SERP. It is not impressions, not conversion, not proceeds. [Download velocity and conversion rate](#download-velocity-and-conversion-rate) already said a rank move with no first-party impression or download move is a tracking curiosity. This chapter's job is to keep that rule on the weekly dashboard.
+
+Ranks are still useful: they tell you whether a primary is in the set, whether a competitor took slot one, and whether a metadata ship moved the query you meant. They are not the ASO scoreboard. Apple still has **no per-query organic search-term report** in [App Store Connect](https://appstoreconnect.apple.com/) — [Keyword Research](#first-party-sources-in-app-store-connect-and-play-console) already said so. Play search terms are incomplete by design. A suite rank is how you watch the rest.
+
+Working rules:
+
+- **Rank is a means.** Downloads that stay, rate, and pay are the goal.
+- **Do not celebrate a #3 that did not move unique impressions or downloads.**
+- **Never let an agent invent a rank.** [ASO Agents](#what-to-never-let-an-agent-invent) already banned it.
 
 #### Retention and revenue after the install
 
+A converting listing that churns is not a win. Both stores already named post-install quality as a ranking and conversion input ([Retention, uninstalls, crashes](#retention-uninstalls-crashes-and-android-vitals)). This section is how you read it next to the funnel.
+
+**[Apple](https://www.apple.com/app-store/)** — [App usage](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/) (opt-in devices): sessions (≥ two seconds), active devices, deletions, crashes. [Peer group benchmarks](https://developer.apple.com/help/app-store-connect-analytics/benchmarks/peer-group-benchmarks/) put **Day 1 / 7 / 28 retention**, conversion rate, crash rate, and proceeds per paying user against a category × business-model × volume peer group (25th / 50th / 75th). Sales metrics: **Proceeds** (your cut), **Sales** (billed), **Paying Users**. Usage is directional — only opt-in users.
+
+**[Play](https://play.google.com/)** — [Statistics](https://support.google.com/googleplay/android-developer/answer/139628) and vitals: user acquisitions, retention, uninstalls, [DAU / MAU](https://support.google.com/googleplay/android-developer/answer/9844486) (8% core-value threshold), revenue. Listing CTR that converts junk still writes the vitals window.
+
+MMP revenue and lifetime value (LTV) are the mix scoreboard for paid. They are not store-reported organic.
+
+Working rules:
+
+- **Read retention and deletions on the same version you just converted.** A screenshot win that uninstalls is a quality incident.
+- **Peer percentiles are context, not a KPI you game.**
+- **Do not call ASO done on installs alone.** Proceeds and D1/D7 are the receipt.
+
 ### App Store Connect reports you will actually use
+
+You do not need every Analytics widget. You need the ones that answer "did the listing ship work?"
+
+**Open every week**
+
+- **[Acquisition / Sources](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/)** — unique impressions, unique product page views, conversion rate, total downloads. Filter **source type** and **territory**. **App Store search** includes [Apple Ads](https://ads.apple.com/app-store); subtract Ads ([Insights](https://ads.apple.com/app-store/help/reporting/0091-explore-and-visualize-insights)) before you claim organic lift. **App Store browse** is a different funnel — do not "fix keywords" because browse fell.
+- **Metrics** — the same funnel plus proceeds and paying users, sliced by device and date. [Metric definitions](https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions/) are the dictionary; vendor blogs are not.
+- **[App usage](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/)** — sessions, deletions, crashes, filtered by **app version**. Opt-in only. Diagnose stacks in [Xcode](https://developer.apple.com/xcode/) Organizer, as [Technical Quality](#apple-performance-uninstalls-and-session-quality) already said.
+- **[Peer group benchmarks](https://developer.apple.com/app-store/peer-group-benchmarks/)** — weekly conversion, retention, crash rate, proceeds per paying user. Directional.
+
+**Open when the job needs it**
+
+- **[Sales and Trends](https://developer.apple.com/help/app-store-connect/measure-app-performance/view-units-proceeds-sales-and-pre-orders/)** — units and proceeds for finance. It is not the ASO funnel. Do not debug keywords from a units chart with no source type.
+- **[App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi)** Analytics reports — bulk export when the UI is not enough.
+- **Custom product pages** in Analytics after **five** first-time downloads ([Paid UA](#limits-maintenance-and-when-a-page-is-wasting-budget)).
+- **[Apple Ads](https://ads.apple.com/app-store)** Search Terms and Insights — query harvest and the paid subtract. Not an organic rank report.
+
+There is still **no per-query organic search report** here. Do not wait for one.
+
+Working rules:
+
+- **Sources first, then usage, then benchmarks.** Sales and Trends is not the weekly ASO tab.
+- **Filter search vs browse vs referrer vs Ads.** Unsplit search is not organic.
+- **Date the metadata ship on the chart.** Indexing is not instant.
 
 ### Play Console reports you will actually use
 
+Same job, different labels.
+
+**Open every week**
+
+- **[Grow users overview](https://play.google.com/console/about/acquisitionreporting/)** — user vs device acquisitions; traffic source **Google Play explore**, **Paid and direct**, pre-installs, **Not attributed**. This is completed installs across the store, not only the listing.
+- **[Listing conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173)** (Grow users > Store presence > Store listings) — visitors, unique clicks, **CTR**, filterable by traffic source, country, language, search term, store listing (default vs custom), install state. Listing reports do **not** include Promotional Content or backup/restore.
+- **[Statistics](https://support.google.com/googleplay/android-developer/answer/139628)** — store listing acquisitions, the legacy conversion-rate series, retention, uninstalls, form factor. Exports still carry acquisitions.
+- **[Android vitals](https://support.google.com/googleplay/android-developer/answer/9844486)** — crash / ANR / DAU-MAU. A red window is a rank freeze; do not read a title test through it.
+
+**Open when the job needs it**
+
+- **Search term** dimension on conversion analysis — [Keyword Research](#play-console-acquisition-reports) already taught brand vs explore vs **Other**.
+- **[Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285)** — the experiment's own target metric, not the weekly dashboard.
+- **[Google Ads](https://ads.google.com/)** — spend, CPI, ad-attributed installs. Play does not report Google Ads impressions.
+- **[Peer CTR benchmarks](https://support.google.com/googleplay/android-developer/answer/9859173)** — median / 25th / 75th when Google has a peer set.
+
+Working rules:
+
+- **CTR for the listing; acquisitions on Grow users.** June 2026 split those jobs.
+- **"Google Play search" is not all typed queries.** Category jobs often sit in explore.
+- **Keep ads in [Google Ads](https://ads.google.com/).** ACi volume is not organic lift.
+
 ### Rank tracking without drowning in keywords
+
+Track the scored sheet, not the universe. [Keyword Research](#building-a-keyword-strategy) already assigned primary, secondary, and supporting. This section is the watchlist.
+
+Per store × country: the **primary**, a short **secondary** set, and a handful of **supporting** terms you actually shipped into indexed fields. Add competitor brand *as a SERP you watch*, not as a token you stuffed. Drop terms you will not act on. One suite — [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), or [App Radar](https://appradar.com/) — plus a live SERP check on the primary. Daily email dumps of 400 keywords are how you stop reading first-party numbers.
+
+Apple organic queries still are not in Connect; Play search terms still hide behind **Other**. The suite fills that hole. It does not replace [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) or the [Play Console](https://play.google.com/console/).
+
+Working rules:
+
+- **Ten to thirty tracked terms per live storefront, not four hundred.**
+- **Alert on the primary and on a competitor taking slot one.** Do not alert on every long-tail wiggle.
+- **Pair every rank move with impressions and downloads.** Rank-only is still a curiosity.
 
 ### Attribution, MMP overlap, and organic truth
 
+Store-reported organic is the listing scoreboard. MMP-reported paid (and MMP "organic") is the mix scoreboard. They will disagree. That is not a bug you average away. [Measuring organic lift](#measuring-organic-lift-without-mixing-paid-vanity-metrics) already named the split; this section is why the numbers never match and what you do about it.
+
 #### AppsFlyer, Adjust, Branch, and store-reported installs
+
+[AppsFlyer](https://www.appsflyer.com/) ([store discrepancies](https://support.appsflyer.com/marketers/docs/resolve-appsflyer-app-stores-discrepancies)), [Adjust](https://www.adjust.com/), and [Branch](https://www.branch.io/) count **first open**, with a re-attribution window (often months). The stores count **download** on the day of the tap, including people who never launch. Apple **Total Downloads** includes redownloads; an MMP usually will not inside the window. Time zones, [SKAdNetwork](https://developer.apple.com/documentation/storekit/skadnetwork) plus modeled attribution, and [Apple Ads](https://ads.apple.com/app-store) API feeds all create overlap — [AppsFlyer SSOT](https://support.appsflyer.com/marketers/docs/single-source-of-truth-ssot-guide-for-ios-attribution) exists because SKAN and the MMP can both claim the same install. Play [install referrer](https://developer.android.com/google/play/installreferrer) and [Google Ads](https://ads.google.com/) will still not equal Grow users **Paid and direct**.
+
+MMP **organic** is the residual: anything not attributed to a paid or owned channel. That residual includes store search *and* browse *and* dark social. It is not [App Store Connect](https://appstoreconnect.apple.com/) **App Store search** with Ads removed. Do not use MMP organic as the ASO KPI.
+
+Working rules:
+
+- **Listing experiments: store consoles, ads subtracted.** MMP: paid mix, CPI, return on ad spend (ROAS), LTV.
+- **Expect a gap.** Download ≠ first open; redownload ≠ new MMP install; SKAN ≠ last click.
+- **Do not average the two scoreboards into one vanity number.**
 
 ### A weekly ASO dashboard
 
+One page (or one sheet tab) per store. Date of last metadata/creative ship at the top. Nothing else.
+
+**Apple — filtered [Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) App Store search, Ads subtracted**
+
+- Unique impressions, unique product page views, conversion rate, total downloads; territory you actually localize.
+- Deletions and crashes on the current version.
+- Rank of the tracked set (primary first).
+- Peer conversion / D7 only if you will act on a percentile.
+
+**Play — listing CTR plus Grow users acquisitions**
+
+- Visitors, unique install clicks, CTR, by search vs explore vs ads; search-term rows that are not **Other**.
+- User acquisitions on Grow users, paid kept apart.
+- [Vitals](https://developer.android.com/google/play/vitals) crash / ANR / DAU-MAU.
+- Rank of the tracked Play set.
+
+Then: **one lever last week, one result, next ticket.** [The working loop](#the-working-loop-research-ship-measure-repeat) already named the cadence. This is the artifact. [Appeeky Spec](https://spec.appeeky.com/) `verify` can fill day 7 / 14; it does not replace the consoles. Agents may draft the commentary. They may not invent the cells.
+
+Working rules:
+
+- **If it is not on the dashboard, you will not look at it.** Keep the tracked keyword list short enough to read.
+- **Paid rows stay labeled paid.** Organic rows stay filtered.
+- **No ship, no new chart.** A week with no listing change is a quality and rank watch, not a metadata autopsy.
+
 ### Summary: ASO Analytics and Performance Tracking
+
+We treated analytics as the scoreboard for the loop the rest of the book already taught: funnel first (Apple unique impressions → conversion rate as downloads ÷ impressions; Play listing **CTR** plus Grow users acquisitions), rank as a means, retention and proceeds as the receipt, quality as the veto. The reports you actually use are [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) Sources (search vs browse, Ads subtracted), usage, and [peer group benchmarks](https://developer.apple.com/app-store/peer-group-benchmarks/); and the [Play Console](https://play.google.com/console/) Grow users overview, [listing conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173), Statistics, and vitals — with [Google Ads](https://ads.google.com/) for paid. Track a short scored keyword set in one suite; a rank move with no first-party impression or download is still a curiosity. [AppsFlyer](https://www.appsflyer.com/), [Adjust](https://www.adjust.com/), and [Branch](https://www.branch.io/) measure first open and the paid mix; store-reported organic is the listing scoreboard — do not average them. Keep a weekly dashboard per store with the last ship dated. Next, we will walk through Common Challenges and Debugging Tips — the failure modes this scoreboard will surface.
 
 ## Common Challenges and Debugging Tips
 
