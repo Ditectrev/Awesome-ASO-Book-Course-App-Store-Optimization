@@ -3873,20 +3873,125 @@ We treated the live listing as a debug queue the rest of the book already traine
 
 ## Additional Resources and Reading Materials
 
+Challenges closed the debug queue. This chapter is the library those tickets keep opening — consoles, suites, pretests, skills, official pages, and a short reading list. It is not a new scoreboard and not a second copy of the book. Do not relearn title, subtitle, short description, long description, or the keyword field; those live in [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). Do not re-teach ranking signals, vitals thresholds, or console metric definitions; [ASO Analytics](#aso-analytics-and-performance-tracking) and [Technical Quality](#technical-quality-and-store-compliance) already did. Bookmark, then go back to [the working loop](#the-working-loop-research-ship-measure-repeat) on a live listing.
+
 ### Recommended tools and software for ASO
 
-#### Apple App Store Connect, Apple Ads, and Search Ads reporting
+Stack, in this order: **first-party consoles, then one paid suite if the budget justifies it, then a pretest when the store cannot finish the test, then agents as drafts.** Do not subscribe to five dashboards and skip [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/). Mobile measurement partners ([AppsFlyer](https://www.appsflyer.com/), [Adjust](https://www.adjust.com/), [Branch](https://www.branch.io/)) stay on the paid mix scoreboard [Analytics](#attribution-mmp-overlap-and-organic-truth) already named — they are not an ASO suite.
 
-#### Google Play Console and Google Ads app campaigns
+#### [Apple App Store Connect](https://appstoreconnect.apple.com/), [Apple Ads](https://ads.apple.com/app-store), and Search Ads reporting
 
-#### Research and tracking: AppTweak, Sensor Tower, data.ai, Appfigures, App Radar
+**[App Store Connect](https://appstoreconnect.apple.com/)** is where the [Apple App Store](https://www.apple.com/app-store/) listing lives and ships. [App Store Connect help](https://developer.apple.com/help/app-store-connect/) is the operator manual. [App Store Connect Analytics](https://developer.apple.com/app-store-connect/analytics/) ([Acquisition / Sources](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/)) is the organic funnel — filter **App Store search**, subtract ads. [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) is the in-console creative test. Do not re-define impressions, conversion rate, or usage metrics here.
 
-#### Creative testing: SplitMetrics and StoreMaven
+**[Apple Ads](https://ads.apple.com/app-store)** (still labeled Search Ads in some reports) is the query harvest and the paid subtract, not an organic rank report. Open the [Search Terms tab](https://ads.apple.com/app-store/help/get-started/0013-understand-dashboards-and-settings). Read [Insights](https://ads.apple.com/app-store/help/reporting/0091-explore-and-visualize-insights) and [reporting definitions](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) when a column name is unclear. [Keyword Research](#apple-ads-search-term-reports) and [Paid UA](#apple-ads-as-a-keyword-research-instrument) already taught how to use the tab. There is still **no per-query organic search report** in Connect.
 
-#### Agent skills: Appeeky aso-skills and Agent Skills
+Working rules:
+
+- **Connect is the listing; Analytics is the funnel; Ads is the harvest and the subtract.**
+- **Unsplit App Store search is not organic.**
+- **Do not debug keywords from a units chart with no source type.**
+
+#### [Google Play Console](https://play.google.com/console/) and [Google Ads](https://ads.google.com/) app campaigns
+
+The **[Play Console](https://play.google.com/console/)** is the [Google Play](https://play.google.com/) listing, the experiments, and the organic reports. Open [Grow users](https://play.google.com/console/about/acquisitionreporting/) and [listing conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173) weekly — [Analytics](#play-console-reports-you-will-actually-use) already named the tabs. [Store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) and [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158) are the Play-side test and conversion pages. Quality lives in [Android vitals](https://developer.android.com/google/play/vitals); do not re-teach crash or ANR thresholds here.
+
+**[Google Ads](https://ads.google.com/) [App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en)** are spend, CPI, and ad-attributed installs. They are not an Apple-style Search Terms harvest. Play organic stays in the Console. [Paid UA](#google-app-campaigns-and-play-organic) already split those jobs.
+
+Working rules:
+
+- **Console for organic; [Google Ads](https://ads.google.com/) for spend.**
+- **Listing CTR and Grow users acquisitions are different numbers** — Analytics already split them.
+- **Do not debug Play organic from an App campaigns dashboard.**
+
+#### Research and tracking: [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), [App Radar](https://appradar.com/)
+
+A paid suite expands seeds, compares countries, watches competitors, and tracks ranks [App Store Connect](https://appstoreconnect.apple.com/) will never show per query. You need **one** you actually export, not a stack of dashboards. [Keyword Research](#paid-aso-suites-apptweak-sensor-tower-dataai-appfigures-and-app-radar) already compared explorers. [Rank tracking](#rank-tracking-without-drowning-in-keywords) already capped the watchlist at ten to thirty terms per live storefront. This is the bookmark.
+
+- **[AppTweak](https://www.apptweak.com/)** — ASO-native sheets, suggestions, Apple Ads imports, metadata drafts ([keyword research tools](https://www.apptweak.com/en/aso-tools/keyword-research-suggestions)).
+- **[Sensor Tower](https://sensortower.com/)** — keyword / ASO next to market-intel estimates ([growth and UA](https://sensortower.com/solutions/growth-and-user-acquisition)).
+- **[data.ai](https://www.data.ai/)** (formerly App Annie) — saved keyword lists and category context ([keywords management](https://helpcenter.data.ai/community/s/article/Keywords-Management-Guide)). Use it if the company already lives there.
+- **[Appfigures](https://appfigures.com/)** — live SERP plus [Keyword Inspector](https://help.appfigures.com/en/article/keyword-inspector-1jy20tk/); approachable for indies.
+- **[App Radar](https://appradar.com/)** — research, tracking, and metadata workflow ([ASO academy](https://appradar.com/academy/app-store-optimization-aso)).
+
+What none of them are: a first-party Apple organic query report, a ranking formula, or interchangeable volume. Pair every rank move with impressions and downloads.
+
+Working rules:
+
+- **Pay for one explorer plus the consoles.** A second suite is a coverage hole, not a default.
+- **Export to your sheet.** The UI is not the strategy.
+- **A rank GIF with no first-party move is still a curiosity.**
+
+#### Creative testing: [SplitMetrics](https://splitmetrics.com/) and [StoreMaven](https://www.storemaven.com/)
+
+In-console tests measure real store traffic. Third-party pretests measure paid or recruited traffic against a replica page. [Visual Assets](#creative-testing-tools) already split those jobs. Do not re-teach [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) caps or Play [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) here.
+
+- **[SplitMetrics Optimize](https://splitmetrics.com/optimize/)** — replica [Apple App Store](https://www.apple.com/app-store/) and [Google Play](https://play.google.com/) pages. Kill icon and first-screenshot ideas before you burn review.
+- **[StoreMaven](https://www.storemaven.com/)** — the same job: mocked store pages, paid traffic, creative isolation.
+
+A pretest winner still has to pass [App Review](https://developer.apple.com/app-store/review/guidelines/), Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842), and a real in-store test when you have the traffic. Funnel proxies are not [App Store Connect](https://appstoreconnect.apple.com/) conversion rate.
+
+Working rules:
+
+- **In-console tests bind organic CRO.** Pretests bind the backlog.
+- **If the store can finish the test, wait for the store.**
+- **One population per claim.** Paid testers on a replica are not App Store search.
+
+#### Agent skills: [Appeeky aso-skills](https://github.com/appeeky/aso-skills) and [Agent Skills](https://agentskills.io/)
+
+Agents draft. You ship. [ASO Agents](#aso-agents-and-skills) is the operating model; this is the pack.
+
+- **[Agent Skills](https://agentskills.io/)** — the playbook format. Run it in [Cursor](https://cursor.com/), [Claude Code](https://code.claude.com/), or any compatible coding agent.
+- **[Appeeky aso-skills](https://github.com/appeeky/aso-skills)** ([product](https://www.appeeky.com/skills), [docs](https://docs.appeeky.com/docs/skills)) — `aso-audit`, `keyword-research`, `metadata-optimization`, `android-aso`, plus `aso-router`. Live store data through [Appeeky MCP](https://docs.appeeky.com/docs/mcp) ([Model Context Protocol](https://modelcontextprotocol.io/)); without a source, ranks and volumes are invented.
+- **[Appeeky Spec](https://spec.appeeky.com/)** — listing-as-files you `diff`, merge, and `verify`. You still click Submit in [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/), or you merge.
+
+Working rules:
+
+- **Draft with an agent; verify with a store, a console, or a suite.**
+- **No source, no number.**
+- **The agent does not submit.**
 
 ### Official docs and policy pages
 
+Prefer these pages when a vendor blog and the store disagree. Field budgets stay in [Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). Ranking sentences and vitals stay in [Search Basics](#ranking-factors-you-can-influence) and [Technical Quality](#technical-quality-and-store-compliance). This list is the bookmark.
+
+**[Apple App Store](https://www.apple.com/app-store/)**
+
+- [App Store search](https://developer.apple.com/app-store/search/), [Discovery on the App Store and Mac App Store](https://developer.apple.com/app-store/discoverability/), [Creating Your Product Page](https://developer.apple.com/app-store/product-page/)
+- [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (especially **2.3** Accuracy)
+- [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/), [custom product pages](https://developer.apple.com/app-store/custom-product-pages/), [app previews](https://developer.apple.com/app-store/app-previews/), [in-app events](https://developer.apple.com/app-store/in-app-events/)
+- [App Store Connect help](https://developer.apple.com/help/app-store-connect/), [Analytics](https://developer.apple.com/app-store-connect/analytics/), [peer group benchmarks](https://developer.apple.com/app-store/peer-group-benchmarks/), [localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/), [ratings and reviews](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/ratings-and-reviews-overview/)
+- [Apple Ads](https://ads.apple.com/app-store), [Apple Ads policies](https://ads.apple.com/policies), [Search Match](https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match)
+
+**[Google Play](https://play.google.com/)**
+
+- [App Discovery and Ranking](https://support.google.com/googleplay/android-developer/answer/9958766), [Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723), [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842)
+- [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151), [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285), [custom store listings](https://support.google.com/googleplay/android-developer/answer/9867158), [translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)
+- [Listing conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173), [Grow users](https://play.google.com/console/about/acquisitionreporting/), [Statistics](https://support.google.com/googleplay/android-developer/answer/139628), [Android vitals](https://developer.android.com/google/play/vitals)
+- [Google Play Developer Content Policy](https://play.google.com/about/developer-content-policy/), [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en), [invalid traffic](https://support.google.com/google-ads/answer/11182074)
+
+**Other catalogs** (only when the device mix lives there — [Other App Stores](#other-app-stores)): [Amazon Appstore](https://developer.amazon.com/apps-and-games) ([ASO 101](https://developer.amazon.com/apps-and-games/blogs/2024/06/app-store-optimization), [Listing and Promotion Policy](https://developer.amazon.com/docs/policy-center/listing-promo.html)); [Samsung Galaxy Store](https://developer.samsung.com/galaxy-store) / [Seller Portal](https://seller.samsungapps.com/) ([Distribution Guide](https://developer.samsung.com/galaxy-store/distribution-guide.html)); [HUAWEI AppGallery](https://developer.huawei.com/consumer/en/appgallery/) / [AppGallery Connect](https://developer.huawei.com/consumer/en/agconnect/); [Microsoft Store](https://developer.microsoft.com/microsoft-store) ([Store policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies)); [Mac App Store](https://developer.apple.com/macos/distribution/).
+
+Working rules:
+
+- **Official pages beat suite blogs.** Use the blog to form a question, then read the store.
+- **Policy is in force on variants.** A winning screenshot that overclaims is still a rejected listing.
+- **Do not treat a changelog rumor as a field budget.**
+
 ### Further reading and industry publications
 
+Prefer primary Apple and Google pages, then a small set of news outlets and practitioner blogs. You do not need to read everything. Filter every update story through the [weekly dashboard](#a-weekly-aso-dashboard).
+
+- **Store news:** [Apple Developer News](https://developer.apple.com/news/), [Android Developers Blog](https://android-developers.googleblog.com/). Policy and product-page changes land here first.
+- **Vendor academies** (useful, but they also sell software): [AppTweak ASO blog](https://www.apptweak.com/en/aso-blog), [Sensor Tower blog](https://sensortower.com/blog), [Appfigures resources](https://appfigures.com/resources), [App Radar academy](https://appradar.com/academy/app-store-optimization-aso), [SplitMetrics blog](https://splitmetrics.com/blog/), [data.ai](https://www.data.ai/).
+- **Industry outlets:** [Search Engine Land](https://searchengineland.com/), [Mobile Dev Memo](https://mobiledevmemo.com/), [Phiture](https://phiture.com/blog/). Treat no individual as an algorithm oracle.
+- **This book's loop, not a new one:** harvest, one lever, ship, read first-party numbers, next ticket ([Common Challenges](#a-30-day-aso-working-plan)).
+
+Working rules:
+
+- **A blog post is a hypothesis.** Ship only what the consoles can measure.
+- **Vendor "ASO scores" are marketing.** First-party funnels are the scoreboard.
+- **Do not rewrite the listing because a suite GIF went around on social.**
+
 ### Summary: Additional Resources and Reading Materials
+
+We treated this chapter as a library, not a second course: [App Store Connect](https://appstoreconnect.apple.com/) plus [Apple Ads](https://ads.apple.com/app-store) Search Terms and Insights on Apple; the [Play Console](https://play.google.com/console/) plus [Google Ads App campaigns](https://support.google.com/google-ads/answer/6247380?hl=en) on Play; one research suite among [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), and [App Radar](https://appradar.com/); [SplitMetrics Optimize](https://splitmetrics.com/optimize/) or [StoreMaven](https://www.storemaven.com/) only to kill ideas the store cannot finish testing; [Appeeky aso-skills](https://github.com/appeeky/aso-skills) and [Agent Skills](https://agentskills.io/) as drafts you still verify. Official Apple and Google pages beat vendor blogs; other-store docs exist when the device mix lives there. Field fill stays in [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization). Numbers stay in [ASO Analytics](#aso-analytics-and-performance-tracking). The job is still the live listing — research, ship, measure, repeat.
