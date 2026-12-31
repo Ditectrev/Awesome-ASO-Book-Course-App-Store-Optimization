@@ -3731,27 +3731,145 @@ We treated analytics as the scoreboard for the loop the rest of the book already
 
 ## Common Challenges and Debugging Tips
 
+Analytics closed the loop with a weekly scoreboard. This chapter is the tickets that scoreboard will write. [App Store Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization) already filled the fields. [Visual Assets](#visual-assets-and-conversion-rate-optimization) already named the leak. [Ratings](#ratings-reviews-and-reputation), [Technical Quality](#technical-quality-and-store-compliance), [Localization](#localization-and-international-aso), and [ASO Agents](#aso-agents-and-skills) already taught the rest of the machine. [ASO Analytics](#aso-analytics-and-performance-tracking) already named the reports, the funnel, ranks versus outcomes, quality as a veto, and the dashboard. Do not relearn title, subtitle, short description, long description, or the keyword field. Do not re-teach ranking signals, vitals thresholds, or console metric definitions. This chapter is how you debug a live listing when the numbers move the wrong way, then a 30-day plan and what done looks like. Work in [App Store Connect](https://appstoreconnect.apple.com/), the [Play Console](https://play.google.com/console/), [Apple Ads](https://ads.apple.com/app-store), [Google Ads](https://ads.google.com/), one suite, and the live product page — not in a chat log.
+
 ### Ranks dropped after a metadata change
+
+**Challenge.** You shipped copy (or creatives) and the tracked set in [AppTweak](https://www.apptweak.com/), [Sensor Tower](https://sensortower.com/), [data.ai](https://www.data.ai/), [Appfigures](https://appfigures.com/), or [App Radar](https://appradar.com/) fell — or first-party impressions fell — and the instinct is to undo everything on Tuesday.
+
+**Debugging tips.** Date the ship on the [weekly dashboard](#a-weekly-aso-dashboard). Confirm the change is actually live in [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/) for that storefront and locale; Apple indexing is not instant. Name the layer before you debug ([The numbers that matter](#the-numbers-that-matter)): a suite rank with no impression or download move is still a curiosity. Filter **App Store search** and subtract [Apple Ads](https://ads.apple.com/app-store); keep Play ads in [Google Ads](https://ads.google.com/). If you shipped name, screenshots, and keywords together, you do not have a metadata result — [The working loop](#the-working-loop-research-ship-measure-repeat) already forbade that mix. Quality is a veto: a red [Android vitals](https://developer.android.com/google/play/vitals) window or a crashy Apple version makes the listing test unreadable ([Technical Quality](#technical-quality-and-store-compliance)). If Apple rewrote the keyword field, you are ranking the tokens review left you, not the sheet you submitted ([Hidden or spammy keyword tactics](#hidden-or-spammy-keyword-tactics)).
+
+Working rules:
+
+- **Live listing first, then the dated chart, then the suite.** A GIF of rank is not the ticket.
+- **One lever, one rollback row.** If you mixed fields, you cannot debug the drop.
+- **Do not treat a 24-hour wiggle as a failed experiment.** Wait a weekday-plus-weekend cycle unless quality went red.
 
 ### Keywords live in the field but do not rank
 
+**Challenge.** The token is on the listing. The live SERP and the suite still skip you. The temptation is to paste it again, denser.
+
+**Debugging tips.** Check *which* field it lives in. Apple search still indexes name, subtitle, keywords, and category — not the description ([How Apple App Store search indexes your listing](#how-apple-app-store-search-indexes-your-listing)). A word that lives only in promotional text or What’s New is not a keyword. Play still reads title and descriptions as natural language; a synonym wall is policy, not extra coverage ([How Google Play search indexes your listing](#how-google-play-search-indexes-your-listing)). Then check the sheet: was the term scored for this store and country, or translated from another list ([Keyword Research](#research-per-store-and-per-country))? Relevance without conversion drops you out of the set — that ranking sentence already lives in Search Basics; this ticket is whether people tap when they see you. A [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158) is not a second Play index. Empty Apple keywords on a newly added localization are wasted budget, not a ranking mystery.
+
+Working rules:
+
+- **Indexed field, scored term, converting hit.** Missing any one of those is why the token does not rank.
+- **Do not restuff.** Repeats waste Apple bytes; Play stuffing fails [Best practices](https://support.google.com/googleplay/android-developer/answer/13393723).
+- **Prove demand in that storefront.** A US primary is not a DE rank.
+
 ### High impressions, weak conversion
+
+**Challenge.** Search is finding you. Install is not. The ticket looks like a keyword problem because impressions are "healthy."
+
+**Debugging tips.** [Discovery versus conversion](#discovery-versus-conversion) and [Visual Assets](#impressions-product-page-views-and-conversion-rate) already named this leak. Do not re-define the funnel here — read it on the [weekly dashboard](#a-weekly-aso-dashboard) with ads subtracted. Split impression → page from page → download. Search-hit chrome (icon, first three frames or a preview that replaced them, stars, subtitle or short description) is the first leak; the rest of the product page is the second. A rating crash next to the icon is [Ratings](#conversion-first-rank-second), not a keyword-field failure. Wrong-query tourists who bounce are a relevance miss: you ranked for a job the screenshots do not promise. Pretest in [SplitMetrics Optimize](https://splitmetrics.com/optimize/) or [StoreMaven](https://www.storemaven.com/) only to pick a hypothesis; [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) and [store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) are still the in-store measurement.
+
+Working rules:
+
+- **Name the leak before you rewrite metadata.** High impressions plus weak conversion is a listing problem.
+- **Fix the first three frames and the star next to the icon** before you burn a name change.
+- **Do not debug conversion as a keyword-field failure** if the hit still shows last year's UI or a 3.2.
 
 ### Experiments that never reach significance
 
+**Challenge.** [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) sits on "needs more data." Play's calculator never leaves "more data needed." You wait, then ship a guess anyway.
+
+**Debugging tips.** [Visual Assets](#product-page-optimization-on-apple) already taught the caps: Apple tests run **90 days** or until you stop them, results after **five** first-time downloads; an estimator above 90 days means do not start. Play default-graphics experiments **exclude** users on localized graphics, localized experiments cap at **five** languages, and experiments **stop at six months** with no winner applied ([Store Listing Experiments](#store-listing-experiments-on-google-play)). If the estimator is longer than the cap, pretest or raise traffic / drop treatments — do not "see." One asset, one hypothesis, seven-day increments so weekend traffic is in the sample. Do not change the assets under test mid-run. Title and Apple name are still not in these products; a metadata ship during a creative test contaminates both.
+
+Working rules:
+
+- **If you cannot reach confidence inside the cap, do not start.** Pretest or ship-and-measure with a dated window.
+- **Localized screenshots starve a default-graphics test.** Run the experiment the locale is actually in.
+- **Stopping on day three because one treatment is "up" is how you ship a loser.**
+
 ### Review score falling while installs rise
+
+**Challenge.** Downloads are up. The star next to the icon is down. Conversion starts to follow the star.
+
+**Debugging tips.** [Ratings](#how-ratings-actually-move-rank) already split conversion-first from rank-second. This ticket is *why* the recent average moved. Read reviews per territory / language in [App Store Connect](https://appstoreconnect.apple.com/) ([Ratings and reviews overview](https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/ratings-and-reviews-overview/)) and the [Play Console](https://play.google.com/console/) ([View and analyze](https://support.google.com/googleplay/android-developer/answer/138230)). If the one-stars name a crash, ANR, or hang, pause the listing test and fix the binary ([Technical Quality](#why-crashes-and-anrs-suppress-play-rank)). If they name a bait-and-switch, the screenshots overclaimed. If volume of new users is a paid spike, you converted tourists; stay quiet on the in-app review APIs until the version is true ([When to ask, and when to stay quiet](#when-to-ask-and-when-to-stay-quiet)). A hundred one-stars in an hour is a bomb — report, do not buy a recovery ([Review bombing](#review-bombing-fake-reviews-and-appeals)).
+
+Working rules:
+
+- **Theme the one-stars before you prompt again.** Prompting through a known defect trains a worse average.
+- **Paid volume is not a ratings strategy.** Filter the funnel; then decide whether the listing attracted the wrong job.
+- **Report spam. Reply to users. Ship the bugfix.** Three different buttons.
 
 ### Localization live, wrong keywords in the wrong country
 
+**Challenge.** The locale folder is green. The foreign storefront still ranks English jobs — or ranks nothing.
+
+**Debugging tips.** [Localization](#localization-and-international-aso) already forbade a translated US sheet. Open the live localization in [App Store Connect](https://appstoreconnect.apple.com/) ([Localize app information](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/)) and the [Play Console](https://play.google.com/console/) ([Translate and localize](https://support.google.com/googleplay/android-developer/answer/9844778)): empty Apple keywords on a new language are wasted budget; Play text translations without localized graphics still show the default-language screenshots. Filter [App Store Connect Analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/) by **Territory** and Play conversion analysis by **country** and **language** before you call it localized. A [custom store listing](https://support.google.com/googleplay/android-developer/answer/9867158) in leftover English is not a localized market. Rank does not travel: a US #3 is not a DE #3.
+
+Working rules:
+
+- **Research in the language, then paste.** Translation memory is a prose draft, not an index.
+- **Empty or English-only locales are drift.** Fill or delete them.
+- **Do not debug a foreign-storefront drop as a US keyword-field failure.**
+
 ### Guideline rejection mid-test
+
+**Challenge.** [App Review](https://developer.apple.com/app-store/review/guidelines/) returns **Metadata Rejected**, or Play holds Store Presence, while a PPO or store-listing experiment is in flight. The test is now a blocked version, not a data point.
+
+**Debugging tips.** [Technical Quality](#guideline-rejections-that-block-aso-work) already named the veto: [Guideline 2.3](https://developer.apple.com/app-store/review/guidelines/) and Play [Metadata](https://support.google.com/googleplay/android-developer/answer/9898842) — overclaims, frames review cannot reproduce, spammy keywords. [Shipping metadata](#review-times-rejected-metadata-and-rollback-plans) already required a rollback row. Read the rejection, fix the field, keep the old copy. You cannot run [Product page optimization](https://developer.apple.com/app-store/product-page-optimization/) or iterate Play graphics on a listing that is not approved. Apple keywords stay on the previous binary until a new version ships. Do not resubmit the same binary with the same boast. Do not treat the rejection as an A/B loss.
+
+Working rules:
+
+- **A rejection is not an experiment result.** You never shipped.
+- **Fix the claim, then restart the test.** Log store, locale, field, old → new, rejection id.
+- **Policy is in force on variants.** A winning screenshot that overclaims is still a rejected listing.
 
 ### Agent output that does not match the live listing
 
+**Challenge.** The chat (or the spec file) says one subtitle. [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/) shows another. You almost submitted the chat.
+
+**Debugging tips.** [Reviewing agent output](#reviewing-agent-output-before-you-ship-to-the-store) already called this a defect. Open the live listing next to the draft. [Appeeky Spec](https://spec.appeeky.com/) `diff` is the same check as files. Reject invented ranks and volumes unless [Appeeky MCP](https://docs.appeeky.com/docs/mcp) or a suite just fetched them ([What to never let an agent invent](#what-to-never-let-an-agent-invent)). Reject competitor brands, stuffed names, Apple description written as if it ranks, and screenshots that do not match the app. Character and byte counts stay [Metadata Optimization](#character-and-byte-counting-in-practice) — run them, do not relearn them. If write tools are connected, require approval. You click Submit, or you merge.
+
+Working rules:
+
+- **Diff against the live listing, then against policy.** Either miss is a silent wrong ship or a rejection.
+- **No source, no number.**
+- **The agent does not submit.**
+
 ### A 30-day ASO working plan
+
+This is the loop from [Core Principles](#the-working-loop-research-ship-measure-repeat), dated. One store at a time if you are a solo; both stores if you already have the dashboard. Do not invent a new scoreboard — use the [weekly dashboard](#a-weekly-aso-dashboard).
+
+**Days 1–7 — harvest and freeze.** Pull the live listing. Harvest queries from [Apple Ads](https://ads.apple.com/app-store) Search Terms and Play [conversion analysis](https://support.google.com/googleplay/android-developer/answer/9859173). Score a short set per live storefront ([Keyword Research](#building-a-keyword-strategy)). If quality is red, that is the only ticket ([Technical Quality](#technical-quality-and-store-compliance)). Otherwise pick **one** lever: an indexed-field change, a first-three-frames change, or a ratings/process change — not all three.
+
+**Days 8–14 — ship and wait.** Log old → new. Ship through [App Review](https://developer.apple.com/app-store/review/guidelines/) or Play listing review. Do not shuffle while it indexes. Agents may draft; you diff and you click ([ASO Agents](#a-weekly-agent-assisted-aso-routine)).
+
+**Days 15–21 — read.** Filtered search funnel, ads subtracted. Rank of the tracked set as a means. Keep or revert. [Appeeky Spec](https://spec.appeeky.com/) `verify` can fill day 7 / 14; it does not replace the consoles.
+
+**Days 22–30 — next ticket.** Same store, next lever, or the other store, or a locale you will actually rewrite. Start an in-console experiment only if the duration estimator fits the cap. Seasonal copy only with a revert date.
+
+Working rules:
+
+- **One lever per week you will measure.** Mixing is still an unread experiment.
+- **First-party harvest before the draft.**
+- **If you will not look at the dashboard, do not ship.**
 
 ### What done looks like for a live listing
 
+Done is not a 4.9 and slot one. It is a listing you can operate.
+
+- A scored keyword sheet per live store × country, short enough to track ([Rank tracking](#rank-tracking-without-drowning-in-keywords)).
+- Indexed fields filled from that sheet — budgets still in [Search Basics](#app-store-search-basics) and [Metadata Optimization](#metadata-optimization) — with a rollback log.
+- Search-hit chrome that matches the job: icon, first three frames, stars you can defend.
+- Quality not red on the version you just converted.
+- A weekly dashboard per store, last ship dated, ads labeled paid ([A weekly ASO dashboard](#a-weekly-aso-dashboard)).
+- Agent drafts diffed against the live listing before submit.
+- Locales you claim are researched and filled, not translation-memory-only folders.
+
+You will never be finished. You will be current: one lever, one result, next ticket.
+
+Working rules:
+
+- **Current beats complete.** A live listing with a dated ship is done-for-this-week.
+- **If a cell on the dashboard has no owner, it is not a KPI.**
+- **Do not wait for a vendor ASO score.** The consoles already named the job.
+
 ### Summary: Common Challenges and Debugging Tips
+
+We treated the live listing as a debug queue the rest of the book already trained: a rank drop after a metadata change is a dated, single-lever chart with ads subtracted — not a Tuesday undo; tokens that live in the field still need an indexed placement, a scored country list, and a converting hit; high impressions plus weak conversion is Visual Assets and stars, not a keyword-field rewrite; experiments that cannot reach confidence inside the cap should not start; a falling star while installs rise is a review theme (crash, bait, tourists, or a bomb), not a prompt-harder ticket; a green locale folder with English jobs is Localization drift; a guideline rejection mid-test is a blocked version, not an A/B result; agent copy that does not match [App Store Connect](https://appstoreconnect.apple.com/) or the [Play Console](https://play.google.com/console/) is a defect. A 30-day plan is the working loop with dates. Done is a listing you can operate. Next, we will walk through Additional Resources and Reading Materials — the official docs, suites, and skills this book's tickets keep opening.
 
 ## Additional Resources and Reading Materials
 
